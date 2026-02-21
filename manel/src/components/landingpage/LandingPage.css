@@ -1,0 +1,140 @@
+body {
+  height: 100%;
+  background: #060016;
+  justify-content: center;
+  text-align: center;
+}
+.page1 {
+  height: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.expression{ 
+  background: linear-gradient(to right,#3B82F633,#A855F733);
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  color: #93C5FD;
+  height: 40px;
+  margin: 0 auto;
+  margin-top: 20px;
+  width: 350px;
+  border-radius: 20px;
+  border: 1px solid #3B82F64D;
+}
+h1{
+  background: linear-gradient(to right, #60A5FA,#C084FC,#60A5FA); 
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding: none;
+  font-size: 64px;
+  font-weight: bold;
+  margin-top: 10px;
+  margin: 0;
+}
+p{
+  color: #9CA3AF;
+}
+.description{
+   color: #9CA3AF;
+   width: 700px;
+   margin: 0 auto;
+}
+.choices {
+  text-align: center;
+  justify-content: center;
+  margin-top: 40px;
+  display: flex;
+}
+.btn1{
+  background: linear-gradient(to right,#2563EB,#9333EA);
+  width: 280px;
+  color: white;
+  height: 56px;
+  margin: 10px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+.btn2{
+  background: transparent;
+  width: 280px;
+  color: white;
+  height: 56px;
+  border: 1px solid #3B82F680;
+  margin: 10px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+.stats{
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.stat-box{
+  background: linear-gradient(to right,#1E3A8A4D,#581C874D);
+  width: 360px;
+  margin: 10px;
+  border: 1px solid #3B82F633;
+  border-radius: 16px;
+}
+.stat1, .stat3{
+  color: #60A5FA;
+  font-size: 40px;
+  font-weight: bold;
+}
+.stat2{
+  font-size: 40px;
+  color: #C084FC;
+  font-weight: bold;
+}
+.works{
+  display: flex;
+  justify-content: center;
+}
+.how-users{
+  background: linear-gradient(to right,#1E3A8A33,#581C8733);
+  width: 560px;
+  height: 450px;
+  display: flex;
+  margin: 10px;
+  border-radius: 16px;
+  margin-top: 5px;
+}
+.icon {
+  background:linear-gradient(to right,#3B82F6,#9333EA);
+  width: 48px;
+  height: 48px;
+  border-radius: 50px;
+  margin: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.icon img{
+  filter: invert(1);
+  width: 26px;
+  height: 26px;
+}
+.how-title{
+  font-size: 24px;
+  color: white;
+  margin: 15px;
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+}
+.how-companies{
+  background: linear-gradient(to right,#581C8733,#1E3A8A33);
+  width: 560px;
+  height: 450px;
+  display: flex;
+  margin: 10px;
+  border-radius: 16px;
+  margin-top: 5px;
+}
