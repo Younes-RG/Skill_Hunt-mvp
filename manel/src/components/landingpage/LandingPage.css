@@ -1,3 +1,12 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
 body {
   background: #060016;
   text-align: center;
@@ -6,7 +15,6 @@ body {
   text-align: center;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 64px);
 }
 .nav-bar{
 color: white;
@@ -18,21 +26,25 @@ background: #060016CC;
 position: sticky;
 top: 0;
 z-index: 1000;
-flex-wrap: nowrap;
-gap: 15px;
+width: 100%;
 }
 .nav-left{
   display: flex;
   align-items: center;
-  gap: 15px;
-  flex-shrink: 1;
+  gap: 10px;
+  flex-wrap: nowrap;
 }
 .nav-right{
   display: flex;
   align-items: center;
-  gap: 15px;
-  flex-shrink: 0;
-  white-space: nowrap;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+@media (max-width: 600px) {
+  .nav-bar {
+    flex-direction: column;
+    gap: 10px;
+  }
 }
   .login:hover {
   background: #1E3A8A66; 
@@ -82,8 +94,10 @@ gap: 15px;
   color: #93C5FD;
   height: 40px;
   margin: 20px auto 0;
+  margin-bottom: 20px;
   margin-top: 20px;
-  width: 350px;
+  width: 100%;
+  max-width: 350px;
   border-radius: 20px;
   border: 1px solid #3B82F64D;
 }
@@ -108,6 +122,7 @@ h2{
    color: #9CA3AF;
    max-width: 700px;
    margin: 0 auto 20px auto;
+   margin-top: 15px;
 }
 .choices {
   align-items: center;
@@ -116,10 +131,12 @@ h2{
   display: flex;
   flex-wrap: wrap;
   gap: 15px;
+  width: 100%;
 }
 .btn1{
   background: linear-gradient(to right,#2563EB,#9333EA);
-  width: 280px;
+  width: 100%;
+  max-width: 280px;
   color: white;
   height: 56px;
   margin: 10px;
@@ -135,7 +152,8 @@ h2{
 }
 .btn2{
   background: transparent;
-  width: 280px;
+  width: 100%;
+  max-width: 280px;
   color: white;
   height: 56px;
   border: 1px solid #3B82F680;
@@ -156,10 +174,12 @@ h2{
   margin-top: 20px;
   flex-wrap: wrap;
   margin-bottom: 20px 0 40px;
+  margin-bottom: 30px;
 }
 .stat-box{
   background: linear-gradient(to right,#1E3A8A4D,#581C874D);
-  width: 360px;
+  width: 100%;
+  max-width: 360px;
   padding: 20px 0;
   border: 1px solid #3B82F633;
   border-radius: 16px;
@@ -180,20 +200,19 @@ h2{
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
+  margin-bottom: 30px;
 }
 .how-users{
   background: linear-gradient(to right,#1E3A8A33,#581C8733);
-  width: 560px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 400px;
   display: flex;
   margin: 10px;
   border-radius: 16px;
   margin-top: 5px;
   flex-direction: column;
   justify-content: space-around;
-  flex: 1;
   padding: 10px;
-  margin-left: 20px;
 }
 .icon {
   background:linear-gradient(to right,#3B82F6,#9333EA);
@@ -224,16 +243,15 @@ h2{
 }
 .how-companies{
   background: linear-gradient(to right,#581C8733,#1E3A8A33);
-  width: 560px;
+  width: 100%;
+  max-width: 400px;
   display: flex;
   margin: 10px;
   border-radius: 16px;
   margin-top: 5px;
   flex-direction: column;
   justify-content: space-around;
-  flex: 1;
   padding: 10px;
-  margin-right: 20px;
 }
 .steps{
   color: white;
@@ -275,12 +293,14 @@ h2{
   gap: 10px;
   flex-wrap: wrap;
   justify-content: center;
+  margin-top: 15px;
 }
 .reason{
   background: linear-gradient(to bottom,#1E3A8A33,#73737300);
   display: flex;
   flex-direction: column;
-  width: 360px;
+  width: 100%;
+  max-width: 360px;
   height: 240px;
   border: 1px solid #A855F733;
   border-radius: 16px;
@@ -317,38 +337,47 @@ h2{
 p{
   color: #9CA3AF;
 }
+.page2{
+  margin-top: 20px;
+}
 .page3{
   background: #060016;
   display: flex;
   justify-content: center;
   margin: 40px;
+  align-items: center;
 }
 .box{
   background: linear-gradient(to bottom,#2563EB33,#6F43EA33,#9333EA33,#6746EA33,#2563EB33);
   margin: 20px;
   border-radius: 8px;
   display: flex;
+  height: 350px;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 20px;
-  width: 600px;
+  width: 100%;
+  max-width: 600px;
+  gap: 10px;
 }
 .ready-title{
   color: white;
-  height: 72px;
   font-weight: bold;
-  font-size: 48px;
+  font-size: 40px;
 }
 .ready-description{
-  width: 525px;
+  width: 100%;
+  max-width: 525px;
 }
 .btn-create{
-  width: 320px;
+  width: 100%;
+  max-width: 320px;
   height: 56px;
   border-radius: 8px;
   color: white;
   border: none;
+  margin: 5px;
   font-size: 18px;
   font-weight: 600;
   background: linear-gradient(to right,#2563EB,#9333EA);
@@ -359,4 +388,23 @@ p{
   background: linear-gradient(to right, #1E40AF, #7E22CE);
   box-shadow: 0 4px 20px rgba(147, 51, 234, 0.35);
   transform: translateY(-2px);
+}
+footer p{
+  color: #6B7280;
+}
+.main-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+footer {
+  margin-top: auto;
+  padding: 20px;
+}
+.page1, .page2{
+ 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }

@@ -7,6 +7,7 @@ import arrow from "../../assets/arrow.svg"
 import reward from "../../assets/reward.png"
 const LandingPage = () => {
   return (
+  <div className='main-container'>
     <div className='page1'>
       <nav className='nav-bar'>
         <div className='nav-left'>
@@ -27,7 +28,7 @@ const LandingPage = () => {
       </div>
       <h1>Prove Your Skills,</h1>
         <h1> Get Hired</h1>
-      <div className='description'>A revolutionnary platform where your abilities speak louder than your CV. Complete skill-based challenges, get noticed by top companies, and land your dream job</div>
+      <div className='description'>A revolutionnary platform where your abilities speak louder than your CV. Complete skill-based challenges, get noticed by top companies, and land your dream job.</div>
       <div className='choices'>
           <button className='btn1'>Start Testing Your Skills</button>
           <button className='btn2'>For Companies</button>
@@ -38,7 +39,7 @@ const LandingPage = () => {
                 10K+
               </div>
               <div className='unity'>
-                <p>Activate Candidates</p>
+                <p>Activate Users</p>
               </div>
             </div>
             <div className='stat-box'>
@@ -77,7 +78,7 @@ const LandingPage = () => {
                 Create Your Profile
               </div>
               <div className='step-description'>
-                Sign up and tell us about your skills and interests
+                Sign up and tell us about your skills and interests.
               </div>
             </div>  
           </div>
@@ -91,7 +92,7 @@ const LandingPage = () => {
                 Take Skill Tests
               </div>
               <div className='step-description'>
-                Complete challenges designed by companies to showcase your abilities
+                Complete challenges designed by companies to showcase your abilities.
               </div>
             </div>  
           </div>
@@ -104,7 +105,7 @@ const LandingPage = () => {
                 Get Noticed
               </div>
               <div className='step-description'>
-                High scores get you directly in front of hiring managers
+                High scores get you directly in front of hiring managers.
               </div>
             </div>  
           </div>
@@ -117,7 +118,7 @@ const LandingPage = () => {
                 Land Your Dream Job
               </div>
               <div className='step-description'>
-                Connect with companies and start your new career
+                Connect with companies and start your new career.
               </div>
             </div>  
           </div>
@@ -140,7 +141,7 @@ const LandingPage = () => {
                 Create Skill Tests
               </div>
               <div className='step-description'>
-                Design challenges that test the exact skills you need
+                Design challenges that test the exact skills you need.
               </div>
             </div>  
           </div>
@@ -153,7 +154,7 @@ const LandingPage = () => {
                 Post Your Jobs
               </div>
               <div className='step-description'>
-                Integrate tests with job listings on our platform
+                Integrate tests with job listings on our platform.
               </div>
             </div>  
           </div>
@@ -166,7 +167,7 @@ const LandingPage = () => {
                 Review Top Performers
               </div>
               <div className='step-description'>
-                Get a curated list of candidates ranked by performance
+                Get a curated list of candidates ranked by performance.
               </div>
             </div>  
           </div>
@@ -179,12 +180,14 @@ const LandingPage = () => {
                 Hire With Confidence
               </div>
               <div className='step-description'>
-                Make data-driven hiring decisions based on proven skills
+                Make data-driven hiring decisions based on proven skills.
               </div>
             </div>  
           </div>
         </div>
       </div>
+      </div>
+      
     </div>
     <div className='page2'>
       <h2>Why choose SkillHunt</h2>
@@ -230,12 +233,15 @@ const LandingPage = () => {
           Ready To Get Started?
         </div>
         <div className='ready-description'>
-          <p>Join thousands of individuals finding their perfect matches through skills, not just resumes</p>
+          <p>Join thousands of individuals finding their perfect matches through skills, not just resumes.</p>
         </div>
         <button type='button' className='btn-create'>Create Your Free Account</button>
       </div>
     </div>
-    </div>
+    <footer>
+     <p>&copy;2026 SkillHunt. All rights reserved.</p> 
+    </footer>
+  </div>  
   )
 }
 
