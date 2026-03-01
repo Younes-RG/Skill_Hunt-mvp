@@ -5,6 +5,7 @@ import briefcase from "../../assets/briefcase.png";
 import check from "../../assets/check.svg"
 import arrow from "../../assets/arrow.svg"
 import reward from "../../assets/reward.png"
+import { Link } from 'react-router-dom';
 const LandingPage = () => {
   return (
   <div className='main-container'>
@@ -19,19 +20,27 @@ const LandingPage = () => {
           </div>
         </div>
         <div className='nav-right'>
-          <button type='button' className='login'>Login</button>
-          <button type='button' className='get-started'>Get Started</button>
+          <Link to="/login">
+            <button type='button' className='login'>Login</button>
+          </Link>
+          <Link to="/register?type=user">
+            <button type='button' className='get-started'>Get Started</button>
+          </Link>
         </div>
       </nav>
       <div className='expression'>
         Skills over resumes. Talent over credentials.
       </div>
-      <h1>Prove Your Skills,</h1>
-        <h1> Get Hired</h1>
+      <div className='title'>Prove Your Skills,</div>
+        <div className='title'> Get Hired</div>
       <div className='description'>A revolutionnary platform where your abilities speak louder than your CV. Complete skill-based challenges, get noticed by top companies, and land your dream job.</div>
       <div className='choices'>
+        <Link to="/register?type=user">
           <button className='btn1'>Start Testing Your Skills</button>
-          <button className='btn2'>For Companies</button>
+        </Link>
+         <Link to="/register?type=company">
+           <button className='btn2'>For Companies</button>
+         </Link>   
       </div>
           <div className='stats'>
             <div className='stat-box'>
@@ -235,7 +244,10 @@ const LandingPage = () => {
         <div className='ready-description'>
           <p>Join thousands of individuals finding their perfect matches through skills, not just resumes.</p>
         </div>
-        <button type='button' className='btn-create'>Create Your Free Account</button>
+        <Link to="/register?type=user">
+          <button type='button' className='btn-create'>Create Your Free Account</button>
+        </Link>
+        
       </div>
     </div>
     <footer>

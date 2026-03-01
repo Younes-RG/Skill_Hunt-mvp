@@ -5,11 +5,9 @@
 }
 
 body {
-  overflow-x: hidden;
-}
-body {
   background: #060016;
   text-align: center;
+  overflow-x: hidden;
 }
 .page1 {
   text-align: center;
@@ -46,7 +44,7 @@ width: 100%;
     gap: 10px;
   }
 }
-  .login:hover {
+.login:hover {
   background: #1E3A8A66; 
   transform: scale(1.05); 
    box-shadow: 0 0 15px rgba(96, 165, 250, 0.2);
@@ -101,7 +99,7 @@ width: 100%;
   border-radius: 20px;
   border: 1px solid #3B82F64D;
 }
-h1{
+.title{
   background: linear-gradient(to right, #60A5FA,#C084FC,#60A5FA); 
   -webkit-background-clip: text;
   color: transparent;
