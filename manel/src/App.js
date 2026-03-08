@@ -9,6 +9,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/register" element={<UserCompanyRegistration/>} />
+        <Route path="/login" element={<Login/>} />
       </Routes>
     </BrowserRouter>
     </div>
