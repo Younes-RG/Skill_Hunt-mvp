@@ -1,4 +1,5 @@
 import React from 'react'
+import { motion } from "framer-motion";
 import "./LandingPage.css"
 import users from "../../assets/users.png";
 import briefcase from "../../assets/briefcase.png";
@@ -6,6 +7,22 @@ import check from "../../assets/check.svg"
 import arrow from "../../assets/arrow.svg"
 import reward from "../../assets/reward.png"
 import { Link } from 'react-router-dom';
+const fadeUp = {
+  hidden: { opacity: 0, y: 60 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6 }
+  }
+};
+
+const stagger = {
+  visible: {
+    transition: {
+      staggerChildren: 0.2
+    }
+  }
+};
 const LandingPage = () => {
   return (
   <div className='main-container'>
@@ -28,49 +45,83 @@ const LandingPage = () => {
           </Link>
         </div>
       </nav>
-      <div className='expression'>
+     <div
+  className='expression'
+  >
         Skills over resumes. Talent over credentials.
       </div>
-      <div className='title'>Prove Your Skills,</div>
-        <div className='title'> Get Hired</div>
-      <div className='description'>A revolutionnary platform where your abilities speak louder than your CV. Complete skill-based challenges, get noticed by top companies, and land your dream job.</div>
+      <div className='title'
+  
+>
+  Prove Your Skills,
+</div>
+
+<div className='title'
+>
+  Get Hired
+</div>
+     <div
+  className='description'
+ 
+>
+  A revolutionnary platform where your abilities speak louder than your CV...
+</div>
       <div className='choices'>
         <Link to="/register?type=user">
-          <button className='btn1'>Start Testing Your Skills</button>
+         <motion.button
+  className='btn1'
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+>
+  Start Testing Your Skills
+</motion.button>
         </Link>
          <Link to="/register?type=company">
-           <button className='btn2'>For Companies</button>
+         <motion.button
+  className='btn2'
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+>
+  For Companies
+</motion.button>
          </Link>   
-      </div>
-          <div className='stats'>
-            <div className='stat-box'>
+      </div> 
+      <motion.div
+  className='stats'
+  variants={stagger}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+>    
+          
+          <motion.div className='stat-box' variants={fadeUp}>
               <div className='stat1'>
                 10K+
               </div>
               <div className='unity'>
                 <p>Activate Users</p>
               </div>
-            </div>
-            <div className='stat-box'>
+          </motion.div>
+            <motion.div className='stat-box' variants={fadeUp}>
               <div className='stat2'>
                 500+
               </div>
               <div className='unity'>
                 <p>Partner Companies</p>
               </div>
-            </div>
-            <div className='stat-box'>
+            </motion.div>
+            <motion.div className='stat-box' variants={fadeUp}>
               <div className='stat3'>
                 85%
               </div>
               <div className='unity'>
                 <p>Success Rate</p>
               </div>
-            </div>
-          </div>
-    <h1>How It Works</h1>
+            </motion.div>
+          </motion.div>
+    <div className='how-it-works'>How It Works</div>
     <div className='works'>
-      <div className='how-users'>
+      <motion.div className='how-users' variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
         <div className='how-title'>
           <div className='icon'>
             <img src={users} alt=''/>
@@ -132,8 +183,8 @@ const LandingPage = () => {
             </div>  
           </div>
         </div>
-      </div>
-      <div className='how-companies'>
+      </motion.div>
+      <motion.div className='how-companies'variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
         <div className='how-title'>
           <div className='icon'>
             <img src={briefcase} alt=''/>
@@ -194,14 +245,14 @@ const LandingPage = () => {
             </div>  
           </div>
         </div>
-      </div>
+      </motion.div>
       </div>
       
     </div>
     <div className='page2'>
       <h2>Why choose SkillHunt</h2>
       <div className='reasons'>
-        <div className='reason'>
+        <motion.div className='reason' variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
           <div className='reason-icon'>
             <img src={reward} alt=''/>
           </div>
@@ -211,8 +262,8 @@ const LandingPage = () => {
           <div className='reason-description'>
               Move beyond traditional CVs, Demonstrate your real abilities through practical challenges.
           </div>
-        </div>
-        <div className='reason'>
+        </motion.div>
+        <motion.div className='reason' variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
           <div className='reason-icon'>
            <img src={arrow} alt=''/>
           </div>
@@ -222,8 +273,8 @@ const LandingPage = () => {
           <div className='reason-description'>
             Everyone gets an equal chance to shine, regardless of backgrounds and credentials.
           </div>
-        </div>
-        <div className='reason'>
+        </motion.div>
+        <motion.div className='reason' variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
           <div className='reason-icon'>
             <img src={check} alt=''/>
           </div>
@@ -233,11 +284,12 @@ const LandingPage = () => {
           <div className='reason-description'>
             Save time for both candidates and HR. Find the right match faster and more efficiently.
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
     <div className='page3'>
-      <div className='box'>
+      <motion.div className="box" initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }} viewport={{ once: true }}
+>
         <div className='ready-title'>
           Ready To Get Started?
         </div>
@@ -248,7 +300,7 @@ const LandingPage = () => {
           <button type='button' className='btn-create'>Create Your Free Account</button>
         </Link>
         
-      </div>
+      </motion.div>
     </div>
     <footer>
      <p>&copy;2026 SkillHunt. All rights reserved.</p> 

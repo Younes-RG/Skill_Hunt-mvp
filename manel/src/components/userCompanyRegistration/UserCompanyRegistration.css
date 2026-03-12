@@ -26,7 +26,7 @@ h2{
 }
 
 
-.logo-box {
+.logo-box-register {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -56,7 +56,7 @@ h2{
   margin-bottom: 4px;
 }
 
-.subtitle {
+.subtitle-register {
   color: #bbbbd3;
   font-size: 16px;
   margin-bottom: 25px;
@@ -160,7 +160,7 @@ input::placeholder {
 
 
 
-.divider {
+.divider-register {
   display: flex;
   align-items: center;
   gap: 10px;

@@ -10,10 +10,10 @@ export default function RegisterPage() {
   const type = params.get("type");
 
   const [isCompany, setIsCompany] = useState(type === "company");
-
+  const [showPassword, setShowPassword] = useState(false);
   return (
     <div className="page-bg">
-      <div className="logo-box">
+      <div className="logo-box-register">
           <div className="logo-icon" />
           <div className="logo-text">SkillHunt</div>
         </div>
@@ -22,7 +22,7 @@ export default function RegisterPage() {
 
        
         <div className="title-create">Create Your Account</div>
-        <p className="subtitle">Join thousands finding their perfect match</p>
+        <p className="subtitle-register">Join thousands finding their perfect match</p>
 
        
         <div className="role-switch">
@@ -52,9 +52,9 @@ export default function RegisterPage() {
               <input type="email" placeholder="you@example.com" />
 
               <label>Password</label>
-              <div className="input-icon">
-                <input type="password" placeholder="Create a strong password" />
-                <span>👁</span>
+              <div className="input-icon" >
+                <input type={showPassword ? "text" : "password"} placeholder="Create a strong password" />
+                <span onClick={() => setShowPassword(!showPassword)}>👁</span>
               </div>
 
               <label>Confirm Password</label>
@@ -71,9 +71,12 @@ export default function RegisterPage() {
               <label>Company Email</label>
               <input type="email" placeholder="contact@company.com" />
 
-              <label>Password</label>
-              <input type="password" placeholder="Create a strong password" />
-
+                <label>Password</label>
+              <div className="input-icon">
+              <input type={showPassword ? "text" : "password"} placeholder="Create a strong password" />
+              <span onClick={() => setShowPassword(!showPassword)}>👁</span>
+              </div>
+              
               <label>Confirm Password</label>
               <input type="password" placeholder="Confirm your password" />
             </>
@@ -91,7 +94,7 @@ export default function RegisterPage() {
         </form>
 
      
-        <div className="divider">
+        <div className="divider-register">
           <div></div>
           <p>Or continue with</p>
           <div></div>

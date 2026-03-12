@@ -407,3 +407,9 @@ footer {
   flex-direction: column;
   justify-content: center;
 }
+.how-it-works{
+  color: white;
+  font-weight: bold;
+  font-size: 34px;
+  margin: 5px;
+}
