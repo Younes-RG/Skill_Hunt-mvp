@@ -14,7 +14,7 @@ h2{
 
 .card {
   width: 100%;
-  max-width: 800px;
+  max-width: 600px;
   padding: 40px;
   border-radius: 16px;
   background: linear-gradient(to bottom,#1E3A8A4D,#581C874D);
@@ -132,7 +132,7 @@ input::placeholder {
   text-align: center;
   font-size: 12px;
   color: #b6b6c9;
-  margin-top: -8px;
+  margin-top: 8px;
   margin-bottom: 20px;
 }
 
@@ -164,6 +164,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   gap: 10px;
+  justify-content: center;
   margin: 25px 0;
 }
 
@@ -211,10 +212,7 @@ input::placeholder {
   text-decoration: none;
 }
 
-.back-home,
-.back-home :visited,
-.back-home :hover,
-.back-home :active {
+.back-home {
   margin-top: 10px;
   color: #7a7897;
   cursor: pointer;

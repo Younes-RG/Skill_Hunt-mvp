@@ -88,6 +88,7 @@ input::placeholder {
 .forgot {
   color: #60a5fa;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .password-wrapper {
@@ -158,17 +159,18 @@ input::placeholder {
   margin-top: 20px;
   font-size: 14px;
   color: #9ca3af;
+  
 }
-
-.signup span {
+.signup-link{
   color: #7c8cf6;
   cursor: pointer;
+  text-decoration: none;
 }
  .social-btn{
     display: flex;
     gap: 5px;
-   
  }
+
 .btn{
     flex: 1;
     display: flex;
@@ -183,6 +185,9 @@ input::placeholder {
     font-size:16px ;
     cursor: pointer;
     transition: all 0.2s ease;
+}
+.btn:hover{
+   opacity: 0.9;
 }
 .icon{
   width: 30px;

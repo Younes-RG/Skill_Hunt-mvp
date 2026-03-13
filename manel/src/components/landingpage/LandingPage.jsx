@@ -289,13 +289,15 @@ const LandingPage = () => {
     </div>
     <div className='page3'>
       <motion.div className="box" initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }} viewport={{ once: true }}
->
-        <div className='ready-title'>
+>         <div>
+   <div className='ready-title'>
           Ready To Get Started?
         </div>
         <div className='ready-description'>
           <p>Join thousands of individuals finding their perfect matches through skills, not just resumes.</p>
         </div>
+</div>
+       
         <Link to="/register?type=user">
           <button type='button' className='btn-create'>Create Your Free Account</button>
         </Link>

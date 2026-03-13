@@ -215,8 +215,8 @@ h2{
 }
 .icon {
   background:linear-gradient(to right,#3B82F6,#9333EA);
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 50px;
   display: flex;
   justify-content: center;
@@ -225,7 +225,7 @@ h2{
 }
 .icon img{
   filter: invert(1);
-  width: 28px;
+  width: 30px;
   height: 26px;
 }
 .how-title{
@@ -331,7 +331,7 @@ h2{
 }
 .reason-icon img{
   filter: invert(1);
-  width: 40px;
+  width: 45px;
 }
 p{
   color: #9CA3AF;
@@ -353,8 +353,7 @@ p{
   display: flex;
   height: 350px;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  justify-content:space-evenly;
   padding: 20px;
   width: 100%;
   max-width: 600px;

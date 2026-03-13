@@ -1,16 +1,72 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./UserCompanyRegistration.css";
 import google from "../../assets/google.png"
 import github from "../../assets/github.png"
 
 export default function RegisterPage() {
   const location = useLocation();
+   const navigate = useNavigate();
   const params = new URLSearchParams(location.search);
   const type = params.get("type");
-
   const [isCompany, setIsCompany] = useState(type === "company");
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+   const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    companyName: "",
+    contactName: "",
+  });
+   const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+
+    if (!formData.email || !formData.password) {
+      setError("Please fill all required fields.");
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters.");
+      return;
+    }
+     if (formData.password !== formData.confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    setLoading(true);
+     try {
+      const response = await fetch("http://localhost:8000/api", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...formData,
+          role: isCompany ? "company" : "user",
+        }),
+      });
+       if (!response.ok) {
+        throw new Error("Registration failed");
+      }
+      navigate("/login");
+    } catch (err) {
+      setError("Something went wrong. Please try again.");
+    }
+     setLoading(false);
+  };
+
   return (
     <div className="page-bg">
       <div className="logo-box-register">
@@ -18,15 +74,13 @@ export default function RegisterPage() {
           <div className="logo-text">SkillHunt</div>
         </div>
       <div className="card">
-        
-
-       
         <div className="title-create">Create Your Account</div>
-        <p className="subtitle-register">Join thousands finding their perfect match</p>
-
-       
+        <p className="subtitle-register">
+          Join thousands finding their perfect match
+          </p>       
         <div className="role-switch">
           <button
+          type="button"
             className={`role ${!isCompany ? "active" : ""}`}
             onClick={() => setIsCompany(false)}
           >
@@ -34,6 +88,7 @@ export default function RegisterPage() {
           </button>
 
           <button
+          type="button"
             className={`role ${isCompany ? "active" : ""}`}
             onClick={() => setIsCompany(true)}
           >
@@ -42,45 +97,103 @@ export default function RegisterPage() {
         </div>
 
       
-        <form className="form">
+        <form className="form" onSubmit={handleSubmit}>
           {!isCompany ? (
             <>
               <label>Full Name</label>
-              <input type="text" placeholder="Chloe Doe" />
+              <input 
+              type="text" 
+              name="fullName"
+              value={formData.fullName}
+              placeholder="Chloe Doe" 
+               onChange={handleChange}
+              />
 
               <label>Email Address</label>
-              <input type="email" placeholder="you@example.com" />
+              <input 
+              type="email"
+              name="email"
+              placeholder="you@example.com" 
+              value={formData.email}
+               onChange={handleChange}
+              />
 
               <label>Password</label>
               <div className="input-icon" >
-                <input type={showPassword ? "text" : "password"} placeholder="Create a strong password" />
+                <input 
+                type={showPassword ? "text" : "password"} 
+                name="password"
+                placeholder="Create a strong password" 
+                value={formData.password}
+                onChange={handleChange}
+                />
+
                 <span onClick={() => setShowPassword(!showPassword)}>👁</span>
               </div>
 
               <label>Confirm Password</label>
-              <input type="password" placeholder="Confirm your password" />
+              <input 
+              type="password" 
+              name="confirmPassword"
+              placeholder="Confirm your password" 
+              value={formData.confirmPassword}
+              onChange={handleChange} 
+              />
             </>
           ) : (
             <>
               <label>Company Name</label>
-              <input type="text" placeholder="Enter the name" />
+              <input 
+              type="text" 
+              name="companyName"
+              placeholder="Enter the name" 
+              value={formData.companyName}
+              onChange={handleChange}
+              />
 
               <label>Contact Person Name</label>
-              <input type="text" placeholder="Jane Smith" />
+              <input 
+              type="text" 
+              name="contactName"
+              placeholder="Jane Smith" 
+              value={formData.contactName}
+              onChange={handleChange} 
+              />
 
               <label>Company Email</label>
-              <input type="email" placeholder="contact@company.com" />
+              <input 
+              type="email" 
+              name="email"
+              placeholder="contact@company.com"
+              value={formData.email}
+              onChange={handleChange}  
+              />
 
                 <label>Password</label>
               <div className="input-icon">
-              <input type={showPassword ? "text" : "password"} placeholder="Create a strong password" />
+              <input 
+              type={showPassword ? "text" : "password"} 
+              name="password"
+              placeholder="Create a strong password" 
+              value={formData.password}
+              onChange={handleChange}
+              />
+
               <span onClick={() => setShowPassword(!showPassword)}>👁</span>
               </div>
               
               <label>Confirm Password</label>
-              <input type="password" placeholder="Confirm your password" />
+              <input 
+              type="password" 
+              name="confirmPassword"
+              placeholder="Confirm your password" 
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              />
             </>
           )}
+
+              {error && <p className="error">{error}</p>}
 
           <p className="tos">
             By creating an account, you agree to our{" "}
@@ -88,8 +201,12 @@ export default function RegisterPage() {
             <a href="#">Privacy Policy</a>.
           </p>
 
-          <button type="submit" className="btn-primary">
-            {isCompany ? "Create Company Account" : "Create User Account"}
+          <button type="submit" className="btn-primary" disabled={loading}>
+            {loading
+              ? "Creating account..."
+              : isCompany
+              ? "Create Company Account"
+              : "Create User Account"}
           </button>
         </form>
 
@@ -102,14 +219,14 @@ export default function RegisterPage() {
 
        
         <div className="oauth">
-          <button>
+          <button type="button">
             <div className="iconAndName">
               <img className="google-icon"src={google} alt=''/>
             Google
             </div>
              
             </button>
-          <button>
+          <button type="button">
             <div className="iconAndName">
               <img className="github-icon" src={github} alt=''/>
              GitHub
@@ -119,7 +236,7 @@ export default function RegisterPage() {
 
       
         <p className="footer-text">
-          Already have an account? <a href="#">Login</a>
+          Already have an account? <Link to="/login">Login</Link>
         </p>
 
         

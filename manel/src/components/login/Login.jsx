@@ -1,8 +1,54 @@
 import React, { useState } from 'react'
 import { SiGoogle, SiGithub } from 'react-icons/si';
 import "./Login.css";
+import { Link, useNavigate } from 'react-router-dom';
+
 const Login = () => {
+  const navigate = useNavigate()
+  const [formData, setFormData] = useState({
+    email: "",
+    password: ""
+  });
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+
+    if (!formData.email || !formData.password) {
+      setError("Please fill all fields.");
+      return;
+    }
+
+    setLoading(true);
+
+     try {
+      const response = await fetch("http://localhost:5000/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData)
+      });
+
+      if (!response.ok) throw new Error("Login failed");
+
+      
+      console.log("Login successful");
+      navigate("/dashboard"); 
+    } catch (err) {
+      setError("Invalid email or password");
+    }
+
+      setLoading(false);
+  };
   return (
     <div className="container">
           <div className="card-login">
@@ -17,21 +63,32 @@ const Login = () => {
               Sign in to your account to continue
             </p>
     
+    <form onSubmit={handleSubmit}>
             <div className="input-group">
               <label>Email Address</label>
-              <input className='input' type="email" placeholder="you@example.com" />
+              <input 
+              className='input'
+              type="email" 
+              name='email'
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="you@example.com" 
+              />
             </div>
     
             <div className="input-group">
               <div className="password-header">
                 <label>Password</label>
-                <span className="forgot">Forgot password?</span>
+                <Link to="/forgot-password" className="forgot">Forgot password?</Link>
               </div>
     
               <div className="password-wrapper">
                 <input
                 className='input'
                   type={showPassword ? "text" : "password"}
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
                   placeholder="Enter your password"
                 />
                 <span
@@ -43,8 +100,13 @@ const Login = () => {
               </div>
             </div>
     
-            <button className="signin-btn">Sign In</button>
+              {error && <p className="error">{error}</p>}
+
+            <button type='submit' className="signin-btn" disabled={loading}>
+               {loading ? "Signing In..." : "Sign In"}
+              </button>
     
+    </form>
             <div className="divider">
               <span>Or continue with</span>
             </div>
@@ -59,7 +121,7 @@ const Login = () => {
         </div>
         
             <div className="signup">
-              Don't have an account? <span>Sign up</span>
+              Don't have an account? <Link to="/register" className='signup-link'>Sign up</Link>
             </div>
     
           </div>
