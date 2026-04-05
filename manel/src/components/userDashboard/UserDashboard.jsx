@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React from 'react';
 import { 
   LayoutDashboard, Search, Bell, Sun, 
@@ -127,3 +128,22 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
+=======
+import { Outlet } from "react-router-dom";
+import Sidebar from "../Sidebar";
+import { useTheme } from "../ThemeContext";
+
+export default function SkillHuntDashboard() {
+  const { C } = useTheme();
+
+  return (
+    <div style={{ display: "flex", minHeight: "100vh", background: C.bgBase, fontFamily: "'DM Sans', 'Inter', sans-serif" }}>
+      <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+      <Sidebar />
+      <main style={{ marginLeft: 220, flex: 1, display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+>>>>>>> 840495d0b628d0d18826d603cd95663eafb75a1e
