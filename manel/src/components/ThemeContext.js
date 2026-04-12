@@ -1,14 +1,14 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const darkTheme = {
-  bgDeep:       "#060016",
-  bgBase:       "#0A0020",
-  bgCard:       "#100828",
+  bgDeep:       "#07001a",
+  bgBase:       "#00000c",
+  bgCard:       "linear-gradient(135deg,#3B82F614,#8B5CF60F,#06B6D40A)",
   bgHover:      "#160d30",
-  bgItem:       "rgba(255,255,255,0.025)",
+  bgItem:       "linear-gradient(135deg,#3B82F60F,#FFFFFF04",
   border:       "rgba(139,92,246,0.18)",
   borderActive: "rgba(139,92,246,0.5)",
-  accent:       "#a78bfa",
+  accent:       "#5A5470",
   accentDim:    "rgba(167,139,250,0.14)",
   accentBright: "#c4b5fd",
   purple:       "#7c3aed",
@@ -21,7 +21,7 @@ const darkTheme = {
   green:        "#34d399",
   red:          "#f87171",
   amber:        "#fbbf24",
-  gradMain:     "linear-gradient(135deg, #a78bfa, #e879f9)",
+  gradMain:     "linear-gradient(135deg, #3B82F6, #8B5CF6)",
   gradBar:      "linear-gradient(90deg, #7c3aed, #a78bfa, #e879f9)",
 };
 
@@ -30,7 +30,7 @@ const lightTheme = {
   bgBase:       "#F9FAFB",
   bgCard:       "#FFFFFF",
   bgHover:      "#F3F4F6",
-  bgItem:       "rgba(0,0,0,0.03)",
+  bgItem:       "rgba(82, 183, 42, 0.03)",
   border:       "rgba(139,92,246,0.25)",
   borderActive: "rgba(139,92,246,0.8)",
   accent:       "#8b5cf6",

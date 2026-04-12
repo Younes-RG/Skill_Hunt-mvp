@@ -35,7 +35,7 @@ export default function Sidebar() {
         </span>
       </div>
 
-      <nav style={{ flex: 1, overflowY: "auto" }}>
+      <nav style={{ flex: 1, overflowY: "auto",overflowX:"hidden" }}>
         {NAV.map(({ section, items }) => (
           <div key={section}>
             <div style={{
@@ -44,7 +44,7 @@ export default function Sidebar() {
               padding: "18px 20px 8px",
             }}>{section}</div>
 
-            {items.map(({ id, label, badge, badgeViolet, icon }) => {
+            {items.map(({ id, label, icon }) => {
               const path = id === "dashboard" ? "/dashboard" : `/dashboard/${id}`;
               return (
                 <NavLink 
@@ -66,14 +66,7 @@ export default function Sidebar() {
                     <>
                       <span style={{ opacity: isActive ? 1 : 0.7, flexShrink: 0 }}>{icon}</span>
                       <span style={{ flex: 1 }}>{label}</span>
-                      {badge && (
-                        <span style={{
-                          background: badgeViolet ? C.purple : C.accent,
-                          color: "#fff", fontSize: 10, fontWeight: 700,
-                          fontFamily: "'Space Mono', monospace",
-                          padding: "2px 6px", borderRadius: 10, minWidth: 20, textAlign: "center",
-                        }}>{badge}</span>
-                      )}
+                    
                     </>
                   )}
                 </NavLink>

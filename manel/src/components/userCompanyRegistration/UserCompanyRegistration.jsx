@@ -54,26 +54,39 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      // 2. SIMULATION D'API (Pas besoin de serveur backend ici)
-      // On attend 1.5 seconde pour simuler l'envoi des données
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+  const response = await fetch("http://127.0.0.1:8000/api/register/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      email: formData.email,
+      password: formData.password,
+      role: isCompany ? "company" : "user",
+      full_name: formData.fullName,
+      company_name: formData.companyName,
+      contact_name: formData.contactName,
+    }),
+  });
 
-      // 3. LOGIQUE DE REDIRECTION
-      // Une fois le délai passé, on considère l'inscription réussie
-      console.log("Inscription réussie (Simulée) ! Données :", {
-        ...formData,
-        role: isCompany ? "company" : "user",
-      });
+  const data = await response.json();
 
-      // On redirige vers le dashboard que nous avons créé ensemble
-      navigate("/dashboard");
+  if (!response.ok) {
+    throw new Error(data.message || "Registration failed");
+  }
 
-    } catch (err) {
-      // Ce bloc ne s'exécutera pas en simulation sauf si tu forces une erreur
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+  console.log("User created:", data);
+
+  // 👉 Optionnel : stocker token si ton backend en renvoie
+  if (data.token) {
+    localStorage.setItem("token", data.token);
+  }
+
+  navigate("/dashboard");
+
+} catch (err) {
+  setError(err.message);
+}
   };
 
   return (

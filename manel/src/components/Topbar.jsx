@@ -7,7 +7,7 @@ export default function Topbar({ title = "Dashboard" }) {
 
     return (
       <header style={{
-        display: "flex", alignItems: "center", gap: 16,
+        display: "flex", alignItems: "center",justifyContent:"space-between",gap:"16px",
         padding: "14px 28px",
         borderBottom: `1px solid ${C.border}`,
         background: C.bgDeep, // Switched to theme based background
@@ -15,12 +15,13 @@ export default function Topbar({ title = "Dashboard" }) {
       }}>
         <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 15, fontWeight: 700, color: C.textPrimary }}>{title}</span>
   
-        <div style={{ flex: 1, maxWidth: 340, marginLeft: "auto", position: "relative" }}>
+        <div style={{display:"flex",alignItems:"center", maxWidth: 340, position: "relative"}}>
           <span style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)" }}>
             <SearchIcon color={C.textSecond} />
           </span>
           <input type="text" placeholder="Search tests, jobs, companies…" style={{
             width: "100%", background: C.bgCard,
+            maxWidth:"300px",
             border: `1px solid ${C.border}`, borderRadius: 8,
             color: C.textSecond, fontSize: 13,
             padding: "8px 14px 8px 36px", fontFamily: "inherit", outline: "none",

@@ -10,7 +10,6 @@ import ResultsPage from './components/userDashboard/pages/Results.jsx'
 import JobsPage from './components/userDashboard/pages/Jobs.jsx'
 import LeaderboardPage from './components/userDashboard/pages/Leaderboard.jsx'
 import AchievementsPage from './components/userDashboard/pages/Achievements.jsx'
-import MessagesPage from './components/userDashboard/pages/Messages.jsx'
 import ProfilePage from './components/userDashboard/pages/Profile.jsx'
 import { ThemeProvider } from './components/ThemeContext.js'
 
@@ -30,7 +29,6 @@ const App = () => {
           <Route path="jobs" element={<JobsPage />} />
           <Route path="leaderboard" element={<LeaderboardPage />} />
           <Route path="achievements" element={<AchievementsPage />} />
-          <Route path="messages" element={<MessagesPage />} />
           <Route path="profile" element={<ProfilePage />} />
         </Route>
       </Routes>

@@ -94,7 +94,7 @@ const JobCard = ({ job }) => {
   const { C } = useTheme();
   return (
     <div style={{
-      background: "rgba(16, 8, 40, 0.4)",
+      background: "rgba(193, 208, 225, 0.22)",
       border: `1px solid ${C.border}`,
       borderRadius: 16,
       padding: "20px 24px",
@@ -192,9 +192,9 @@ export default function Jobs() {
 
         {/* Filter Bar */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 32 }}>
-          <div style={{ position: "relative", flex: 1, maxWidth: 300 }}>
+          <div style={{ position: "relative",flex:1, maxWidth: 200,marginRight:"42px" }}>
             <span style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)" }}>
-              <SearchIcon />
+              <SearchIcon color="gray" />
             </span>
             <input 
               type="text" 
