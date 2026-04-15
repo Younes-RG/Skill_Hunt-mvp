@@ -1,132 +1,65 @@
-import React, { useState } from 'react'
-import { SiGoogle, SiGithub } from 'react-icons/si';
-import "./Login.css";
-import { Link, useNavigate } from 'react-router-dom';
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import "./Login.css"; // Réutilise le même CSS pour la cohérence
 
-const Login = () => {
-  const navigate = useNavigate()
-  const [formData, setFormData] = useState({
-    email: "",
-    password: ""
-  });
-  const [showPassword, setShowPassword] = useState(false);
+export default function LoginPage() {
+  const navigate = useNavigate();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [credentials, setCredentials] = useState({ email: "", password: "" });
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+  const handleChange = (e) => setCredentials({ ...credentials, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-
-    if (!formData.email || !formData.password) {
-      setError("Please fill all fields.");
-      return;
-    }
-
     setLoading(true);
 
-     try {
-      const response = await fetch("http://localhost:5000/api/login", {
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/token/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(credentials),
       });
 
-      if (!response.ok) throw new Error("Login failed");
+      const data = await response.json();
 
-      
-      console.log("Login successful");
-      navigate("/dashboard"); 
+      if (data.status === true) {
+        // Connexion réussie ! Les cookies sont déjà gérés par le navigateur
+        console.log("Login successful");
+        navigate("/dashboard"); // Remplace par ta page d'accueil après login
+      } else {
+        // Affiche "Authentication failed" ou les détails du crash
+        setError(data.details || "Invalid email or password");
+      }
     } catch (err) {
-      setError("Invalid email or password");
-    }
-
+      setError("Unable to connect to server.");
+    } finally {
       setLoading(false);
+    }
   };
+
   return (
-    <div className="container">
-          <div className="card-login">
-    
-            <div className="logo-login">
-              <div className="logo-box"></div>
-              <h2>SkillHunt</h2>
-            </div>
-    
-            <h1>Welcome Back</h1>
-            <p className="subtitle">
-              Sign in to your account to continue
-            </p>
-    
-    <form onSubmit={handleSubmit}>
-            <div className="input-group">
-              <label>Email Address</label>
-              <input 
-              className='input'
-              type="email" 
-              name='email'
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@example.com" 
-              />
-            </div>
-    
-            <div className="input-group">
-              <div className="password-header">
-                <label>Password</label>
-                <Link to="/forgot-password" className="forgot">Forgot password?</Link>
-              </div>
-    
-              <div className="password-wrapper">
-                <input
-                className='input'
-                  type={showPassword ? "text" : "password"}
-                  name="password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  placeholder="Enter your password"
-                />
-                <span
-                  className="toggle"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  👁
-                </span>
-              </div>
-            </div>
-    
-              {error && <p className="error">{error}</p>}
+    <div className="page-bg">
+      <div className="card">
+        <div className="title-create">Login to SkillHunt</div>
+        <form className="form" onSubmit={handleSubmit}>
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="example@gmail.com" onChange={handleChange} required />
+          
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••" onChange={handleChange} required />
 
-            <button type='submit' className="signin-btn" disabled={loading}>
-               {loading ? "Signing In..." : "Sign In"}
-              </button>
-    
-    </form>
-            <div className="divider">
-              <span>Or continue with</span>
-            </div>
-    
-        <div className="social-btn">
-          <button className="btn">
-            <SiGoogle className="icon" />  Google
+          {error && <p className="error-message" style={{color: 'red'}}>{error}</p>}
+
+          <button type="submit" className="btn-primary" disabled={loading} style={{marginTop: '20px'}}>
+            {loading ? "Logging in..." : "Login"}
           </button>
-          <button className="btn">
-            <SiGithub className="icon" />  GitHub
-          </button>
-        </div>
-        
-            <div className="signup">
-              Don't have an account? <Link to="/register" className='signup-link'>Sign up</Link>
-            </div>
-    
-          </div>
-        </div>
-  )
+        </form>
+        <p className="footer-text">
+          Don't have an account? <Link to="/register">Register</Link>
+        </p>
+      </div>
+    </div>
+  );
 }
-
-export default Login
