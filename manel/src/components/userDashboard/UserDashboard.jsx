@@ -7,6 +7,7 @@ export default function SkillHuntDashboard() {
   const { C } = useTheme();
   const { isMobile } = useResponsive();
   return (
+    
     <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", minHeight: "100vh", background: C.bgBase, fontFamily: "'DM Sans', 'Inter', sans-serif" }}>
        {!isMobile && <Sidebar />}
       <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />

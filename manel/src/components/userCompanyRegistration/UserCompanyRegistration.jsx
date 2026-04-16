@@ -25,15 +25,20 @@ export default function RegisterPage() {
     }
     setLoading(true);
 
-    const payload = {
-      email: formData.email,
-      password: formData.password,
-      role: isCompany ? "COMPANY" : "CANDIDATE",
-      full_name: formData.fullName,
-      company_name: isCompany ? formData.companyName : "",
-      contact_name: isCompany ? formData.contactName : "",
-    };
 
+const parts = formData.fullName.trim().split(/\s+/); // Sépare par les espaces
+const firstName = parts[0] || ""; // Le premier mot
+const lastName = parts.slice(1).join(" ") || ""; // Tout le reste (pour les noms composés)
+
+const payload = {
+  email: formData.email,
+  password: formData.password,
+  first_name: firstName,   // Envoie "Ahmed"
+  last_name: lastName,     // Envoie "Jawad"
+  role: isCompany ? "COMPANY" : "CANDIDATE",
+  company_name: isCompany ? formData.companyName : "",
+  contact_name: isCompany ? formData.contactName : "",
+};
     try {
       
       const response = await fetch("http://localhost:8000/api/registration/", {
@@ -44,7 +49,7 @@ export default function RegisterPage() {
       });
       const data = await response.json();
       if (data.status === true) {
-        navigate("/login");
+        navigate("/dashboard");
       } else {
         setError(data.details || "Registration failed");
       }

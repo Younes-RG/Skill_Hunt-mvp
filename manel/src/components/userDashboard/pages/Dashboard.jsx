@@ -1,6 +1,6 @@
 import React from 'react';
 import Topbar from '../../Topbar';
-import { STATS, TESTS, RECENT, JOBS, GridIcon, EditIcon, DbIcon, ApiIcon } from '../theme';
+import { STATS, TESTS, RECENT, EditIcon, DbIcon, ApiIcon } from '../theme';
 import { useTheme } from '../../ThemeContext';
 import useResponsive from '../ResponsiveHook';
 // ── Card & Section header ─────────────────────────────────
