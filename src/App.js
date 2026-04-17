@@ -1,25 +1,39 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import './styles/globals.css';
 import './App.css';
 
-function App() {
+import Sidebar from './components/Sidebar';
+import TopBar from './components/TopBar';
+
+import Dashboard from './pages/Dashboard';
+import TestPosts from './pages/TestPosts';
+import CreateTest from './pages/CreateTest';
+import Candidates from './pages/Candidates';
+import Rankings from './pages/Rankings';
+import Messages from './pages/Messages';
+import Settings from './pages/Settings';
+
+const pages = {
+  dashboard: Dashboard,
+  testposts: TestPosts,
+  createtest: CreateTest,
+  candidates: Candidates,
+  rankings: Rankings,
+  messages: Messages,
+  settings: Settings,
+};
+
+export default function App() {
+  const [activePage, setActivePage] = useState('dashboard');
+  const PageComponent = pages[activePage] || Dashboard;
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-layout">
+      <Sidebar active={activePage} setActive={setActivePage} />
+      <div className="app-main">
+        <TopBar page={activePage} />
+        <PageComponent />
+      </div>
     </div>
   );
 }
-
-export default App;
