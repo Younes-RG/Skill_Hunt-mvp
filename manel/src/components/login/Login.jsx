@@ -1,61 +1,116 @@
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import "./Login.css"; // Réutilise le même CSS pour la cohérence
+import { useState, useEffect } from 'react';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import './Login.css';
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const [error, setError] = useState("");
+  const location = useLocation();
+  const { login, isAuthenticated } = useAuth();
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [credentials, setCredentials] = useState({ email: "", password: "" });
+  const [credentials, setCredentials] = useState({ email: '', password: '' });
+  const [activationData, setActivationData] = useState(null);
 
-  const handleChange = (e) => setCredentials({ ...credentials, [e.target.name]: e.target.value });
+  const fromState = location.state || {};
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      const destination = fromState?.from?.pathname || '/dashboard';
+      navigate(destination, { replace: true });
+    }
+  }, [isAuthenticated, navigate, fromState]);
+
+  useEffect(() => {
+    if (fromState?.fromActivation) {
+      setActivationData({
+        email: fromState.email,
+        role: fromState.role,
+      });
+      setCredentials((prev) => ({ ...prev, email: fromState.email || '' }));
+    }
+  }, [fromState]);
+
+  const handleChange = (e) => {
+    setCredentials({ ...credentials, [e.target.name]: e.target.value });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
+    setError('');
     setLoading(true);
 
-    try {
-      const response = await fetch("http://127.0.0.1:8000/api/token/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(credentials),
-      });
+    const result = await login(credentials.email, credentials.password);
 
-      const data = await response.json();
-
-      if (data.status === true) {
-        // Connexion réussie ! Les cookies sont déjà gérés par le navigateur
-        console.log("Login successful");
-        navigate("/dashboard"); // Remplace par ta page d'accueil après login
-      } else {
-        // Affiche "Authentication failed" ou les détails du crash
-        setError(data.details || "Invalid email or password");
-      }
-    } catch (err) {
-      setError("Unable to connect to server.");
-    } finally {
-      setLoading(false);
+    if (result.success) {
+      navigate('/dashboard');
+    } else {
+      setError(result.error || 'Invalid email or password');
     }
+
+    setLoading(false);
+  };
+
+  const handleGoogleAuth = () => {
+    window.location.href = 'http://localhost:8000/api/auth/google/initiate/';
   };
 
   return (
     <div className="page-bg">
       <div className="card">
         <div className="title-create">Login to SkillHunt</div>
+
+        {activationData && (
+          <div className="success-banner">
+            Account activated! Please login with your credentials.
+          </div>
+        )}
+
         <form className="form" onSubmit={handleSubmit}>
           <label>Email Address</label>
-          <input type="email" name="email" placeholder="example@gmail.com" onChange={handleChange} required />
-          
+          <input
+            type="email"
+            name="email"
+            placeholder="example@gmail.com"
+            value={credentials.email}
+            onChange={handleChange}
+            required
+          />
+
           <label>Password</label>
-          <input type="password" name="password" placeholder="••••••••" onChange={handleChange} required />
+          <input
+            type="password"
+            name="password"
+            placeholder="••••••••"
+            onChange={handleChange}
+            required
+          />
 
-          {error && <p className="error-message" style={{color: 'red'}}>{error}</p>}
+          {error && <p className="error-message" style={{ color: 'red' }}>{error}</p>}
 
-          <button type="submit" className="btn-primary" disabled={loading} style={{marginTop: '20px'}}>
-            {loading ? "Logging in..." : "Login"}
+          <button
+            type="submit"
+            className="btn-primary"
+            disabled={loading}
+            style={{ marginTop: '20px' }}
+          >
+            {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
+
+        <div className="divider">
+          <span>or</span>
+        </div>
+
+        <button type="button" className="btn-google" onClick={handleGoogleAuth}>
+          <img
+            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+            alt="Google"
+            className="google-icon"
+          />
+          Continue with Google
+        </button>
+
         <p className="footer-text">
           Don't have an account? <Link to="/register">Register</Link>
         </p>

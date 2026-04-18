@@ -1,9 +1,27 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { NAV, UserIcon } from './userDashboard/theme';
 import { useTheme } from './ThemeContext';
+import { useAuth } from '../context/AuthContext';
 
 export default function Sidebar() {
   const { C } = useTheme();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login');
+  };
+
+  const getInitials = (email) => {
+    if (!email) return 'U';
+    return email.substring(0, 2).toUpperCase();
+  };
+
+  const getDisplayName = (email) => {
+    if (!email) return 'User';
+    return email.split('@')[0];
+  };
 
   return (
     <aside style={{
@@ -93,19 +111,25 @@ export default function Sidebar() {
         Profile
       </NavLink>
 
-      <div style={{
-        padding: "14px 20px", borderTop: `1px solid ${C.border}`,
-        display: "flex", alignItems: "center", gap: 10, cursor: "pointer",
-      }}>
+      <div 
+        onClick={handleLogout}
+        style={{
+          padding: "14px 20px", borderTop: `1px solid ${C.border}`,
+          display: "flex", alignItems: "center", gap: 10, cursor: "pointer",
+          transition: "background 0.18s",
+        }}
+        onMouseEnter={(e) => e.currentTarget.style.background = "rgba(239, 68, 68, 0.1)"}
+        onMouseLeave={(e) => e.currentTarget.style.background = "transparent"}
+      >
         <div style={{
           width: 34, height: 34, borderRadius: 8, flexShrink: 0,
           background: C.gradMain,
           display: "flex", alignItems: "center", justifyContent: "center",
           fontFamily: "'Space Mono', monospace", fontSize: 13, fontWeight: 700, color: "#fff",
-        }}>AJ</div>
+        }}>{getInitials(user?.email)}</div>
         <div style={{ overflow: "hidden" }}>
-          <div style={{ fontSize: 13, fontWeight: 600, color: C.textPrimary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Ahmed Jawad</div>
-          <div style={{ fontSize: 11, color: C.accent, fontFamily: "'Space Mono', monospace" }}>Level 12 · Elite Dev</div>
+          <div style={{ fontSize: 13, fontWeight: 600, color: C.textPrimary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{getDisplayName(user?.email)}</div>
+          <div style={{ fontSize: 11, color: C.accent, fontFamily: "'Space Mono', monospace" }}>Click to logout</div>
         </div>
       </div>
     </aside>
