@@ -42,6 +42,7 @@ export default function Sidebar() {
               <NavLink
                 key={item.path}
                 to={item.path}
+                end={item.path === "/company"}
                 className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
               >
                 <span className="nav-icon">{item.icon}</span>

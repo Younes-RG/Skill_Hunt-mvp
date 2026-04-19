@@ -12,7 +12,7 @@ h2{
   color: white;
 }
 
-.card {
+.card-register {
   width: 100%;
   max-width: 600px;
   padding: 40px;
@@ -142,7 +142,7 @@ input::placeholder {
 }
 
 
-.btn-primary {
+.btn-register-primary {
   width: 100%;
   padding: 13px;
   border-radius: 6px;
@@ -154,7 +154,7 @@ input::placeholder {
   transition: 0.25s;
 }
 
-.btn-primary:hover {
+.btn-register-primary:hover {
   opacity: 0.9;
 }
 
@@ -271,7 +271,7 @@ input::placeholder {
   gap: 12px;
 }
 
-.btn-secondary {
+.btn-register-secondary {
   width: 100%;
   padding: 13px;
   border-radius: 6px;
@@ -283,6 +283,6 @@ input::placeholder {
   transition: 0.25s;
 }
 
-.btn-secondary:hover {
+.btn-register-secondary:hover {
   background: rgba(255, 255, 255, 0.1);
 }

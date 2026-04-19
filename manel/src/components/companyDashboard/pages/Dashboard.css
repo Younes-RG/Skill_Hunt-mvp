@@ -1,11 +1,12 @@
 .all {
     background-color: #07001a;
-    padding: 50px 20px;
-    padding-top: 50px; 
+    padding: 20px;
+    padding-top: 80px; 
     min-height: 100vh;
     color: white;
     font-family: "Inter", sans-serif;
 }
+
 .overview-container {
     padding: 20px;
     border-radius: 16px;

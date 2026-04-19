@@ -1,5 +1,8 @@
 .sidebar {
-  min-height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
   width: 240px;
   padding: 32px 16px;
   background: #07001A;
@@ -7,7 +10,9 @@
   flex-direction: column;
   border-right: 1px solid rgba(255, 255, 255, 0.07);
   box-sizing: border-box;
+  z-index: 1001;
 }
+
 
 /* LOGO */
 .sidebar-logo {

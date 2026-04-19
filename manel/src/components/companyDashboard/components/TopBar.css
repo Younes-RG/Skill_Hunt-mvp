@@ -18,6 +18,13 @@
   z-index: 1000;
 }
 
+@media (max-width: 768px) {
+  .topbar {
+    left: 0;
+  }
+}
+
+
 /* LEFT */
 .topbar-left h3 {
   color: rgba(232, 227, 248, 1);

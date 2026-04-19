@@ -76,7 +76,7 @@ export default function RegisterPage() {
   if (success) {
     return (
       <div className="page-bg">
-        <div className="card success-card">
+        <div className="card-register success-card">
           <div className="success-icon">&#10003;</div>
           <h2 className="title-create">Registration Successful!</h2>
           <p className="success-message">
@@ -84,12 +84,12 @@ export default function RegisterPage() {
             Please check your email and click the link to activate your account.
           </p>
           <div className="success-actions">
-            <Link to="/login" className="btn-primary">
+            <Link to="/login" className="btn-register-primary">
               Go to Login
             </Link>
             <button
               type="button"
-              className="btn-secondary"
+              className="btn-register-secondary"
               onClick={() => {
                 setSuccess(false);
                 setFormData({
@@ -112,12 +112,12 @@ export default function RegisterPage() {
 
   return (
     <div className="page-bg">
-      <div className="logo-box-register">
-        <div className="logo-icon" />
-        <div className="logo-text">SkillHunt</div>
-      </div>
+      <div className="card-register">
+        <div className="logo-box-register">
+          <div className="logo-icon" />
+          <div className="logo-text">SkillHunt</div>
+        </div>
 
-      <div className="card">
         <div className="title-create">Create Your Account</div>
 
         <div className="role-switch">
@@ -193,20 +193,21 @@ export default function RegisterPage() {
             </p>
           )}
 
-          <button type="submit" className="btn-primary" disabled={loading}>
+          <button type="submit" className="btn-register-primary" disabled={loading}>
             {loading ? 'Processing...' : 'Register'}
           </button>
         </form>
 
-        <div className="divider">
-          <span>or</span>
+        <div className="divider-register">
+          <p>or</p>
         </div>
 
-        <button type="button" className="btn-google" onClick={handleGoogleRegister}>
+        <button type="button" className="btn-register-secondary" onClick={handleGoogleRegister} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
           <img
             src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
             alt="Google"
             className="google-icon"
+            style={{ filter: 'none' }}
           />
           Continue with Google
         </button>

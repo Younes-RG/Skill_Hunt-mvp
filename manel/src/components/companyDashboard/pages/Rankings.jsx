@@ -80,9 +80,9 @@ export default function Rankings() {
         </div>
       </div>
 
-      <div className="card" style={{ marginTop: 16 }}>
-        <div className="card-title" style={{ marginBottom: 14 }}>Full Rankings</div>
-        <table className="data-table">
+      <div className="card" style={{ marginTop: 16, overflowX: 'auto' }}>
+        <div className="card-title" style={{ marginBottom: 14, padding: '18px 20px 0' }}>Full Rankings</div>
+        <table className="data-table" style={{ minWidth: 800 }}>
           <thead>
             <tr>
               <th>RANK</th>
