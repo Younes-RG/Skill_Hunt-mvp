@@ -78,11 +78,10 @@ export const register = async (userData) => {
   };
 
   if (userData.role === 'CANDIDATE') {
-    payload.first_name = userData.first_name || userData.fullName?.split(' ')[0] || '';
-    payload.last_name = userData.last_name || userData.fullName?.split(' ').slice(1).join(' ') || '';
+    payload.first_name = userData.firstName;
+    payload.last_name = userData.secondName;
   } else if (userData.role === 'COMPANY') {
     payload.company_name = userData.companyName;
-    payload.contact_name = userData.contactName;
   }
 
   const response = await api.post('/registration/', payload);

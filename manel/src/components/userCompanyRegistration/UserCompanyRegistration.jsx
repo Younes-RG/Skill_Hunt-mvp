@@ -11,12 +11,12 @@ export default function RegisterPage() {
   const [success, setSuccess] = useState(false);
   const [registeredEmail, setRegisteredEmail] = useState('');
   const [formData, setFormData] = useState({
-    fullName: '',
+    firstName: '',
+    secondName: '',
     email: '',
     password: '',
     confirmPassword: '',
     companyName: '',
-    contactName: '',
   });
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -41,9 +41,9 @@ export default function RegisterPage() {
       email: formData.email,
       password: formData.password,
       role: isCompany ? 'COMPANY' : 'CANDIDATE',
-      fullName: formData.fullName,
+      firstName: formData.firstName,
+      secondName: formData.secondName,
       companyName: isCompany ? formData.companyName : '',
-      contactName: isCompany ? formData.contactName : '',
     };
 
     try {
@@ -93,12 +93,12 @@ export default function RegisterPage() {
               onClick={() => {
                 setSuccess(false);
                 setFormData({
-                  fullName: '',
+                  firstName: '',
+                  secondName: '',
                   email: '',
                   password: '',
                   confirmPassword: '',
                   companyName: '',
-                  contactName: '',
                 });
               }}
             >
@@ -139,30 +139,30 @@ export default function RegisterPage() {
 
         <form className="form" onSubmit={handleSubmit}>
           {!isCompany ? (
-            <input
-              type="text"
-              name="fullName"
-              placeholder="Full Name"
-              onChange={handleChange}
-              required
-            />
-          ) : (
             <>
               <input
                 type="text"
-                name="companyName"
-                placeholder="Company Name"
+                name="firstName"
+                placeholder="First Name"
                 onChange={handleChange}
                 required
               />
               <input
                 type="text"
-                name="contactName"
-                placeholder="Contact Name"
+                name="secondName"
+                placeholder="Second Name"
                 onChange={handleChange}
                 required
               />
             </>
+          ) : (
+            <input
+              type="text"
+              name="companyName"
+              placeholder="Company Name"
+              onChange={handleChange}
+              required
+            />
           )}
 
           <input

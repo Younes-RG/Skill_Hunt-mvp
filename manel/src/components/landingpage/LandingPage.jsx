@@ -1,15 +1,16 @@
 import React from 'react'
 import { motion } from "framer-motion";
 import "./LandingPage.css"
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
-import { 
-  SunIcon, 
-  MoonIcon, 
-  UserIcon, 
-  BriefcaseIcon, 
-  TrophyIcon, 
-  ShieldIcon, 
+import { useAuth } from '../../context/AuthContext';
+import {
+  SunIcon,
+  MoonIcon,
+  UserIcon,
+  BriefcaseIcon,
+  TrophyIcon,
+  ShieldIcon,
   TrendingUpIcon,
   SearchIcon,
   ClockIcon
@@ -34,12 +35,27 @@ const staggerContainer = {
 
 const LandingPage = () => {
   const { C, isDark, toggleTheme } = useTheme();
+  const { isAuthenticated, user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
+
+  const handleDashboard = () => {
+    if (user?.role === 'company') {
+      navigate('/company');
+    } else {
+      navigate('/dashboard');
+    }
+  };
 
   return (
     <div className='landing-wrapper' style={{ background: C.bgDeep, color: C.textPrimary }}>
-      
+
       {/* Navigation */}
-      <nav className='lp-navbar' style={{ 
+      <nav className='lp-navbar' style={{
         background: isDark ? 'rgba(6, 0, 22, 0.8)' : 'rgba(255, 255, 255, 0.8)',
         borderBottom: `1px solid ${C.border}`
       }}>
@@ -48,7 +64,7 @@ const LandingPage = () => {
             <div className='lp-logo-box' />
             <span className='lp-logo-text'>SkillHunt</span>
           </div>
-          
+
           <div className='lp-nav-links'>
             <a href="#how-it-works" className='lp-nav-link' style={{ color: C.textPrimary }}>How it Works</a>
             <a href="#features" className='lp-nav-link' style={{ color: C.textPrimary }}>Features</a>
@@ -56,7 +72,7 @@ const LandingPage = () => {
           </div>
 
           <div className='lp-nav-right'>
-             <button 
+             <button
               onClick={toggleTheme}
               style={{
                 background: 'transparent',
@@ -73,13 +89,33 @@ const LandingPage = () => {
             >
               {isDark ? <SunIcon /> : <MoonIcon />}
             </button>
-            
-            <Link to="/login">
-              <button className='lp-login-btn' style={{ color: C.textPrimary }}>Login</button>
-            </Link>
-            <Link to="/register?type=user">
-              <button className='lp-get-started-btn'>Get Started</button>
-            </Link>
+
+            {isAuthenticated ? (
+              <>
+                <button
+                  onClick={handleDashboard}
+                  className='lp-login-btn'
+                  style={{ color: C.textPrimary }}
+                >
+                  Dashboard
+                </button>
+                <button
+                  onClick={handleLogout}
+                  className='lp-get-started-btn'
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login">
+                  <button className='lp-login-btn' style={{ color: C.textPrimary }}>Login</button>
+                </Link>
+                <Link to="/register?type=user">
+                  <button className='lp-get-started-btn'>Get Started</button>
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </nav>
