@@ -11,6 +11,14 @@ import JobsPage from './components/userDashboard/pages/Jobs.jsx';
 import LeaderboardPage from './components/userDashboard/pages/Leaderboard.jsx';
 import AchievementsPage from './components/userDashboard/pages/Achievements.jsx';
 import ProfilePage from './components/userDashboard/pages/Profile.jsx';
+import CompanyDashboard from './components/companyDashboard/CompanyDashboard.jsx';
+import CompanyDashboardPage from './components/companyDashboard/pages/Dashboard.jsx';
+import CompanyTestPostsPage from './components/companyDashboard/pages/TestPosts.jsx';
+import CompanyCreateTestPage from './components/companyDashboard/pages/CreateTest.jsx';
+import CompanyCandidatesPage from './components/companyDashboard/pages/Candidates.jsx';
+import CompanyRankingsPage from './components/companyDashboard/pages/Rankings.jsx';
+import CompanyMessagesPage from './components/companyDashboard/pages/Messages.jsx';
+import CompanySettingsPage from './components/companyDashboard/pages/Settings.jsx';
 import { ThemeProvider } from './components/ThemeContext.js';
 import { AuthProvider } from './context/AuthContext.js';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -62,7 +70,7 @@ const App = () => {
             <Route
               path="/dashboard"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute allowedRoles={['CANDIDATE']}>
                   <UserDashboard />
                 </ProtectedRoute>
               }
@@ -74,6 +82,23 @@ const App = () => {
               <Route path="leaderboard" element={<LeaderboardPage />} />
               <Route path="achievements" element={<AchievementsPage />} />
               <Route path="profile" element={<ProfilePage />} />
+            </Route>
+
+            <Route
+              path="/company"
+              element={
+                <ProtectedRoute allowedRoles={['COMPANY']}>
+                  <CompanyDashboard />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<CompanyDashboardPage />} />
+              <Route path="testposts" element={<CompanyTestPostsPage />} />
+              <Route path="createtest" element={<CompanyCreateTestPage />} />
+              <Route path="candidates" element={<CompanyCandidatesPage />} />
+              <Route path="rankings" element={<CompanyRankingsPage />} />
+              <Route path="messages" element={<CompanyMessagesPage />} />
+              <Route path="settings" element={<CompanySettingsPage />} />
             </Route>
           </Routes>
         </BrowserRouter>

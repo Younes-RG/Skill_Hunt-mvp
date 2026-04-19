@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { login as apiLogin, logout as apiLogout, refreshToken } from '../services/api';
+import api from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -13,42 +14,64 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // Check auth by asking backend on app start
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-    setLoading(false);
-  }, []);
-
-const login = async (email, password) => {
-  setError(null);
-  try {
-    const response = await apiLogin(email, password); // { status, user }
-
-    if (!response.status || !response.user) {
-      throw new Error("Login failed");
-    }
-
-    const userData = {
-      id: response.user.id,
-      email: response.user.email,
-      role: response.user.role,
+    const verifyAuth = async () => {
+      try {
+        // Ask backend if we are authenticated
+        // HttpOnly cookies are sent automatically
+        const response = await api.get('/auth/me/');
+        
+        if (response.data.status && response.data.user) {
+          const userData = {
+            id: response.data.user.id,
+            email: response.data.user.email,
+            role: response.data.user.role,
+          };
+          setUser(userData);
+          localStorage.setItem('user', JSON.stringify(userData));
+        }
+      } catch (err) {
+        // Not authenticated or token expired
+        setUser(null);
+        localStorage.removeItem('user');
+      } finally {
+        setLoading(false);
+      }
     };
 
-    setUser(userData);
-    localStorage.setItem('user', JSON.stringify(userData));
-    return { success: true, role: userData.role };
+    verifyAuth();
+  }, []);
 
-  } catch (err) {
-    const errorMsg = err.response?.data?.details || 'Authentication failed';
-    setError(errorMsg);
-    return { success: false, error: errorMsg };
-  }
-};
+  const login = async (email, password) => {
+    setError(null);
+    try {
+      const response = await apiLogin(email, password);
+      
+      if (!response.status || !response.user) {
+        throw new Error('Login failed');
+      }
+      
+      const userData = {
+        id: response.user.id,
+        email: response.user.email,
+        role: response.user.role,
+      };
+      
+      setUser(userData);
+      localStorage.setItem('user', JSON.stringify(userData));
+      
+      return { success: true, role: userData.role };
+    } catch (err) {
+      const errorMsg = err.response?.data?.details || 'Authentication failed';
+      setError(errorMsg);
+      return { success: false, error: errorMsg };
+    }
+  };
 
   const logout = async () => {
     try {
+      // Backend clears HttpOnly cookies automatically
       await apiLogout();
     } catch (err) {
       console.error('Logout error:', err);
@@ -69,7 +92,7 @@ const login = async (email, password) => {
       await refreshToken();
       return true;
     } catch (err) {
-      logout();
+      await logout();
       return false;
     }
   };

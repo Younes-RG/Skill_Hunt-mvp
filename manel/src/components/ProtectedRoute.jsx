@@ -5,6 +5,11 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
   const { isAuthenticated, loading, user } = useAuth();
   const location = useLocation();
 
+  const getRedirectPath = (role) => {
+    if (role === 'COMPANY') return '/company';
+    return '/dashboard';
+  };
+
   if (loading) {
     return (
       <div style={{
@@ -25,7 +30,8 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
   }
 
   if (allowedRoles && user?.role && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/dashboard" replace />;
+    const redirectPath = getRedirectPath(user.role);
+    return <Navigate to={redirectPath} replace />;
   }
 
   return children;

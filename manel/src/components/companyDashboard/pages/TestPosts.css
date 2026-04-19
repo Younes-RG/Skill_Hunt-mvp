@@ -1,0 +1,366 @@
+/* ─── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Page Layout ───────────────────────────────────────────── */
+.page.testposts {
+    background-color: #07001a;
+    padding: 50px 20px;
+    padding-top: 70px; 
+    min-height: 100vh;
+    color: white;
+    font-family: "Inter", sans-serif;
+}
+
+/* ─── Page Header ───────────────────────────────────────────── */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #E8E3F8;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.page-sub {
+  font-size: 13px;
+  color: #4D4669;
+  margin-top: 4px;
+}
+
+/* ─── Summary Stat Cards ────────────────────────────────────── */
+.stat-grid.four {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-card1 {
+  background: #FFFFFF08;
+  border: 1px solid #FFFFFF12;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.stat-card2{
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 10px; /* bigger round like your image */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* smooth look */
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.stat-icon svg{
+  width: 15px;
+  height: 15px;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: #E8E3F8;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #4D4669;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.stat-change {
+  font-size: 11.5px;
+  font-weight: 500;
+  margin-top: 6px;
+}
+.stat-change.up   { color: #3ECF7A; }
+.stat-change.down { color: #E8A83A; }
+
+/* ─── Filter Bar ────────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: #FFFFFF08;
+  border: 1px solid #FFFFFF12;
+  color: #8B82AA;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: inherit;
+}
+
+.filter-btn:hover {
+  border-color: #FFFFFF12;
+  color: #8B82AA;
+}
+
+.filter-btn.active {
+  background: #FFFFFF08;
+  border-color: #FFFFFF12;
+  color: #8B82AA;
+}
+
+/* ─── Primary Button ────────────────────────────────────────── */
+.btn-primary {
+  background: #7B6EF626;
+  color: #B4AEF9;
+  border: 1px solid #7B6EF64D;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.1s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background: #7B6EF626;
+  transform: translateY(-1px);
+}
+
+/* ─── Outline Button ────────────────────────────────────────── */
+.btn-outline {
+  background: #FFFFFF08;
+  color: #8B82AA;
+  border: 1px solid #FFFFFF12;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: inherit;
+}
+
+.btn-outline:hover {
+  border-color: #FFFFFF12;
+  background: #7B6EF626;
+}
+
+/* ─── Test Cards Grid ───────────────────────────────────────── */
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ─── Individual Test Card ──────────────────────────────────── */
+.test-card {
+  background: #FFFFFF08;
+  border: 1px solid #FFFFFF12;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s, transform 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+
+.test-card:hover {
+  border-color: rgba(123, 110, 246, 0.15);;
+  transform: translateY(-2px);
+}
+
+/* Top row: icon + badges */
+.test-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.test-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.test-icon svg{
+  width: 20px;
+  height: 20px;
+}
+
+.test-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Difficulty badges */
+.diff-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  text-transform: uppercase;
+}
+
+.diff-badge.red    { background: #E0585812;  color: #E05858; border: 1px solid #E058582E; }
+.diff-badge.purple { background: #7B6EF614; color: #B4AEF9; border: 1px solid #7B6EF638; }
+.diff-badge.yellow { background: #E8A83A12; color: #E8A83A; border: 1px solid #E8A83A2E; }
+.diff-badge.green  { background: #3ECF7A12;  color: #3ECF7A; border: 1px solid #3ECF7A2E; }
+
+/* Status badges */
+.status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 10px;
+}
+
+.status-badge.green  { background: #3ECF7A12;  color: #3ECF7A; border: 1px solid #3ECF7A2E; }
+.status-badge.yellow { background: #E8A83A12; color: #E8A83A; border: 1px solid #E8A83A2E; }
+.status-badge.red    { background: #E0585812;  color: #E05858; border: 1px solid #E058582E; }
+
+/* Card body text */
+.test-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #E8E3F8;
+  line-height: 1.3;
+  letter-spacing: -0.1px;
+}
+
+.test-sub {
+  font-size: 12.5px;
+  color: #4D4669;
+  line-height: 1.4;
+}
+
+/* Skill tags */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.skill-tag {
+  background: #1e2535;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid #263045;
+  white-space: nowrap;
+}
+
+/* Stats row */
+.test-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.test-stat {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+.haka{
+  display: flex;
+  flex-direction: column;
+  color: #E8E3F8;
+  font-size: 13.5;
+}
+.haka span{
+  font-weight: 400;
+  font-size: 11px;
+  color: #4D4669;
+}
+
+/* Progress */
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #4D4669;
+  margin-top: 6px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 5px;
+  background: #FFFFFF0D;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* Card footer actions */
+.test-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.test-actions .btn-outline,
+.test-actions .btn-primary {
+  flex: 1;
+  text-align: center;
+}
+
+/* ─── Responsive ────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .test-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-grid.four { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .page.testposts { padding: 16px; }
+  .test-grid { grid-template-columns: 1fr; }
+  .stat-grid.four { grid-template-columns: repeat(2, 1fr); }
+}

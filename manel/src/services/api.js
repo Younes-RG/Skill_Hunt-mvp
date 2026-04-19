@@ -7,28 +7,43 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  withCredentials: true,
+  withCredentials: true, // sends HttpOnly cookies automatically
 });
 
+// Request interceptor
 api.interceptors.request.use(
-  (config) => {
-    return config;
-  },
+  (config) => config,
   (error) => Promise.reject(error)
 );
 
+// Response interceptor - handles expired tokens
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    // Skip refresh if already retried or if it's auth endpoints
+    const isAuthEndpoint = 
+      originalRequest.url.includes('/token/') ||
+      originalRequest.url.includes('/logOut/') ||
+      originalRequest.url.includes('/current-user/');
+
+    if (
+      error.response?.status === 401 &&
+      !originalRequest._retry &&
+      !isAuthEndpoint
+    ) {
       originalRequest._retry = true;
 
       try {
+        // Try to refresh token
+        // HttpOnly refresh cookie sent automatically
         await api.post('/token/refresh/');
+        
+        // Retry original request
         return api(originalRequest);
       } catch (refreshError) {
+        // Refresh failed → logout
         localStorage.removeItem('user');
         window.location.href = '/login';
         return Promise.reject(refreshError);
