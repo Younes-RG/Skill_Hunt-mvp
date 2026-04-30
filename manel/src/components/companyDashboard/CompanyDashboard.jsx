@@ -5,7 +5,6 @@ import { useTheme } from "../ThemeContext";
 import useResponsive from "../userDashboard/ResponsiveHook.jsx";
 
 export default function CompanyDashboard() {
-  const { C } = useTheme();
   const { isMobile } = useResponsive();
   const location = useLocation();
 

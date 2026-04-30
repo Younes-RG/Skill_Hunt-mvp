@@ -11,7 +11,6 @@ import {
   BriefcaseIcon,
   TrophyIcon,
   ShieldIcon,
-  TrendingUpIcon,
   SearchIcon,
   ClockIcon
 } from '../userDashboard/theme';

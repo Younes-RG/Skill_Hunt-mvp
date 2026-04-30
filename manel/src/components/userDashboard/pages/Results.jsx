@@ -6,7 +6,6 @@ import { useTheme } from '../../ThemeContext';
 // ── Custom Components ──────────────────────────────────────
 function StatCard({ label, value, trend, color }) {
   const { C } = useTheme();
-  const appliedColor = color || C.accent;
   return (
     <div style={{
       flex: 1, background: C.bgCard, border: `1px solid ${C.border}`, borderRadius: 12, padding: "20px 24px"
@@ -123,7 +122,7 @@ function CategoryBreakdownChart() {
 
 // ── Main Page ──────────────────────────────────────────────
 export default function Results() {
-  const { C, isDark } = useTheme();
+  const { C } = useTheme();
   
   const history = [
     { name: "Advanced React Patterns",   cat: "Frontend",  date: "Mar 12", passed: true },

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import './Login.css';
@@ -12,7 +12,7 @@ export default function LoginPage() {
   const [credentials, setCredentials] = useState({ email: '', password: '' });
   const [activationData, setActivationData] = useState(null);
 
-  const fromState = location.state || {};
+  const fromState = useMemo(() => location.state || {}, [location.state]);
 
   useEffect(() => {
     if (isAuthenticated) {

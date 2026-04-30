@@ -23,7 +23,6 @@ import { ThemeProvider } from './components/ThemeContext.js';
 import { AuthProvider } from './context/AuthContext.js';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import AccountActivation from './components/accountActivation/AccountActivation.jsx';
-import api from './services/api';
 
 const GoogleAuthHandler = () => {
   const location = useLocation();
