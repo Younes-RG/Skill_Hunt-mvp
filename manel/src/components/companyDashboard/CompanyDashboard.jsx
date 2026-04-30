@@ -1,7 +1,6 @@
 import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import TopBar from "./components/TopBar";
-import { useTheme } from "../ThemeContext";
 import useResponsive from "../userDashboard/ResponsiveHook.jsx";
 
 export default function CompanyDashboard() {
