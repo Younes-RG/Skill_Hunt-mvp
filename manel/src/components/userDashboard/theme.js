@@ -63,10 +63,10 @@ export const NAV = [
   {
     section: "Overview",
     items: [
-      { id: "dashboard",    label: "Dashboard",          badge: null, icon: <GridIcon /> },
-      { id: "tests",        label: "Tests & Challenges", badge: 8,    icon: <EditIcon /> },
-      { id: "results",      label: "My Results",         badge: null, icon: <ClockIcon /> },
-      { id: "jobs",         label: "Job Opportunities",  badge: null, icon: <BriefcaseIcon /> },
+      { id: "dashboard",    label: "Dashboard", icon: <GridIcon /> },
+      { id: "tests",        label: "Tests & Challenges",   icon: <EditIcon /> },
+      { id: "results",      label: "My Results",  icon: <ClockIcon /> },
+      { id: "jobs",         label: "Job Opportunities", icon: <BriefcaseIcon /> },
     ],
   },
   {
@@ -74,7 +74,6 @@ export const NAV = [
     items: [
       { id: "leaderboard",  label: "Leaderboard",  badge: null,               icon: <StarIcon /> },
       { id: "achievements", label: "Achievements", badge: null,               icon: <TrophyIcon /> },
-      { id: "messages",     label: "Messages",     badge: 3, badgeViolet: true, icon: <MessageIcon /> },
     ],
   },
 ];
@@ -93,10 +92,10 @@ export const TESTS = [
 ];
 
 export const RECENT = [
-  { name: "Frontend Master",    score: "92%",  passed: true },
-  { name: "API Security",       score: "88%",  passed: true },
-  { name: "Database Design",    score: "42%",  passed: false },
-  { name: "AWS Cloud Basics",   score: "95%",  passed: true },
+  { name: "Frontend Master",    company: "Amazon",  passed: true },
+  { name: "API Security",       company: "Netflix",  passed: true },
+  { name: "Database Design",    company: "Microsoft",  passed: false },
+  { name: "AWS Cloud Basics",   company: "Google",  passed: true },
 ];
 
 export const JOBS = [

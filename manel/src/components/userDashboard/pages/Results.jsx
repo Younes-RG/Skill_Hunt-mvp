@@ -126,14 +126,14 @@ export default function Results() {
   const { C, isDark } = useTheme();
   
   const history = [
-    { name: "Advanced React Patterns",   cat: "Frontend", score: 94, xp: "+230 XP", date: "Mar 12", passed: true },
-    { name: "Node.js Architecture",      cat: "Backend",  score: 88, xp: "+320 XP", date: "Mar 10", passed: true },
-    { name: "SQL Optimization",          cat: "Backend",  score: 76, xp: "+160 XP", date: "Mar 8",  passed: true },
-    { name: "System Design Basics",      cat: "Architecture", score: 41, xp: "--",    date: "Mar 5",  passed: false },
-    { name: "TypeScript Generics",       cat: "Frontend", score: 91, xp: "+280 XP", date: "Mar 2",  passed: true },
-    { name: "CSS Layout Mastery",        cat: "Frontend", score: 97, xp: "+150 XP", date: "Feb 28", passed: true },
-    { name: "Docker Fundamentals",       cat: "DevOps",   score: 83, xp: "+240 XP", date: "Feb 25", passed: true },
-    { name: "Python Data Basics",        cat: "Data",     score: 72, xp: "+180 XP", date: "Feb 20", passed: true },
+    { name: "Advanced React Patterns",   cat: "Frontend",  date: "Mar 12", passed: true },
+    { name: "Node.js Architecture",      cat: "Backend",  date: "Mar 10", passed: true },
+    { name: "SQL Optimization",          cat: "Backend",  date: "Mar 8",  passed: true },
+    { name: "System Design Basics",      cat: "Architecture", date: "Mar 5",  passed: false },
+    { name: "TypeScript Generics",       cat: "Frontend", date: "Mar 2",  passed: true },
+    { name: "CSS Layout Mastery",        cat: "Frontend", date: "Feb 28", passed: true },
+    { name: "Docker Fundamentals",       cat: "DevOps",   date: "Feb 25", passed: true },
+    { name: "Python Data Basics",        cat: "Data",      date: "Feb 20", passed: true },
   ];
 
   return (
@@ -177,7 +177,7 @@ export default function Results() {
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead>
               <tr style={{ background: "rgba(255,255,255,0.01)" }}>
-                {["Test Name", "Category", "Score", "XP Earned", "Date", "Result"].map((h, i) => (
+                {["Test Name", "Category", "Date", "Result"].map((h, i) => (
                   <th key={h} style={{ 
                     textAlign: "left", fontSize: 10, textTransform: "uppercase", 
                     letterSpacing: "1.2px", color: C.textMuted, padding: "14px 24px", 
@@ -195,18 +195,10 @@ export default function Results() {
                   <td style={{ padding: "18px 24px" }}>
                     <span style={{ 
                       fontSize: 10, fontWeight: 700, padding: "4px 10px", borderRadius: 6, 
-                      background: "rgba(167,139,250,0.08)", color: C.accentDim, border: `1px solid rgba(167,139,250,0.15)`
+                      background: "rgba(167, 139, 250, 0.43)", color: C.accentDim, border: `1px solid rgba(167,139,250,0.15)`
                     }}>{t.cat}</span>
                   </td>
-                  <td style={{ padding: "18px 24px" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                      <div style={{ width: 40, height: 4, background: "rgba(255,255,255,0.05)", borderRadius: 2 }}>
-                        <div style={{ width: `${t.score}%`, height: "100%", background: C.accent, borderRadius: 2 }} />
-                      </div>
-                      <span style={{ fontSize: 13, fontWeight: 700, color: C.textPrimary, fontFamily: "'Space Mono', monospace" }}>{t.score}</span>
-                    </div>
-                  </td>
-                  <td style={{ padding: "18px 24px", fontSize: 12, fontWeight: 600, color: C.accentBright }}>{t.xp}</td>
+                 
                   <td style={{ padding: "18px 24px", fontSize: 12, color: C.textSecond }}>{t.date}</td>
                   <td style={{ padding: "18px 24px" }}>
                     <span style={{ 

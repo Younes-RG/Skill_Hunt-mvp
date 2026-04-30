@@ -1,261 +1,221 @@
-import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import "./UserCompanyRegistration.css";
-import google from "../../assets/google.png";
-import github from "../../assets/github.png";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { register } from '../../services/api';
+import './UserCompanyRegistration.css';
 
 export default function RegisterPage() {
-  const location = useLocation();
   const navigate = useNavigate();
-  const params = new URLSearchParams(location.search);
-  const type = params.get("type");
-
-  const [isCompany, setIsCompany] = useState(type === "company");
-  const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
+  const [isCompany, setIsCompany] = useState(false);
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-
+  const [success, setSuccess] = useState(false);
+  const [registeredEmail, setRegisteredEmail] = useState('');
   const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    companyName: "",
-    contactName: "",
+    firstName: '',
+    secondName: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+    companyName: '',
   });
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-
-    // 1. Validations de base
-    if (!formData.email || !formData.password) {
-      setError("Please fill all required fields.");
-      return;
-    }
-
-    if (formData.password.length < 6) {
-      setError("Password must be at least 6 characters.");
-      return;
-    }
+    setError('');
 
     if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match.");
+      setError('Passwords do not match.');
+      return;
+    }
+
+    if (formData.password.length < 8) {
+      setError('Password must be at least 8 characters long.');
       return;
     }
 
     setLoading(true);
 
+    const payload = {
+      email: formData.email,
+      password: formData.password,
+      role: isCompany ? 'COMPANY' : 'CANDIDATE',
+      firstName: formData.firstName,
+      secondName: formData.secondName,
+      companyName: isCompany ? formData.companyName : '',
+    };
+
     try {
-      // 2. SIMULATION D'API (Pas besoin de serveur backend ici)
-      // On attend 1.5 seconde pour simuler l'envoi des données
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const response = await register(payload);
 
-      // 3. LOGIQUE DE REDIRECTION
-      // Une fois le délai passé, on considère l'inscription réussie
-      console.log("Inscription réussie (Simulée) ! Données :", {
-        ...formData,
-        role: isCompany ? "company" : "user",
-      });
-
-      // On redirige vers le dashboard que nous avons créé ensemble
-      navigate("/dashboard");
-
+      if (response.status === true) {
+        setSuccess(true);
+        setRegisteredEmail(formData.email);
+      } else {
+        setError(response.details || 'Registration failed');
+      }
     } catch (err) {
-      // Ce bloc ne s'exécutera pas en simulation sauf si tu forces une erreur
-      setError("Something went wrong. Please try again.");
+      const errorDetails = err.response?.data?.details || err.response?.data?.error;
+
+      if (err.response?.status === 409) {
+        setError('An account with this email already exists. Please login instead.');
+      } else {
+        setError(errorDetails || 'Server error. Please try again.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
+  const handleGoogleRegister = () => {
+    const role = isCompany ? 'COMPANY' : 'CANDIDATE';
+    window.location.href = `http://localhost:8000/api/auth/google/initiate/?role=${role}`;
+  };
+
+  if (success) {
+    return (
+      <div className="page-bg">
+        <div className="card-register success-card">
+          <div className="success-icon">&#10003;</div>
+          <h2 className="title-create">Registration Successful!</h2>
+          <p className="success-message">
+            We've sent an activation link to <strong>{registeredEmail}</strong>.
+            Please check your email and click the link to activate your account.
+          </p>
+          <div className="success-actions">
+            <Link to="/login" className="btn-register-primary">
+              Go to Login
+            </Link>
+            <button
+              type="button"
+              className="btn-register-secondary"
+              onClick={() => {
+                setSuccess(false);
+                setFormData({
+                  firstName: '',
+                  secondName: '',
+                  email: '',
+                  password: '',
+                  confirmPassword: '',
+                  companyName: '',
+                });
+              }}
+            >
+              Register Another Account
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="page-bg">
-      <div className="logo-box-register">
-        <div className="logo-icon" />
-        <div className="logo-text">SkillHunt</div>
-      </div>
-      
-      <div className="card">
+      <div className="card-register">
+        <div className="logo-box-register">
+          <div className="logo-icon" />
+          <div className="logo-text">SkillHunt</div>
+        </div>
+
         <div className="title-create">Create Your Account</div>
-        <p className="subtitle-register">
-          Join thousands finding their perfect match
-        </p>
 
         <div className="role-switch">
           <button
             type="button"
-            className={`role ${!isCompany ? "active" : ""}`}
+            className={`role ${!isCompany ? 'active' : ''}`}
             onClick={() => setIsCompany(false)}
           >
-            I'm a User
+            Candidate
           </button>
-
           <button
             type="button"
-            className={`role ${isCompany ? "active" : ""}`}
+            className={`role ${isCompany ? 'active' : ''}`}
             onClick={() => setIsCompany(true)}
           >
-            I'm a Company
+            Company
           </button>
         </div>
 
         <form className="form" onSubmit={handleSubmit}>
           {!isCompany ? (
             <>
-              <label>Full Name</label>
               <input
                 type="text"
-                name="fullName"
-                value={formData.fullName}
-                placeholder="Chloe Doe"
+                name="firstName"
+                placeholder="First Name"
                 onChange={handleChange}
+                required
               />
-
-              <label>Email Address</label>
               <input
-                type="email"
-                name="email"
-                placeholder="you@example.com"
-                value={formData.email}
+                type="text"
+                name="secondName"
+                placeholder="Second Name"
                 onChange={handleChange}
-              />
-
-              <label>Password</label>
-              <div className="input-icon">
-                <input
-                  type={showPassword ? "text" : "password"}
-                  name="password"
-                  placeholder="Create a strong password"
-                  value={formData.password}
-                  onChange={handleChange}
-                />
-                <span 
-                  onClick={() => setShowPassword(!showPassword)}
-                  style={{ cursor: "pointer" }}
-                >
-                  {showPassword ? "🙈" : "👁"}
-                </span>
-              </div>
-
-              <label>Confirm Password</label>
-              <input
-                type="password"
-                name="confirmPassword"
-                placeholder="Confirm your password"
-                value={formData.confirmPassword}
-                onChange={handleChange}
+                required
               />
             </>
           ) : (
-            <>
-              <label>Company Name</label>
-              <input
-                type="text"
-                name="companyName"
-                placeholder="Enter the name"
-                value={formData.companyName}
-                onChange={handleChange}
-              />
-
-              <label>Contact Person Name</label>
-              <input
-                type="text"
-                name="contactName"
-                placeholder="Jane Smith"
-                value={formData.contactName}
-                onChange={handleChange}
-              />
-
-              <label>Company Email</label>
-              <input
-                type="email"
-                name="email"
-                placeholder="contact@company.com"
-                value={formData.email}
-                onChange={handleChange}
-              />
-
-              <label>Password</label>
-              <div className="input-icon">
-                <input
-                  type={showPassword ? "text" : "password"}
-                  name="password"
-                  placeholder="Create a strong password"
-                  value={formData.password}
-                  onChange={handleChange}
-                />
-                <span 
-                  onClick={() => setShowPassword(!showPassword)}
-                  style={{ cursor: "pointer" }}
-                >
-                  {showPassword ? "🙈" : "👁"}
-                </span>
-              </div>
-
-              <label>Confirm Password</label>
-              <input
-                type="password"
-                name="confirmPassword"
-                placeholder="Confirm your password"
-                value={formData.confirmPassword}
-                onChange={handleChange}
-              />
-            </>
+            <input
+              type="text"
+              name="companyName"
+              placeholder="Company Name"
+              onChange={handleChange}
+              required
+            />
           )}
 
-          {error && <p className="error">{error}</p>}
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            onChange={handleChange}
+            required
+          />
+          <input
+            type="password"
+            name="password"
+            placeholder="Password (min. 8 characters)"
+            onChange={handleChange}
+            required
+          />
+          <input
+            type="password"
+            name="confirmPassword"
+            placeholder="Confirm Password"
+            onChange={handleChange}
+            required
+          />
 
-          <p className="tos">
-            By creating an account, you agree to our{" "}
-            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
-          </p>
+          {error && (
+            <p className="error-message" style={{ color: '#ff4d4d', fontSize: '14px', marginBottom: '10px' }}>
+              {error}
+            </p>
+          )}
 
-          <button type="submit" className="btn-primary" disabled={loading}>
-            {loading
-              ? "Creating account..."
-              : isCompany
-              ? "Create Company Account"
-              : "Create User Account"}
+          <button type="submit" className="btn-register-primary" disabled={loading}>
+            {loading ? 'Processing...' : 'Register'}
           </button>
         </form>
 
         <div className="divider-register">
-          <div></div>
-          <p>Or continue with</p>
-          <div></div>
+          <p>or</p>
         </div>
 
-        <div className="oauth">
-          <button type="button">
-            <div className="iconAndName">
-              <img className="google-icon" src={google} alt="" />
-              Google
-            </div>
-          </button>
-          <button type="button">
-            <div className="iconAndName">
-              <img className="github-icon" src={github} alt="" />
-              GitHub
-            </div>
-          </button>
-        </div>
+        <button type="button" className="btn-register-secondary" onClick={handleGoogleRegister} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+          <img
+            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+            alt="Google"
+            className="google-icon"
+            style={{ filter: 'none' }}
+          />
+          Continue with Google
+        </button>
 
         <p className="footer-text">
-          Already have an account? <Link to="/login">Login</Link>
+          Already have an account? <Link to="/login" style={{ color: '#a855f7' }}>Login</Link>
         </p>
       </div>
-
-      <Link to="/">
-        <p className="back-home">← Back to home</p>
-      </Link>
     </div>
   );
 }

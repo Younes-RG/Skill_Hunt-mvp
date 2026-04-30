@@ -1,0 +1,166 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  padding: 32px 16px;
+  background: #07001A;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  box-sizing: border-box;
+  z-index: 1001;
+}
+
+
+/* LOGO */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  padding-left: 8px;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(140deg, #4A90D9, #7B6EF6);
+}
+
+.sidebar-logo h2 {
+  font-weight: 600;
+  font-size: 18px;
+  color: white;
+  margin: 0;
+}
+
+.sidebar-logo span {
+  color: rgba(139, 130, 170, 1);
+}
+
+/* NAV */
+.sidebar-nav {
+  flex: 1;
+}
+
+.nav-section {
+  margin-bottom: 30px;
+}
+
+.nav-section-label {
+  font-weight: 600;
+  font-size: 11px;
+  color: rgba(77, 70, 105, 1);
+  letter-spacing: 1.2px;
+  margin-bottom: 12px;
+  padding-left: 8px;
+}
+
+/* ITEM */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+}
+
+/* 🔥 SAME hover as your second design */
+.nav-item:hover {
+  transform: translateY(-5px);
+  background: rgba(123, 110, 246, 0.15);
+}
+
+/* ACTIVE */
+.nav-item.active {
+  background-color: rgba(123, 110, 246, 0.15);
+}
+
+/* ICON */
+.nav-icon svg {
+  width: 18px;
+  height: 18px;
+  color: rgba(139, 130, 170, 0.7);
+}
+
+/* ACTIVE ICON */
+.nav-item.active .nav-icon svg {
+  color: rgba(232, 227, 248, 1);
+}
+
+/* TEXT */
+.nav-label {
+  font-weight: 500;
+  font-size: 14px;
+  color: rgba(139, 130, 170, 0.8);
+}
+
+/* ACTIVE TEXT */
+.nav-item.active .nav-label {
+  color: rgba(232, 227, 248, 1);
+}
+
+/* BADGE */
+.nav-badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: rgba(123, 110, 246, 0.2);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(160, 153, 239, 1);
+}
+
+/* FOOTER */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(139, 130, 170, 0.1);
+}
+
+/* PROFILE */
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 8px;
+  margin-top: 8px;
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(140deg, #4A90D9, #7B6EF6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* TEXT PROFILE */
+.profile-info h3 {
+  font-weight: 600;
+  font-size: 14px;
+  color: rgba(232, 227, 248, 1);
+  margin: 0;
+}
+
+.profile-info p {
+  font-weight: 400;
+  font-size: 12px;
+  color: rgba(77, 70, 105, 1);
+  margin: 0;
+}

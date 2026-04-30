@@ -1,0 +1,131 @@
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 240px; /* sidebar width */
+  right: 0;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 20px;
+
+  background: #07001A;
+  backdrop-filter: blur(24px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  z-index: 1000;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    left: 0;
+  }
+}
+
+
+/* LEFT */
+.topbar-left h3 {
+  color: rgba(232, 227, 248, 1);
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* RIGHT */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* SEARCH */
+.topbar-search {
+  width: 270px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 0 14px;
+
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.topbar-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+
+  font-size: 12px;
+  color: rgba(139, 130, 170, 1);
+}
+
+.topbar-search input::placeholder {
+  color: rgba(77, 70, 105, 1);
+}
+
+.search-icon {
+  width: 14px;
+  height: 14px;
+  color: rgba(77, 70, 105, 1);
+}
+
+/* ICON BUTTONS */
+.topbar-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  background: rgba(255, 255, 255, 0.03);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.icon-btn:hover {
+  background: rgba(123, 110, 246, 0.2);
+}
+
+.icon-color {
+  width: 16px;
+  height: 16px;
+  color: rgba(139, 130, 170, 1);
+}
+
+/* PROFILE */
+.topbar-profile {
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(140deg, #4A90D9, #7B6EF6);
+
+  color: white;
+  font-weight: 600;
+  font-size: 12px;
+
+  cursor: pointer;
+}

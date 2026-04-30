@@ -2,7 +2,7 @@ import React from 'react';
 import Topbar from '../../Topbar';
 import { STATS, TESTS, RECENT, JOBS, GridIcon, EditIcon, DbIcon, ApiIcon } from '../theme';
 import { useTheme } from '../../ThemeContext';
-
+import useResponsive from '../ResponsiveHook';
 // ── Card & Section header ─────────────────────────────────
 function Card({ children, style = {} }) {
   const { C } = useTheme();
@@ -33,6 +33,7 @@ function SectionHeader({ title, sub, action = "View all" }) {
 function DiffBadge({ diff }) {
   const { C } = useTheme();
   const hard = diff === "Hard";
+  
   return (
     <span style={{
       fontSize: 10.5, fontWeight: 700, padding: "3px 9px", borderRadius: 5,
@@ -47,8 +48,9 @@ function DiffBadge({ diff }) {
 // ── Dashboard page ────────────────────────────────────────
 export default function Dashboard() {
   const { C } = useTheme();
+   const { isMobile, isTablet } = useResponsive();
   const testIcons = [<EditIcon />, <DbIcon />, <ApiIcon />];
-
+  
   return (
     <div style={{ flex: 1, display: "flex", flexDirection: "column", background: C.bgDeep }}>
       <Topbar title="Dashboard" />
@@ -63,7 +65,7 @@ export default function Dashboard() {
           <div style={{
             position: "absolute", top: 0, left: 0, right: 0, height: 2, background: C.gradBar
           }} />
-          <h1 style={{ fontSize: 20, fontWeight: 700, color: C.textPrimary, marginBottom: 5 }}>Welcome back, Ahmed</h1>
+          <p style={{ fontSize: 20, fontWeight: 700, color: C.textPrimary, marginBottom: 5}}>Welcome back, Ahmed</p>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 12.5, color: C.textSecond }}>
             <span>🔥 You're on a <strong style={{ color: C.textPrimary }}>4-day streak</strong></span>
             <span style={{ color: C.accent }}>● 3 new opportunities matched</span>
@@ -98,18 +100,14 @@ export default function Dashboard() {
               <div style={{ fontSize: 9, textTransform: "uppercase", letterSpacing: "1.5px", color: C.textSecond, marginTop: 2 }}>Elite Developer</div>
             </div>
           </div>
-
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: C.textSecond, marginBottom: 6 }}>
-              <span>Experience Points</span>
-              <span style={{ fontFamily: "'Space Mono', monospace" }}>8,450 / 10,000 XP</span>
-            </div>
-            <div style={{ height: 6, background: "rgba(255,255,255,0.06)", borderRadius: 3, overflow: "hidden" }}>
-              <div style={{ height: "100%", width: "84.5%", background: C.gradBar, borderRadius: 3 }} />
-            </div>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, marginTop: 16 }}>
+          
+          <div style={{ display: "grid", 
+             gridTemplateColumns: isMobile
+              ? "1fr"
+              : isTablet
+              ? "repeat(2, 1fr)"
+              : "repeat(4, 1fr)",
+             gap: 12, marginTop: 16 }}>
             {STATS.map(({ num, label }) => (
               <div key={label} style={{
                 background: "rgba(124,58,237,0.08)", border: `1px solid ${C.border}`,
@@ -149,13 +147,13 @@ export default function Dashboard() {
         </Card>
 
         {/* Bottom 2-col */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+        
           <Card>
             <SectionHeader title="Recent Results" sub="Last 5 assessments" action="All results" />
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
                 <tr>
-                  {["Test", "Score", "Result"].map((h, i) => (
+                  {["Test", "Company", "Result"].map((h, i) => (
                     <th key={h} style={{
                       fontSize: 9.5, textTransform: "uppercase", letterSpacing: "1.4px",
                       color: C.textMuted, padding: "0 0 10px",
@@ -166,13 +164,13 @@ export default function Dashboard() {
                 </tr>
               </thead>
               <tbody>
-                {RECENT.map(({ name, score, passed }) => (
+                {RECENT.map(({ name, company, passed }) => (
                   <tr key={name} style={{ borderBottom: `1px solid ${C.border}` }}>
                     <td style={{ padding: "10px 0", fontSize: 13, color: C.textPrimary, fontWeight: 500 }}>{name}</td>
                     <td style={{ padding: "10px 0" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <div style={{ width: 40, height: 3, background: C.gradBar, borderRadius: 2 }} />
-                        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 13, color: C.textPrimary }}>{score}</span>
+                        
+                        <span style={{ fontFamily: "'Space Mono', monospace", margin:"px",fontSize: 13, color: C.textPrimary }}>{company}</span>
                       </div>
                     </td>
                     <td style={{ padding: "10px 0", textAlign: "right" }}>
@@ -192,40 +190,7 @@ export default function Dashboard() {
               </tbody>
             </table>
           </Card>
-
-          <Card>
-            <SectionHeader title="Top Job Matches" sub="Based on your test scores" />
-            {JOBS.map(({ initials, name, company, salary, match, color, bg }) => {
-              const pctColor = match >= 90 ? C.green : match >= 86 ? C.accentBright : C.amber;
-              const pctBg    = match >= 90 ? "rgba(52,211,153,0.12)" : match >= 86 ? C.accentDim : "rgba(251,191,36,0.12)";
-              const pctBrd   = match >= 90 ? "rgba(52,211,153,0.22)" : match >= 86 ? C.accent : "rgba(251,191,36,0.22)";
-              return (
-                <div key={name} style={{
-                  display: "flex", alignItems: "center", gap: 12,
-                  padding: "11px 12px", borderRadius: 9,
-                  border: `1px solid ${C.border}`, background: C.bgItem,
-                  marginBottom: 8, cursor: "pointer",
-                }}>
-                  <div style={{
-                    width: 36, height: 36, borderRadius: 9, flexShrink: 0,
-                    background: bg, border: `1px solid ${color}44`,
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 12, fontWeight: 700, color, fontFamily: "'Space Mono', monospace",
-                  }}>{initials}</div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: C.textPrimary, marginBottom: 2 }}>{name}</div>
-                    <div style={{ fontSize: 11.5, color: C.textSecond }}>{company} · {salary}</div>
-                  </div>
-                  <span style={{
-                    fontFamily: "'Space Mono', monospace", fontSize: 12, fontWeight: 700,
-                    padding: "3px 9px", borderRadius: 6,
-                    background: pctBg, color: pctColor, border: `1px solid ${pctBrd}`,
-                  }}>{match}%</span>
-                </div>
-              );
-            })}
-          </Card>
-        </div>
+       
       </div>
     </div>
   );

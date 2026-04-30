@@ -1,132 +1,120 @@
-import React, { useState } from 'react'
-import { SiGoogle, SiGithub } from 'react-icons/si';
-import "./Login.css";
-import { Link, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import './Login.css';
 
-const Login = () => {
-  const navigate = useNavigate()
-  const [formData, setFormData] = useState({
-    email: "",
-    password: ""
-  });
-  const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
+export default function LoginPage() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { login, isAuthenticated } = useAuth();
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [credentials, setCredentials] = useState({ email: '', password: '' });
+  const [activationData, setActivationData] = useState(null);
+
+  const fromState = location.state || {};
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      const destination = fromState?.from?.pathname || '/dashboard';
+      navigate(destination, { replace: true });
+    }
+  }, [isAuthenticated, navigate, fromState]);
+
+  useEffect(() => {
+    if (fromState?.fromActivation) {
+      setActivationData({
+        email: fromState.email,
+        role: fromState.role,
+      });
+      setCredentials((prev) => ({ ...prev, email: fromState.email || '' }));
+    }
+  }, [fromState]);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setCredentials({ ...credentials, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-
-    if (!formData.email || !formData.password) {
-      setError("Please fill all fields.");
-      return;
-    }
-
+    setError('');
     setLoading(true);
 
-     try {
-      const response = await fetch("http://localhost:5000/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
-      });
+    const result = await login(credentials.email, credentials.password);
 
-      if (!response.ok) throw new Error("Login failed");
-
-      
-      console.log("Login successful");
-      navigate("/dashboard"); 
-    } catch (err) {
-      setError("Invalid email or password");
+    if (result.success) {
+      navigate('/dashboard');
+    } else {
+      setError(result.error || 'Invalid email or password');
     }
 
-      setLoading(false);
+    setLoading(false);
   };
+
+  const handleGoogleAuth = () => {
+    window.location.href = 'http://localhost:8000/api/auth/google/initiate/';
+  };
+
   return (
-    <div className="container">
-          <div className="card-login">
-    
-            <div className="logo-login">
-              <div className="logo-box"></div>
-              <h2>SkillHunt</h2>
-            </div>
-    
-            <h1>Welcome Back</h1>
-            <p className="subtitle">
-              Sign in to your account to continue
-            </p>
-    
-    <form onSubmit={handleSubmit}>
-            <div className="input-group">
-              <label>Email Address</label>
-              <input 
-              className='input'
-              type="email" 
-              name='email'
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@example.com" 
-              />
-            </div>
-    
-            <div className="input-group">
-              <div className="password-header">
-                <label>Password</label>
-                <Link to="/forgot-password" className="forgot">Forgot password?</Link>
-              </div>
-    
-              <div className="password-wrapper">
-                <input
-                className='input'
-                  type={showPassword ? "text" : "password"}
-                  name="password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  placeholder="Enter your password"
-                />
-                <span
-                  className="toggle"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  👁
-                </span>
-              </div>
-            </div>
-    
-              {error && <p className="error">{error}</p>}
+    <div className="page-bg">
+      <div className="card">
+        <div className="title-create">Login to SkillHunt</div>
 
-            <button type='submit' className="signin-btn" disabled={loading}>
-               {loading ? "Signing In..." : "Sign In"}
-              </button>
-    
-    </form>
-            <div className="divider">
-              <span>Or continue with</span>
-            </div>
-    
-        <div className="social-btn">
-          <button className="btn">
-            <SiGoogle className="icon" />  Google
-          </button>
-          <button className="btn">
-            <SiGithub className="icon" />  GitHub
-          </button>
-        </div>
-        
-            <div className="signup">
-              Don't have an account? <Link to="/register" className='signup-link'>Sign up</Link>
-            </div>
-    
+        {activationData && (
+          <div className="success-banner">
+            Account activated! Please login with your credentials.
           </div>
-        </div>
-  )
-}
+        )}
 
-export default Login
+        <form className="form" onSubmit={handleSubmit}>
+          <label>Email Address</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="example@gmail.com"
+            value={credentials.email}
+            onChange={handleChange}
+            required
+          />
+
+          <label>Password</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="••••••••"
+            onChange={handleChange}
+            required
+          />
+
+          {error && <p className="error-message" style={{ color: 'red' }}>{error}</p>}
+
+          <button
+            type="submit"
+            className="btn-primary"
+            disabled={loading}
+            style={{ marginTop: '20px' }}
+          >
+            {loading ? 'Logging in...' : 'Login'}
+          </button>
+        </form>
+
+        <div className="divider">
+          <span>or</span>
+        </div>
+
+        <button type="button" className="btn-google" onClick={handleGoogleAuth}>
+          <img
+            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+            alt="Google"
+            className="google-icon"
+          />
+          Continue with Google
+        </button>
+
+        <p className="footer-text">
+          Don't have an account? <Link to="/register">Register</Link>
+        </p>
+      </div>
+    </div>
+  );
+}
