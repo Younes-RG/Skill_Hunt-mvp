@@ -11,6 +11,8 @@ import JobsPage from './components/userDashboard/pages/Jobs.jsx';
 import LeaderboardPage from './components/userDashboard/pages/Leaderboard.jsx';
 import AchievementsPage from './components/userDashboard/pages/Achievements.jsx';
 import ProfilePage from './components/userDashboard/pages/Profile.jsx';
+import SavedTestsPage from './components/userDashboard/pages/SavedTests.jsx';
+import TestDetailPage from './components/userDashboard/pages/TestDetail.jsx';
 import CompanyDashboard from './components/companyDashboard/CompanyDashboard.jsx';
 import CompanyDashboardPage from './components/companyDashboard/pages/Dashboard.jsx';
 import CompanyTestPostsPage from './components/companyDashboard/pages/TestPosts.jsx';
@@ -81,6 +83,8 @@ const App = () => {
               <Route path="leaderboard" element={<LeaderboardPage />} />
               <Route path="achievements" element={<AchievementsPage />} />
               <Route path="profile" element={<ProfilePage />} />
+              <Route path="saved-tests" element={<SavedTestsPage />} />
+              <Route path="test/:pk" element={<TestDetailPage />} />
             </Route>
 
             <Route

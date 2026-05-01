@@ -1,5 +1,5 @@
 .container {
-  height: auto;
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -12,14 +12,12 @@
   max-width: 480px;
   width: 100%;
   height: auto;
-  margin-top: 12px;
-  padding: 20px;
+  padding: 40px;
   border-radius: 16px;
-  background:linear-gradient(135deg ,rgba(30, 58, 138 ,0.3), rgba(88, 28, 135, 0.3));
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.3), rgba(88, 28, 135, 0.3));
   backdrop-filter: blur(40px);
   border: 1px solid rgba(59, 130, 246, 0.3);
   overflow: hidden;
-
 }
 
 .logo-login {
@@ -37,32 +35,30 @@
   background: linear-gradient(45deg, #3B82F6, #9333ea);
 }
 
-h1 {
-  text-align: center;
-  margin-bottom: 10px;
+.logo-login h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
 }
 
 .subtitle {
   text-align: center;
   color: #9ca3af;
   margin-bottom: 30px;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .input-group {
   margin-bottom: 20px;
   display: flex;
   flex-direction: column;
-  justify-content: left;
-  align-items: left;
-  text-align: left;
+  gap: 8px;
 }
 
 .input-group label {
- 
-  margin-bottom: 8px;
   font-size: 14px;
   color: #ccc;
+  font-weight: 500;
 }
 
 .input {
@@ -73,167 +69,57 @@ h1 {
   background: rgba(255, 255, 255, 0.05);
   color: white;
   outline: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
 }
 
-input::placeholder {
+.input:focus {
+  border-color: rgba(59, 130, 246, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.input::placeholder {
   color: #888;
 }
 
-.password-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-}
-
-.forgot {
-  color: #60a5fa;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.password-wrapper {
-  position: relative;
-}
-
-.toggle {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  cursor: pointer;
+.error-message {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(255, 107, 107, 0.1);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 107, 107, 0.2);
 }
 
 .signin-btn {
   width: 100%;
   padding: 12px;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: linear-gradient(to right, #2563EB, #9333ea);
   color: white;
-  font-weight: bold;
+  font-weight: 600;
   cursor: pointer;
   margin-top: 10px;
+  font-size: 14px;
+  transition: all 0.3s ease;
 }
 
-.signin-btn:hover {
+.signin-btn:hover:not(:disabled) {
   opacity: 0.9;
+  transform: translateY(-1px);
 }
 
-.divider {
-  text-align: center;
-  margin: 15px 0;
-  
-}
-
-.divider span {
-  background: rgba(15, 12, 41, 1);
-  padding: 0 10px;
-  color: #9ca3af;
-  font-size: 16px;
-}
-
-.social {
-  display: flex;
-  gap: 10px;
-}
-
-.social button {
-  flex: 1;
-  width: 100%;
-  padding: 10px;
-  max-width: 100px;
-  max-width: 100px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.05);
-  color: white;
-  cursor: pointer;
-}
-
-.social button:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-
-.signup {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 14px;
-  color: #9ca3af;
-  
-}
-.signup-link{
-  color: #7c8cf6;
-  cursor: pointer;
-  text-decoration: none;
-}
- .social-btn{
-    display: flex;
-    gap: 5px;
- }
-
-.btn{
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap:5px;
-    background-color: transparent;
-    border: 1px solid rgba(59, 130, 246, 0.3);
-    color: white;
-    padding: 5px;
-    border-radius: 6px;
-    font-size:16px ;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-.btn:hover{
-   opacity: 0.9;
-}
-.icon{
-  width: 30px;
-  height: 30px;
-}
-
-.success-banner {
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(22, 163, 74, 0.2));
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  border-radius: 10px;
-  padding: 12px 16px;
-  margin-bottom: 20px;
-  color: #4ade80;
-  font-size: 14px;
-  text-align: center;
-}
-
-.btn-google {
-  width: 100%;
-  padding: 13px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: white;
-  font-weight: 500;
-  cursor: pointer;
-  transition: 0.25s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.btn-google:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.btn-google .google-icon {
-  width: 20px;
-  filter: invert(1);
+.signin-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .divider {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   justify-content: center;
   margin: 20px 0;
 }
@@ -247,6 +133,82 @@ input::placeholder {
 }
 
 .divider span {
-  color: #bbbbd3;
+  color: #9ca3af;
   font-size: 14px;
+}
+
+.btn-google {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.btn-google:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.google-icon {
+  width: 20px;
+  height: 20px;
+  filter: invert(1);
+}
+
+.success-banner {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(22, 163, 74, 0.2));
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: #4ade80;
+  font-size: 13px;
+  text-align: center;
+}
+
+.signup {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.signup-link {
+  color: #60a5fa;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.signup-link:hover {
+  color: #93c5fd;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .card-login {
+    padding: 30px;
+  }
+
+  .logo-login h1 {
+    font-size: 20px;
+  }
+
+  .input,
+  .signin-btn,
+  .btn-google {
+    padding: 11px;
+    font-size: 13px;
+  }
 }

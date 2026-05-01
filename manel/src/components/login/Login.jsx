@@ -56,9 +56,14 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="page-bg">
-      <div className="card">
-        <div className="title-create">Login to SkillHunt</div>
+    <div className="container">
+      <div className="card-login">
+        <div className="logo-login">
+          <div className="logo-box"></div>
+          <h1>SkillHunt</h1>
+        </div>
+
+        <p className="subtitle">Login to your account</p>
 
         {activationData && (
           <div className="success-banner">
@@ -66,35 +71,40 @@ export default function LoginPage() {
           </div>
         )}
 
-        <form className="form" onSubmit={handleSubmit}>
-          <label>Email Address</label>
-          <input
-            type="email"
-            name="email"
-            placeholder="example@gmail.com"
-            value={credentials.email}
-            onChange={handleChange}
-            required
-          />
+        <form className="login-form" onSubmit={handleSubmit}>
+          <div className="input-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="example@gmail.com"
+              value={credentials.email}
+              onChange={handleChange}
+              required
+              className="input"
+            />
+          </div>
 
-          <label>Password</label>
-          <input
-            type="password"
-            name="password"
-            placeholder="••••••••"
-            onChange={handleChange}
-            required
-          />
+          <div className="input-group">
+            <label>Password</label>
+            <input
+              type="password"
+              name="password"
+              placeholder="••••••••"
+              onChange={handleChange}
+              required
+              className="input"
+            />
+          </div>
 
-          {error && <p className="error-message" style={{ color: 'red' }}>{error}</p>}
+          {error && <p className="error-message">{error}</p>}
 
           <button
             type="submit"
-            className="btn-primary"
+            className="signin-btn"
             disabled={loading}
-            style={{ marginTop: '20px' }}
           >
-            {loading ? 'Logging in...' : 'Login'}
+            {loading ? 'Logging in...' : 'Sign In'}
           </button>
         </form>
 
@@ -111,8 +121,8 @@ export default function LoginPage() {
           Continue with Google
         </button>
 
-        <p className="footer-text">
-          Don't have an account? <Link to="/register">Register</Link>
+        <p className="signup">
+          Don't have an account? <Link to="/register" className="signup-link">Register</Link>
         </p>
       </div>
     </div>
