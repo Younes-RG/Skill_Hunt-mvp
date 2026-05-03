@@ -1,12 +1,16 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../ThemeContext'; 
 import './Login.css';
 
 export default function LoginPage() {
+  const { isDark } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const { login, isAuthenticated } = useAuth();
+  
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [credentials, setCredentials] = useState({ email: '', password: '' });
@@ -23,16 +27,14 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (fromState?.fromActivation) {
-      setActivationData({
-        email: fromState.email,
-        role: fromState.role,
-      });
+      setActivationData({ email: fromState.email });
       setCredentials((prev) => ({ ...prev, email: fromState.email || '' }));
     }
   }, [fromState]);
 
   const handleChange = (e) => {
     setCredentials({ ...credentials, [e.target.name]: e.target.value });
+    if (error) setError('');
   };
 
   const handleSubmit = async (e) => {
@@ -40,24 +42,34 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
 
-    const result = await login(credentials.email, credentials.password);
-
-    if (result.success) {
-      navigate('/dashboard');
-    } else {
-      setError(result.error || 'Invalid email or password');
+    try {
+      const result = await login(credentials.email, credentials.password);
+      if (result.success) {
+        navigate('/dashboard');
+      } else {
+        setError(result.error || 'Invalid email or password');
+      }
+    } catch (err) {
+      setError('Connection to server failed.');
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   const handleGoogleAuth = () => {
-    window.location.href = 'http://localhost:8000/api/auth/google/initiate/';
+    window.location.href = 'https://zaki-app.hawiyat.cloud/api/auth/google/initiate/';
   };
 
   return (
-    <div className="container">
-      <div className="card-login">
+    // On ajoute dynamiquement la classe 'light' si isDark est faux
+    <div className={`container ${!isDark ? 'light' : ''}`}>
+      {/* motion.div conserve TOUTE la structure et le style de ta card-login */}
+      <motion.div 
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5 }}
+        className="card-login"
+      >
         <div className="logo-login">
           <div className="logo-box"></div>
           <h1>SkillHunt</h1>
@@ -65,11 +77,18 @@ export default function LoginPage() {
 
         <p className="subtitle">Login to your account</p>
 
-        {activationData && (
-          <div className="success-banner">
-            Account activated! Please login with your credentials.
-          </div>
-        )}
+        <AnimatePresence>
+          {activationData && (
+            <motion.div 
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="success-banner"
+            >
+              Account activated! Please login.
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="input-group">
@@ -97,7 +116,18 @@ export default function LoginPage() {
             />
           </div>
 
-          {error && <p className="error-message">{error}</p>}
+          <AnimatePresence mode="wait">
+            {error && (
+              <motion.p 
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 10 }}
+                className="error-message"
+              >
+                {error}
+              </motion.p>
+            )}
+          </AnimatePresence>
 
           <button
             type="submit"
@@ -117,6 +147,8 @@ export default function LoginPage() {
             src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
             alt="Google"
             className="google-icon"
+          
+            style={{ filter: isDark ? 'invert(1)' : 'none' }} 
           />
           Continue with Google
         </button>
@@ -124,7 +156,7 @@ export default function LoginPage() {
         <p className="signup">
           Don't have an account? <Link to="/register" className="signup-link">Register</Link>
         </p>
-      </div>
+      </motion.div>
     </div>
   );
 }

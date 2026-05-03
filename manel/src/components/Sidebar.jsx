@@ -1,26 +1,54 @@
+import React, { useState, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { NAV, UserIcon } from './userDashboard/theme';
 import { useTheme } from './ThemeContext';
 import { useAuth } from '../context/AuthContext';
+import candidateService from '../services/candidateApi'; // Import du service corrigé avec 'candidates/'
 
 export default function Sidebar() {
   const { C } = useTheme();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
+  // État pour stocker les vraies infos du profil Django
+  const [profile, setProfile] = useState(null);
+
+  useEffect(() => {
+    const loadProfileData = async () => {
+      try {
+        const data = await candidateService.getProfile();
+        setProfile(data);
+      } catch (err) {
+        console.error("Erreur lors du chargement du profil dans la Sidebar", err);
+      }
+    };
+
+    if (user) {
+      loadProfileData();
+    }
+  }, [user]);
+
   const handleLogout = async () => {
     await logout();
     navigate('/login');
   };
 
-  const getInitials = (email) => {
-    if (!email) return 'U';
-    return email.substring(0, 2).toUpperCase();
+  // Calcule les initiales (LM au lieu de LY)
+  const getInitials = () => {
+    if (profile?.first_name && profile?.last_name) {
+      return (profile.first_name[0] + profile.last_name[0]).toUpperCase();
+    }
+    if (user?.email) return user.email.substring(0, 2).toUpperCase();
+    return 'U';
   };
 
-  const getDisplayName = (email) => {
-    if (!email) return 'User';
-    return email.split('@')[0];
+  // Affiche "Lyazidi Manel" proprement au lieu de "lyazidimanel"
+  const getDisplayName = () => {
+    if (profile?.first_name && profile?.last_name) {
+      return `${profile.first_name} ${profile.last_name}`;
+    }
+    if (user?.email) return user.email.split('@')[0];
+    return 'User';
   };
 
   return (
@@ -32,12 +60,14 @@ export default function Sidebar() {
       position: "fixed", top: 0, left: 0, bottom: 0,
       zIndex: 50, overflow: "hidden",
     }}>
+      {/* Ligne décorative à gauche */}
       <div style={{
         position: "absolute", left: 0, top: 0, bottom: 0, width: 2,
         background: `linear-gradient(180deg, transparent, ${C.accent} 35%, ${C.pink} 65%, transparent)`,
         opacity: 0.75,
       }} />
 
+      {/* Logo Section */}
       <div style={{
         display: "flex", alignItems: "center", gap: 10,
         padding: "22px 20px 18px",
@@ -53,7 +83,8 @@ export default function Sidebar() {
         </span>
       </div>
 
-      <nav style={{ flex: 1, overflowY: "auto",overflowX:"hidden" }}>
+      {/* Navigation Links */}
+      <nav style={{ flex: 1, overflowY: "auto", overflowX: "hidden" }}>
         {NAV.map(({ section, items }) => (
           <div key={section}>
             <div style={{
@@ -84,7 +115,6 @@ export default function Sidebar() {
                     <>
                       <span style={{ opacity: isActive ? 1 : 0.7, flexShrink: 0 }}>{icon}</span>
                       <span style={{ flex: 1 }}>{label}</span>
-                    
                     </>
                   )}
                 </NavLink>
@@ -94,6 +124,7 @@ export default function Sidebar() {
         ))}
       </nav>
 
+      {/* Profil Link */}
       <NavLink 
         to="/dashboard/profile"
         style={({ isActive }) => ({
@@ -111,6 +142,7 @@ export default function Sidebar() {
         Profile
       </NavLink>
 
+      {/* User Section / Logout */}
       <div 
         onClick={handleLogout}
         style={{
@@ -126,10 +158,24 @@ export default function Sidebar() {
           background: C.gradMain,
           display: "flex", alignItems: "center", justifyContent: "center",
           fontFamily: "'Space Mono', monospace", fontSize: 13, fontWeight: 700, color: "#fff",
-        }}>{getInitials(user?.email)}</div>
-        <div style={{ overflow: "hidden" }}>
-          <div style={{ fontSize: 13, fontWeight: 600, color: C.textPrimary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{getDisplayName(user?.email)}</div>
-          <div style={{ fontSize: 11, color: C.accent, fontFamily: "'Space Mono', monospace" }}>Click to logout</div>
+        }}>
+          {getInitials()}
+        </div>
+        <div style={{ overflow: "hidden", flex: 1 }}>
+          <div style={{ 
+            fontSize: 13, 
+            fontWeight: 600, 
+            color: C.textPrimary, 
+            whiteSpace: "nowrap", 
+            overflow: "hidden", 
+            textOverflow: "ellipsis",
+            textTransform: "capitalize" // Pour une belle mise en forme (Lyazidi Manel)
+          }}>
+            {getDisplayName()}
+          </div>
+          <div style={{ fontSize: 11, color: C.accent, fontFamily: "'Space Mono', monospace" }}>
+            Click to logout
+          </div>
         </div>
       </div>
     </aside>

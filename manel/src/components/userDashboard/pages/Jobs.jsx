@@ -91,10 +91,10 @@ const FilterButton = ({ label, active }) => {
 };
 
 const JobCard = ({ job }) => {
-  const { C } = useTheme();
+  const { C,isDark } = useTheme();
   return (
     <div style={{
-      background: "rgba(193, 208, 225, 0.22)",
+      background: isDark ? "rgba(93, 126, 160, 0.23)" : "rgba(207, 182, 248, 0.36)",
       border: `1px solid ${C.border}`,
       borderRadius: 16,
       padding: "20px 24px",
@@ -132,7 +132,7 @@ const JobCard = ({ job }) => {
           {job.tags.map(tag => (
             <span key={tag} style={{
               fontSize: 11, padding: "4px 10px", borderRadius: 6,
-              background: "rgba(139, 92, 246, 0.1)", color: C.accent,
+              background: "rgba(154, 118, 240, 0.1)", color: C.accent,
               border: `1px solid rgba(139, 92, 246, 0.2)`
             }}>
               {tag}
@@ -151,7 +151,7 @@ const JobCard = ({ job }) => {
           {job.match}% match
         </div>
         <button style={{
-          background: C.bgCard,
+          background: "rgba(47, 41, 78, 0.1)",
           border: `1px solid ${C.border}`,
           color: C.textPrimary,
           padding: "8px 16px",
@@ -178,7 +178,7 @@ export default function Jobs() {
   const { C } = useTheme();
   
   return (
-    <div style={{ flex: 1, display: "flex", flexDirection: "column", background: C.bgDeep }}>
+    <div style={{height:"100vh", flex: 1, display: "flex", flexDirection: "column", background: C.bgDeep }}>
       <Topbar title="Job Opportunities" />
       
       <div style={{ flex: 1, overflowY: "auto", padding: "40px 60px" }}>
@@ -204,6 +204,7 @@ export default function Jobs() {
                 border: `1px solid ${C.border}`, borderRadius: 8,
                 color: C.textSecond, fontSize: 13,
                 padding: "10px 14px 10px 36px", fontFamily: "inherit", outline: "none",
+                marginBottom:"0"
               }} 
             />
           </div>

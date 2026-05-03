@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const darkTheme = {
   bgDeep:       "#07001a",
@@ -8,46 +8,44 @@ const darkTheme = {
   bgItem:       "linear-gradient(135deg,#3B82F60F,#FFFFFF04",
   border:       "rgba(139,92,246,0.18)",
   borderActive: "rgba(139,92,246,0.5)",
-  accent:       "#5A5470",
-  accentDim:    "rgba(167,139,250,0.14)",
+  accent:       "#8B5CF6",
+  accentDim:    "rgba(139, 92, 246, 0.12)",
   accentBright: "#c4b5fd",
-  purple:       "#7c3aed",
-  purpleDim:    "rgba(124,58,237,0.18)",
+  purpleDim:    "rgba(192, 132, 252, 0.1)",
   pink:         "#e879f9",
   pinkDim:      "rgba(232,121,249,0.13)",
-  textPrimary:  "#ede9fe",
-  textSecond:   "#7c6fa0",
+  textPrimary:  "#F8FAFC",
+  textSecond:   "#94A3B8",
+  purple:       "#C084FC",
   textMuted:    "#3d2f5c",
-  green:        "#34d399",
-  red:          "#f87171",
+  green:        "#10B981",
+  greenDim:     "rgba(16, 185, 129, 0.1)",
+  red:          "#F43F5E",
+  redDim:       "rgba(244, 63, 94, 0.1)",
   amber:        "#fbbf24",
   gradMain:     "linear-gradient(135deg, #3B82F6, #8B5CF6)",
   gradBar:      "linear-gradient(90deg, #7c3aed, #a78bfa, #e879f9)",
 };
 
 const lightTheme = {
-  bgDeep:       "#F3F4F6",
-  bgBase:       "#F9FAFB",
+  bgDeep:       "#F0F2F9",      // Le bleu très clair du fond global
+  bgBase:       "#FFFFFF",
   bgCard:       "#FFFFFF",
-  bgHover:      "#F3F4F6",
-  bgItem:       "rgba(82, 183, 42, 0.03)",
-  border:       "rgba(139,92,246,0.25)",
-  borderActive: "rgba(139,92,246,0.8)",
-  accent:       "#8b5cf6",
-  accentDim:    "rgba(139,92,246,0.1)",
-  accentBright: "#7c3aed",
-  purple:       "#6d28d9",
-  purpleDim:    "rgba(109,40,217,0.1)",
-  pink:         "#d946ef",
-  pinkDim:      "rgba(217,70,239,0.1)",
-  textPrimary:  "#111827",
-  textSecond:   "#4B5563",
-  textMuted:    "#9CA3AF",
-  green:        "#10b981",
-  red:          "#ef4444",
-  amber:        "#f59e0b",
-  gradMain:     "linear-gradient(135deg, #8b5cf6, #d946ef)",
-  gradBar:      "linear-gradient(90deg, #7c3aed, #8b5cf6, #d946ef)",
+  bgItem:       "#f6f8fc",
+  border:       "#E5E8F0",      // Bordures très fines et claires
+  accent:       "#6366F1",      // Indigo/Violet principal (Indigo 500)
+  accentDim:    "#EEF2FF",      // Fond des badges (Indigo 50)
+  textPrimary:  "#1E293B",      // Ardoise foncé pour les titres
+  textSecond:   "#64748B",      // Gris-bleu pour les sous-titres
+  textMuted:    "#94A3B8",
+  purple:       "#8B5CF6",
+  purpleDim:    "#F5F3FF",
+  // Couleurs spécifiques des résultats
+  green:        "#059669",
+  greenDim:     "#ECFDF5",
+  red:          "#DC2626",
+  redDim:       "#FEF2F2",
+  gradMain:     "linear-gradient(135deg, #6366F1, #A855F7)",
 };
 
 const ThemeContext = createContext();

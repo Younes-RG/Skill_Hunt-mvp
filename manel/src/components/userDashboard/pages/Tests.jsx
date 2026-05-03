@@ -260,14 +260,14 @@ export default function Tests() {
               onFocusCapture={e => e.currentTarget.style.borderColor = C.accent}
               onBlurCapture={e => e.currentTarget.style.borderColor = C.border}
             >
-              <SearchIcon />
+              <SearchIcon color={C.textSecond} size={18} />
               <input 
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search tests by title or skill..." 
                 style={{ 
                   background: "none", border: "none", height: "100%", width: "100%", 
-                  fontSize: 13.5, color: C.textPrimary, outline: "none" 
+                  fontSize: 13.5, color: C.textPrimary, outline: "none",marginBottom:"0",
                 }} 
               />
               <span style={{ 

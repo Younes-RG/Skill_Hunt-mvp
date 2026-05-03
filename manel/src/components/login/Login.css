@@ -1,3 +1,4 @@
+/* --- TON CSS D'ORIGINE COMPLET ET INTACT --- */
 .container {
   height: 100vh;
   display: flex;
@@ -6,6 +7,8 @@
   background: rgba(6, 0, 22, 1);
   color: white;
   padding: 30px;
+  /* transition pour smooth le changement de mode */
+  transition: background 0.3s ease; 
 }
 
 .card-login {
@@ -162,7 +165,6 @@
 .google-icon {
   width: 20px;
   height: 20px;
-  filter: invert(1);
 }
 
 .success-banner {
@@ -200,15 +202,68 @@
   .card-login {
     padding: 30px;
   }
-
   .logo-login h1 {
     font-size: 20px;
   }
-
-  .input,
-  .signin-btn,
-  .btn-google {
+  .input, .signin-btn, .btn-google {
     padding: 11px;
     font-size: 13px;
   }
+}
+
+/* ==========================================================
+   AJOUT POUR LE LIGHT MODE (Sans toucher au design original)
+   ========================================================== */
+
+/* On surcharge les couleurs UNIQUEMENT si le parent a la classe .light */
+.container.light {
+  background: #f8fafc; /* Gris très clair */
+  color: #1e293b; /* Anthracite pour le texte */
+}
+
+.container.light .card-login {
+  background: rgba(255, 255, 255, 0.7); /* Fond blanc translucide */
+  border-color: rgba(59, 130, 246, 0.1); /* Bordure très fine */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05); /* Ombre douce */
+}
+
+.container.light .logo-login h1,
+.container.light .input {
+  color: #1e293b;
+}
+
+.container.light .subtitle,
+.container.light .signup,
+.container.light .divider span {
+  color: #64748b;
+}
+
+.container.light .input-group label {
+  color: #64748b;
+}
+
+.container.light .input {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.container.light .input:focus {
+  border-color: #3B82F6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.container.light .btn-google {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.container.light .btn-google:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.container.light .signup-link {
+  color: #3B82F6;
 }
