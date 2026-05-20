@@ -13,7 +13,9 @@
 .lp-navbar {
   position: fixed;
   top: 0;
+  left: 0;
   width: 100%;
+  height: 80px;
   z-index: 1000;
   backdrop-filter: blur(12px);
   padding: 1rem 0; /* Vertical padding only here */
@@ -97,10 +99,11 @@
 /* Hero Section */
 .lp-hero {
   position: relative;
-  min-height: 90vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 5% 8%;
+  padding-top: 80px;
+  padding-left: 100px;
   overflow: hidden;
 }
 
@@ -108,9 +111,10 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 60%;
+  width: 100%;
   height: 100%;
   z-index: 0;
+  object-fit: cover;
   opacity: 0.8;
   mask-image: linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
 }
@@ -177,7 +181,7 @@
 .lp-btn-secondary {
   padding: 1rem 2rem;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.596);
   border: 1px solid rgba(255, 255, 255, 0.1);
   font-weight: 700;
   font-size: 1rem;
@@ -193,14 +197,16 @@
   justify-content: center;
   gap: 2rem;
   padding: 4rem 8%;
-  margin-top: -5rem;
+  margin-top: 1rem;
   position: relative;
   z-index: 10;
+  
 }
 
 .lp-stat-card {
   flex: 1;
   max-width: 300px;
+  min-width: 200px;
   padding: 2rem;
   border-radius: 20px;
   text-align: center;
@@ -223,6 +229,7 @@
   font-size: 2.5rem;
   font-weight: 800;
   margin-bottom: 0.5rem;
+  color: #3b82f6;
 }
 
 .lp-stat-label {
@@ -461,5 +468,158 @@
   
   .lp-nav-links {
     display: none;
+  }
+}
+/* ==========================================================
+   NOUVELLE SECTION PROCESSUS HORIZONTAL (STYLE IMAGE)
+   ========================================================== */
+
+/* Alignement général de la section (Titre, sous-titre, tag) */
+.lp-section-linear {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px;
+  width: 100%;
+}
+
+/* La grande carte blanche unique style "Bento Box" */
+.lp-linear-process-card {
+  width: 100%;
+  max-width: 1150px;
+  margin-top: 50px;
+  padding: 60px 40px;
+  border-radius: 24px;
+  background: #ffffff; /* Fond blanc pur */
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  /* Ombre très diffuse et douce identique à ton modèle */
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.04), 0 4px 20px rgba(0, 0, 0, 0.01);
+}
+
+/* Conteneur flexible qui aligne les 4 étapes sur une seule ligne */
+.lp-linear-steps-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* Style de chaque colonne d'étape */
+.lp-linear-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Conteneur de l'icône principale (Rond avec effet de glassmorphism léger) */
+.lp-step-icon-wrapper {
+  position: relative;
+  width: 75px;
+  height: 75px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Petit effet interactif au survol de l'étape */
+.lp-linear-step:hover .lp-step-icon-wrapper {
+  transform: translateY(-5px);
+}
+
+/* Taille des icônes SVG à l'intérieur */
+.lp-step-icon-wrapper svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Le petit badge rond numéroté (1, 2, 3, 4) superposé en bas à droite */
+.lp-step-icon-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: 2px solid #ffffff; /* Crée la coupure blanche avec le gros rond */
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ----------------------------------------------------------
+   VARIATIONS DE COULEURS DES ICÔNES (Comme sur ta capture)
+   ---------------------------------------------------------- */
+
+/* Étape 1 : Bleu */
+.wrapper-blue {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(59, 130, 246, 0.04));
+  color: #3b82f6;
+}
+
+/* Étape 2 : Orange / Rouge */
+.wrapper-orange {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(249, 115, 22, 0.04));
+  color: #f97316;
+}
+
+/* Étape 3 : Jaune / Or */
+.wrapper-yellow {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.18), rgba(234, 179, 8, 0.04));
+  color: #eab308;
+}
+
+/* Étape 4 : Violet */
+.wrapper-purple {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.18), rgba(147, 51, 234, 0.04));
+  color: #9333ea;
+}
+
+/* ----------------------------------------------------------
+   TYPOGRAPHIE DES ÉTAPES
+   ---------------------------------------------------------- */
+
+/* Titre de l'étape (ex: "1. Connect Your Calendar") */
+.lp-step-linear-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 10px 0;
+}
+
+/* Description en dessous */
+.lp-step-linear-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 240px;
+  margin: 0;
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE : BASCULE EN COLONNE SUR MOBILE
+   ---------------------------------------------------------- */
+@media (max-width: 900px) {
+  .lp-linear-steps-container {
+    flex-direction: column; /* Aligne verticalement si l'écran est trop étroit */
+    align-items: center;
+    gap: 45px;
+  }
+  
+  .lp-linear-process-card {
+    padding: 50px 24px;
+  }
+
+  .lp-step-linear-desc {
+    max-width: 320px; /* Donne un peu plus d'espace au texte sur mobile */
   }
 }

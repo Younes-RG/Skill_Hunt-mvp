@@ -191,95 +191,70 @@ const LandingPage = () => {
       </motion.div>
 
       {/* How it Works */}
-      <section id="how-it-works" className='lp-section'>
-        <span className='lp-section-tag'>How it Works</span>
-        <h2 className='lp-section-title' style={{ color: C.textPrimary }}>Simple Process, <span className='lp-gradient-text'>Powerful Results</span></h2>
-        <p className='lp-section-subtitle' style={{ color: C.textSecond }}>
-          Whether you're a job seeker or a hiring company, our platform makes skill-based hiring effortless.
-        </p>
+      <section id="how-it-works" className='lp-section-linear'>
+  <span className='lp-section-tag'>How it Works</span>
+  <h2 className='lp-section-title' style={{ color: C.textPrimary }}>
+    Simple Process, <span className='lp-gradient-text'>Powerful Results</span>
+  </h2>
+  <p className='lp-section-subtitle' style={{ color: C.textSecond }}>
+    Whether you're a job seeker or a hiring company, our platform makes skill-based hiring effortless.
+  </p>
 
-        <div className='lp-process-grid'>
-          {/* Candidates side */}
-          <motion.div 
-            className='lp-process-card' 
-            style={{ background: C.bgCard }}
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className='lp-process-header'>
-              <div className='lp-process-type-icon'><UserIcon /></div>
-              <h3 style={{ color: C.textPrimary }}>For Candidates</h3>
-            </div>
-            <div className='lp-process-steps'>
-              <ProcessStep 
-                num="1" 
-                title="Create Your Profile" 
-                desc="Sign up and tell us about your skills and career goals in minutes."
-                C={C}
-              />
-              <ProcessStep 
-                num="2" 
-                title="Take Skill Challenges" 
-                desc="Complete real-world tasks to prove your abilities across various skills."
-                C={C}
-              />
-              <ProcessStep 
-                num="3" 
-                title="Get Discovered" 
-                desc="Companies find you based on verified skills, not just resumes."
-                C={C}
-              />
-              <ProcessStep 
-                num="4" 
-                title="Land Your Dream Job" 
-                desc="Interview with confidence knowing your skills are already validated."
-                C={C}
-              />
-            </div>
-          </motion.div>
-
-          {/* Companies side */}
-          <motion.div 
-            className='lp-process-card' 
-            style={{ background: C.bgCard }}
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className='lp-process-header'>
-              <div className='lp-process-type-icon'><BriefcaseIcon /></div>
-              <h3 style={{ color: C.textPrimary }}>For Companies</h3>
-            </div>
-            <div className='lp-process-steps'>
-              <ProcessStep 
-                num="1" 
-                title="Define Your Requirements" 
-                desc="Set up your company profile and specify the skills you're looking for."
-                C={C}
-              />
-              <ProcessStep 
-                num="2" 
-                title="Create Custom Tests" 
-                desc="Build tailored assessments or use our pre-made templates for any role."
-                C={C}
-              />
-              <ProcessStep 
-                num="3" 
-                title="Review Candidates" 
-                desc="Access detailed analytics and skill scores for each candidate."
-                C={C}
-              />
-              <ProcessStep 
-                num="4" 
-                title="Hire With Confidence" 
-                desc="Make data-driven hiring decisions backed by proven skills."
-                C={C}
-              />
-            </div>
-          </motion.div>
+  {/* La grande carte unique horizontale contenant les étapes */}
+  <motion.div 
+    className='lp-linear-process-card'
+    style={{ background: C.bgCard }}
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.5 }}
+  >
+    <div className='lp-linear-steps-container'>
+      
+      {/* Étape 1 */}
+      <div className='lp-linear-step'>
+        <div className='lp-step-icon-wrapper wrapper-blue'>
+          <span className='lp-step-icon-badge'>1</span>
+          <UserIcon /> {/* Ou une icône de profil */}
         </div>
-      </section>
+        <h3 className='lp-step-linear-title' style={{ color: C.textPrimary }}>1. Create Profile</h3>
+        <p className='lp-step-linear-desc' style={{ color: C.textSecond }}>Sign up and showcase your skills or company goals.</p>
+      </div>
+
+      {/* Étape 2 */}
+      <div className='lp-linear-step'>
+        <div className='lp-step-icon-wrapper wrapper-orange'>
+          <span className='lp-step-icon-badge'>2</span>
+          <BriefcaseIcon /> {/* Ou une icône de défi/test */}
+        </div>
+        <h3 className='lp-step-linear-title' style={{ color: C.textPrimary }}>2. Custom Challenges</h3>
+        <p className='lp-step-linear-desc' style={{ color: C.textSecond }}>Take verified skill tests or build custom assessments.</p>
+      </div>
+
+      {/* Étape 3 */}
+      <div className='lp-linear-step'>
+        <div className='lp-step-icon-wrapper wrapper-yellow'>
+          <span className='lp-step-icon-badge'>3</span>
+          {/* Tu peux mettre une autre icône ici */}
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+        </div>
+        <h3 className='lp-step-linear-title' style={{ color: C.textPrimary }}>3. Review & Match</h3>
+        <p className='lp-step-linear-desc' style={{ color: C.textSecond }}>Access real-time skill insights and detailed metrics.</p>
+      </div>
+
+      {/* Étape 4 */}
+      <div className='lp-linear-step'>
+        <div className='lp-step-icon-wrapper wrapper-purple'>
+          <span className='lp-step-icon-badge'>4</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 className='lp-step-linear-title' style={{ color: C.textPrimary }}>4. Hire & Land Job</h3>
+        <p className='lp-step-linear-desc' style={{ color: C.textSecond }}>Connect directly based on data-driven matching.</p>
+      </div>
+
+    </div>
+  </motion.div>
+</section>
 
       {/* Built for the future */}
       <section id="features" className='lp-section' style={{ background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)' }}>
@@ -347,7 +322,7 @@ const StatCard = ({ icon, value, label, C, iconColor, iconBg }) => (
     <div className='lp-stat-icon' style={{ background: iconBg, color: iconColor }}>
       {icon}
     </div>
-    <div className='lp-stat-value' style={{ color: C.textPrimary }}>{value}</div>
+    <div className='lp-stat-value' style={{ color: C.accent }}>{value}</div>
     <div className='lp-stat-label' style={{ color: C.textSecond }}>{label}</div>
   </motion.div>
 );

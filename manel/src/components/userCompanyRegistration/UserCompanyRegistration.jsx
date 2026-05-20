@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { register } from '../../services/api';
+import { useTheme } from '../ThemeContext'; // Import du hook de thème
 import './UserCompanyRegistration.css';
 
 export default function RegisterPage() {
+  const { isDark } = useTheme(); // Récupération du mode actuel
   const [isCompany, setIsCompany] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -34,7 +36,7 @@ export default function RegisterPage() {
       return;
     }
 
-    setLoading(true);
+    loading(true);
 
     const payload = {
       email: formData.email,
@@ -74,7 +76,7 @@ export default function RegisterPage() {
 
   if (success) {
     return (
-      <div className="page-bg">
+      <div className={`page-bg ${!isDark ? 'light' : ''}`}>
         <div className="card-register success-card">
           <div className="success-icon">&#10003;</div>
           <h2 className="title-create">Registration Successful!</h2>
@@ -110,7 +112,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="page-bg">
+    <div className={`page-bg ${!isDark ? 'light' : ''}`}>
       <div className="card-register">
         <div className="logo-box-register">
           <div className="logo-icon" />
@@ -187,7 +189,7 @@ export default function RegisterPage() {
           />
 
           {error && (
-            <p className="error-message" style={{ color: '#ff4d4d', fontSize: '14px', marginBottom: '10px' }}>
+            <p className="error-message" style={{ color: !isDark ? '#dc2626' : '#ff4d4d', fontSize: '14px', marginBottom: '10px' }}>
               {error}
             </p>
           )}
@@ -212,7 +214,7 @@ export default function RegisterPage() {
         </button>
 
         <p className="footer-text">
-          Already have an account? <Link to="/login" style={{ color: '#a855f7' }}>Login</Link>
+          Already have an account? <Link to="/login" style={{ color: !isDark ? '#2563EB' : '#a855f7' }}>Login</Link>
         </p>
       </div>
     </div>

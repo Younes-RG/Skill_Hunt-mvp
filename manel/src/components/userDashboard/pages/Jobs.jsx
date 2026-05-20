@@ -2,6 +2,8 @@ import React from 'react';
 import Topbar from '../../Topbar';
 import { SearchIcon } from '../theme';
 import { useTheme } from '../../ThemeContext';
+import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 const JOBS_DATA = [
   {
@@ -91,26 +93,33 @@ const FilterButton = ({ label, active }) => {
 };
 
 const JobCard = ({ job }) => {
-  const { C,isDark } = useTheme();
+  const { C, isDark } = useTheme();
+  const navigate = useNavigate();
+
   return (
-    <div style={{
-      background: isDark ? "rgba(93, 126, 160, 0.23)" : "rgba(207, 182, 248, 0.36)",
-      border: `1px solid ${C.border}`,
-      borderRadius: 16,
-      padding: "20px 24px",
-      display: "flex",
-      alignItems: "center",
-      gap: 20,
-      marginBottom: 16,
-      transition: "transform 0.2s, border-color 0.2s",
-      cursor: "pointer"
-    }} onMouseEnter={(e) => {
-      e.currentTarget.style.borderColor = C.accent;
-      e.currentTarget.style.transform = "translateY(-2px)";
-    }} onMouseLeave={(e) => {
-      e.currentTarget.style.borderColor = C.border;
-      e.currentTarget.style.transform = "translateY(0)";
-    }}>
+    <div
+      onClick={() => navigate(`/dashboard/test/${job.id}`)} // CORRECTION ICI : job.id au lieu de sub.id
+      style={{
+        background: isDark ? "rgba(93, 126, 160, 0.23)" : "rgba(221, 205, 248, 0.36)",
+        border: `1px solid ${C.border}`,
+        borderRadius: 16,
+        padding: "20px 24px",
+        display: "flex",
+        alignItems: "center",
+        gap: 20,
+        marginBottom: 16,
+        transition: "transform 0.2s, border-color 0.2s",
+        cursor: "pointer"
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.borderColor = C.accent;
+        e.currentTarget.style.transform = "translateY(-2px)";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.borderColor = C.border;
+        e.currentTarget.style.transform = "translateY(0)";
+      }}
+    >
       {/* Company Logo Initials */}
       <div style={{
         width: 54, height: 54, borderRadius: 12,
@@ -132,7 +141,7 @@ const JobCard = ({ job }) => {
           {job.tags.map(tag => (
             <span key={tag} style={{
               fontSize: 11, padding: "4px 10px", borderRadius: 6,
-              background: "rgba(154, 118, 240, 0.1)", color: C.accent,
+              background: "rgba(185, 222, 244, 0.22)", color: C.accent,
               border: `1px solid rgba(139, 92, 246, 0.2)`
             }}>
               {tag}
@@ -150,25 +159,32 @@ const JobCard = ({ job }) => {
         }}>
           {job.match}% match
         </div>
-        <button style={{
-          background: "rgba(47, 41, 78, 0.1)",
-          border: `1px solid ${C.border}`,
-          color: C.textPrimary,
-          padding: "8px 16px",
-          borderRadius: 8,
-          fontSize: 13,
-          fontWeight: 600,
-          cursor: "pointer",
-          transition: "all 0.2s"
-        }} onMouseEnter={(e) => {
-          e.target.style.background = C.accent;
-          e.target.style.borderColor = C.accent;
-        }} onMouseLeave={(e) => {
-          e.target.style.background = C.bgCard;
-          e.target.style.borderColor = C.border;
-        }}>
+
+        <motion.button
+          whileHover={{
+            backgroundColor: "rgba(194, 180, 236, 0.41)",
+            borderColor: C.accent,
+            scale: 1.02
+          }}
+          whileTap={{ scale: 0.98 }}
+          onClick={(e) => {
+            e.stopPropagation(); // Empêche de déclencher le onClick de la div parente
+            navigate(`/dashboard/test/${job.id}`);
+          }}
+          style={{
+            background: "rgba(194, 180, 236, 0.33)",
+            border: `1px solid ${C.border}`,
+            color: C.textPrimary,
+            padding: "8px 16px",
+            borderRadius: 8,
+            fontSize: 13,
+            fontWeight: 600,
+            cursor: "pointer",
+            transition: "color 0.2s"
+          }}
+        >
           Apply Now
-        </button>
+        </motion.button>
       </div>
     </div>
   );
@@ -176,11 +192,11 @@ const JobCard = ({ job }) => {
 
 export default function Jobs() {
   const { C } = useTheme();
-  
+
   return (
-    <div style={{height:"100vh", flex: 1, display: "flex", flexDirection: "column", background: C.bgDeep }}>
+    <div style={{ height: "100vh", flex: 1, display: "flex", flexDirection: "column", background: C.bgDeep }}>
       <Topbar title="Job Opportunities" />
-      
+
       <div style={{ flex: 1, overflowY: "auto", padding: "40px 60px" }}>
         {/* Header Section */}
         <div style={{ marginBottom: 32 }}>
@@ -192,23 +208,23 @@ export default function Jobs() {
 
         {/* Filter Bar */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 32 }}>
-          <div style={{ position: "relative",flex:1, maxWidth: 200,marginRight:"42px" }}>
+          <div style={{ position: "relative", flex: 1, maxWidth: 300, marginRight: "42px" }}>
             <span style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)" }}>
               <SearchIcon color="gray" />
             </span>
-            <input 
-              type="text" 
-              placeholder="Company or role..." 
+            <input
+              type="text"
+              placeholder="Company or role..."
               style={{
                 width: "100%", background: C.bgCard,
                 border: `1px solid ${C.border}`, borderRadius: 8,
                 color: C.textSecond, fontSize: 13,
                 padding: "10px 14px 10px 36px", fontFamily: "inherit", outline: "none",
-                marginBottom:"0"
-              }} 
+                marginBottom: "0"
+              }}
             />
           </div>
-          
+
           <FilterButton label="All Locations" />
           <FilterButton label="All Types" />
           <FilterButton label="Sort: Best Match" />
@@ -224,4 +240,3 @@ export default function Jobs() {
     </div>
   );
 }
-
