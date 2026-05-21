@@ -11,7 +11,7 @@ const candidateService = {
 
   // Appelle ta vue : candidate_profile_put
   updateProfile: async (profileData) => {
-    const response = await api.put('/candidates/profile/', profileData);
+    const response = await api.put('/candidates/profile/update/', profileData); // Mis à jour selon les docs
     return response.data.data;
   },
 
@@ -29,9 +29,10 @@ const candidateService = {
     return response.data.data;
   },
 
-  // Appelle ta vue : saved_tests_post
+  // Appelle ta vue : saved_tests_post (CORRIGÉ !)
   saveTest: async (testId) => {
-    const response = await api.post(`/candidates/saved-tests/${testId}/`);
+    // Route correcte d'après l'API doc : /api/candidates/saved-tests/create/<id>/
+    const response = await api.post(`/candidates/saved-tests/create/${testId}/`);
     return response.data;
   },
 
@@ -42,9 +43,10 @@ const candidateService = {
     return response.data.data;
   },
 
-  // Appelle ta vue : submissions_post
+  // Appelle ta vue : submissions_post (CORRIGÉ !)
   submitTest: async (testId, flag) => {
-    const response = await api.post(`/candidates/submissions/${testId}/`, {
+    // Route correcte d'après l'API doc : /api/candidates/submissions/create/<id>/
+    const response = await api.post(`/candidates/submissions/create/${testId}/`, {
       submitted_flag: flag
     });
     return response.data;
@@ -53,7 +55,8 @@ const candidateService = {
   // --- RÉCUPÉRER LE FLAG D'UN TEST ---
   // Appelle ta vue : get_test_flag
   getTestFlag: async (testId) => {
-    const response = await api.get(`/candidates/test-flag/${testId}/`);
+    // Route correcte d'après l'API doc : /api/candidates/test/<id>/flag/
+    const response = await api.get(`/candidates/test/${testId}/flag/`);
     return response.data.data;
   }
 };

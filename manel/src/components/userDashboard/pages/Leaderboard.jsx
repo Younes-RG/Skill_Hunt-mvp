@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import Topbar from '../../Topbar';
 import { useTheme } from '../../ThemeContext';
+import { useOutletContext } from 'react-router-dom';
 
 // Données simulées basées sur tes Enums (Engineering, Data Science, etc.)
 const TOP_PLAYERS = [
@@ -14,10 +15,10 @@ const TOP_PLAYERS = [
 
 export default function Leaderboard() {
   const { C } = useTheme();
-
+  const { onMenuClick } = useOutletContext();
   return (
     <div style={{ flex: 1, display: "flex", flexDirection: "column", background: C.bgDeep, minHeight: '100vh',overflowY: 'auto', }}>
-      <Topbar title="Leaderboard" />
+      <Topbar title="Leaderboard" onMenuClick={onMenuClick}/>
       
       <div style={{ padding: "32px", maxWidth: "1400px", margin: "0 auto", width: "100%" }}>
         

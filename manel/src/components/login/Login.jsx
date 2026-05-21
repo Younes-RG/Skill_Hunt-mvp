@@ -1,8 +1,9 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react'; // 💡 Ajout de useCallback ici
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../ThemeContext'; 
+import api from '../../services/api';
 import './Login.css';
 
 export default function LoginPage() {
@@ -32,6 +33,57 @@ export default function LoginPage() {
     }
   }, [fromState]);
 
+  // ==========================================================
+  // ⚡ CORRECTION : Enveloppement dans useCallback pour figer la fonction
+  // ==========================================================
+  const handleGoogleCredentialResponse = useCallback(async (googleResponse) => {
+    try {
+      setLoading(true);
+      setError('');
+
+      const response = await api.post('/auth/google/', { 
+        role: 'CANDIDATE', 
+        token: googleResponse.credential 
+      });
+
+      if (response.data.status || response.data.user) {
+        window.location.reload(); 
+      } else {
+        navigate('/dashboard');
+      }
+    } catch (err) {
+      console.error("Erreur Google Auth backend :", err);
+      const backendMessage = err.response?.data?.details || err.response?.data?.detail;
+      setError(backendMessage || "Le backend a refusé l'authentification Google.");
+    } finally {
+      setLoading(false);
+    }
+  }, [navigate]); // 💡 navigate est la seule dépendance externe ici
+
+  // ==========================================================
+  // ⚡ INITIALISATION DU BOUTON GOOGLE POP-UP
+  // ==========================================================
+  useEffect(() => {
+    /* global google */
+    if (window.google) {
+      google.accounts.id.initialize({
+        client_id: "TON_CLIENT_ID_GOOGLE_ICI.apps.googleusercontent.com", 
+        callback: handleGoogleCredentialResponse,
+      });
+
+      google.accounts.id.renderButton(
+        document.getElementById("google-button-div"),
+        { 
+          theme: isDark ? "dark" : "outline", 
+          size: "large",
+          text: "continue_with",
+          shape: "rectangular",
+          width: "100%"
+        }
+      );
+    }
+  }, [isDark, handleGoogleCredentialResponse]); // 💡 Ajout de la dépendance désormais stable
+
   const handleChange = (e) => {
     setCredentials({ ...credentials, [e.target.name]: e.target.value });
     if (error) setError('');
@@ -56,14 +108,8 @@ export default function LoginPage() {
     }
   };
 
-  const handleGoogleAuth = () => {
-    window.location.href = 'https://zaki-app.hawiyat.cloud/api/auth/google/initiate/';
-  };
-
   return (
-    // On ajoute dynamiquement la classe 'light' si isDark est faux
     <div className={`container ${!isDark ? 'light' : ''}`}>
-      {/* motion.div conserve TOUTE la structure et le style de ta card-login */}
       <motion.div 
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -110,6 +156,7 @@ export default function LoginPage() {
               type="password"
               name="password"
               placeholder="••••••••"
+              value={credentials.password}
               onChange={handleChange}
               required
               className="input"
@@ -142,16 +189,7 @@ export default function LoginPage() {
           <span>or</span>
         </div>
 
-        <button type="button" className="btn-google" onClick={handleGoogleAuth}>
-          <img
-            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-            alt="Google"
-            className="google-icon"
-          
-            style={{ filter: isDark ? 'invert(1)' : 'none' }} 
-          />
-          Continue with Google
-        </button>
+        <div id="google-button-div" style={{ width: '100%', minHeight: '44px' }}></div>
 
         <p className="signup">
           Don't have an account? <Link to="/register" className="signup-link">Register</Link>

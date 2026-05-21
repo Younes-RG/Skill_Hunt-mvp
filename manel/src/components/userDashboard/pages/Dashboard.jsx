@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import api from '../../../services/api';
+import candidateService from '../../../services/candidateApi'; // IMPORTATION DE TON SERVICE PROPRE
 import Topbar from '../../Topbar';
 import { EditIcon, DbIcon, ApiIcon } from '../theme';
 import { useTheme } from '../../ThemeContext';
@@ -36,7 +37,7 @@ function SectionHeader({ title, sub, action = "View all", onActionClick }) {
   const { C } = useTheme();
   return (
     <div style={{ marginBottom: 14 }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
+      <div style={{ display: "flex", alignItems: "center", justifySides: "space-between", justifyContent: "space-between", marginBottom: 4 }}>
         <span style={{ fontSize: 14, fontWeight: 700, color: C.textPrimary }}>{title}</span>
         <motion.button 
           whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
@@ -73,10 +74,10 @@ function StatusBadge({ status }) {
 // ── Dashboard Page ────────────────────────────────────────
 export default function Dashboard() {
   const { C } = useTheme();
-  const { isMobile, isTablet } = useResponsive();
+  const { isMobile} = useResponsive();
   const navigate = useNavigate();
   const testIcons = [<EditIcon />, <DbIcon />, <ApiIcon />];
-
+  const { onMenuClick } = useOutletContext();
   const [profile, setProfile] = useState(null);
   const [statsData, setStatsData] = useState(null);
   const [savedTests, setSavedTests] = useState([]);
@@ -87,16 +88,17 @@ export default function Dashboard() {
     const fetchDashboardData = async () => {
       try {
         setLoading(true);
-        const [profileRes, dataRes, savedRes, subRes] = await Promise.all([
-          api.get('candidates/profile/'),
-          api.get('candidates/data/'),
-          api.get('candidates/saved-tests/'),
-          api.get('candidates/submissions/')
+        const [profileData, candidateData, savedTestsData, submissionsData] = await Promise.all([
+          candidateService.getProfile(),
+          candidateService.getCandidateData(),
+          candidateService.getSavedTests(),
+          candidateService.getSubmissions()
         ]);
-        if (profileRes.data.status) setProfile(profileRes.data.data);
-        if (dataRes.data.status) setStatsData(dataRes.data.data);
-        if (savedRes.data.status) setSavedTests(savedRes.data.data);
-        if (subRes.data.status) setSubmissions(subRes.data.data);
+
+        if (profileData) setProfile(profileData);
+        if (candidateData) setStatsData(candidateData);
+        if (savedTestsData) setSavedTests(savedTestsData);
+        if (submissionsData) setSubmissions(submissionsData);
       } catch (err) {
         console.error("Dashboard data fetch error:", err);
       } finally {
@@ -105,6 +107,18 @@ export default function Dashboard() {
     };
     fetchDashboardData();
   }, []);
+
+  // Action pour retirer un test des favoris (Appel API DELETE)
+  const handleUnsave = async (e, id) => {
+    e.stopPropagation(); // Évite de déclencher la redirection vers le détail du test
+    try {
+      await candidateService.deleteSavedTest(id);
+      // Supprime visuellement le test de la liste sans recharger la page
+      setSavedTests(prev => prev.filter(test => test.id !== id));
+    } catch (err) {
+      console.error("Error unsaving test:", err);
+    }
+  };
 
   if (loading) {
     return (
@@ -135,7 +149,7 @@ export default function Dashboard() {
       background: C.bgDeep, 
       overflowY: "auto" 
     }}>
-      <Topbar title="Dashboard" />
+      <Topbar title="Dashboard" onMenuClick={onMenuClick}/>
       
       <motion.div 
         variants={containerVariants}
@@ -171,7 +185,7 @@ export default function Dashboard() {
               width: 56, height: 56, borderRadius: 12, background: C.gradMain,
               display: "flex", alignItems: "center", justifyContent: "center",
               fontSize: 20, fontWeight: 700, color: "#fff",
-            }}>{initials}</div>
+            }} Mention>{initials}</div>
 
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 17, fontWeight: 700, color: C.textPrimary, marginBottom: 3 }}>
@@ -220,15 +234,32 @@ export default function Dashboard() {
               {savedTests.slice(0, 3).map((item, i) => (
                 <div key={item.id} onClick={() => navigate(`/dashboard/test/${item.id}`)} style={{
                   display: "flex", alignItems: "center", gap: 12, padding: 12, borderRadius: 10,
-                  border: `1px solid ${C.border}`, background: C.bgItem, cursor: "pointer"
+                  border: `1px solid ${C.border}`, background: C.bgItem, cursor: "pointer",
+                  position: "relative"
                 }}>
                   <div style={{ width: 32, height: 32, borderRadius: 6, background: C.accentDim, display: "flex", alignItems: "center", justifyContent: "center", color: C.accent }}>
                     {testIcons[i % 3]}
                   </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ flex: 1, minWidth: 0, paddingRight: 30 }}>
                     <div style={{ fontSize: 13, fontWeight: 600, color: C.textPrimary, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.job_name}</div>
                     <div style={{ fontSize: 11, color: C.textSecond }}>{item.company_name}</div>
                   </div>
+
+                  {/* BOUTON DELETE / UNSAVE INJECTÉ ICI */}
+                  <motion.button
+                    whileHover={{ scale: 1.1, backgroundColor: "rgba(239, 68, 68, 0.15)", color: "#ef4444" }}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={(e) => handleUnsave(e, item.id)}
+                    title="Remove from bookmarks"
+                    style={{
+                      position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)",
+                      background: "rgba(255, 255, 255, 0.02)", border: `1px solid ${C.border}`,
+                      borderRadius: 6, width: 26, height: 26, display: "flex", alignItems: "center",
+                      justifyContent: "center", color: C.textMuted, cursor: "pointer", transition: "color 0.1s"
+                    }}
+                  >
+                    ✕
+                  </motion.button>
                 </div>
               ))}
             </div>
@@ -237,7 +268,12 @@ export default function Dashboard() {
 
         {/* Recent Results Table */}
         <Card>
-          <SectionHeader title="Recent Submissions" sub="Status of your last applications" action="All submissions" />
+          <SectionHeader 
+            title="Recent Submissions" 
+            sub="Status of your last applications" 
+            action="All submissions" 
+            onActionClick={() => navigate('/dashboard/results')} 
+          />
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>

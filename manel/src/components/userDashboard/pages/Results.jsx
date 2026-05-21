@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import api from '../../../services/api'; // Ton instance axios
+import candidateService from '../../../services/candidateApi'; // Service unifié
 import Topbar from '../../Topbar';
 import { TrendingUpIcon } from '../theme';
 import { useTheme } from '../../ThemeContext';
+import { useOutletContext } from 'react-router-dom';
 
 // ── Animations ─────────────────────────────────────────────
 const containerVariants = {
@@ -35,19 +36,25 @@ function StatCard({ label, value, trend, color }) {
   );
 }
 
-function ScoreHistoryChart({ data = [] }) {
-  const { C, isDark } = useTheme();
+function ScoreHistoryChart({ data = [], history = [] }) {
+  const { C} = useTheme();
   
-  // Utilise les données du back ou des points par défaut
-  const points = data.length > 0 ? data : [
-    { x: 0, y: 80, label: "Oct" }, { x: 20, y: 72, label: "Nov" },
-    { x: 40, y: 65, label: "Dec" }, { x: 60, y: 55, label: "Jan" },
-    { x: 80, y: 50, label: "Feb" }, { x: 100, y: 45, label: "Mar" },
-  ];
+  // CORRIGÉ : Si l'API ne fournit pas de points d'historique, on génère dynamiquement les points SVG à partir des vraies soumissions passées !
+  let points = data;
+  if (!points || points.length === 0) {
+    points = history.slice(0, 6).reverse().map((sub, idx, arr) => ({
+      x: arr.length > 1 ? (idx / (arr.length - 1)) * 100 : 50,
+      y: 100 - (sub.score || 0), // On inverse pour l'axe SVG (0 est en haut)
+      label: sub.job_name ? sub.job_name.substring(0, 5) + '...' : `T${idx + 1}`
+    }));
+  }
 
-  const pathD = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.x / 100) * 440 + 30} ${p.y * 2 + 20}`).join(' ');
-  const areaD = `${pathD} L 470 230 L 30 230 Z`;
-  const gridLineColor = isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)";
+  // Fallback ultime si aucun test n'a encore été soumis
+  if (points.length === 0) {
+    points = [{ x: 0, y: 50, label: "No Data" }, { x: 100, y: 50, label: "No Data" }];
+  }
+
+  const pathD = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.x / 100) * 440 + 30} ${(p.y / 100) * 160 + 20}`).join(' ');
 
   return (
     <motion.div variants={itemVariants} style={{ flex: 1, background: C.bgCard, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24 }}>
@@ -57,12 +64,15 @@ function ScoreHistoryChart({ data = [] }) {
       </div>
       <div style={{ position: "relative", height: 210 }}>
         <svg width="100%" height="100%" viewBox="0 0 500 250" preserveAspectRatio="none">
+          {/* Ligne du graphique */}
           <path d={pathD} fill="none" stroke={C.accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Points interactifs */}
           {points.map((p, i) => (
-            <motion.circle key={i} initial={{ r: 0 }} animate={{ r: 4 }} transition={{ delay: i * 0.1 }} cx={(p.x / 100) * 440 + 30} cy={p.y * 2 + 20} fill={C.bgDeep} stroke={C.accent} strokeWidth="2" />
+            <motion.circle key={i} initial={{ r: 0 }} animate={{ r: 4 }} transition={{ delay: i * 0.1 }} cx={(p.x / 100) * 440 + 30} cy={(p.y / 100) * 160 + 20} fill={C.bgDeep} stroke={C.accent} strokeWidth="2" />
           ))}
+          {/* Libellés de l'axe X */}
           {points.map((p, i) => (
-            <text key={i} x={(p.x / 100) * 440 + 30} y="245" textAnchor="middle" fontSize="10" fill={C.textSecond}>{p.label}</text>
+            <text key={i} x={(p.x / 100) * 440 + 30} y="225" textAnchor="middle" fontSize="10" fill={C.textSecond}>{p.label}</text>
           ))}
         </svg>
       </div>
@@ -72,9 +82,11 @@ function ScoreHistoryChart({ data = [] }) {
 
 function CategoryBreakdownChart({ data = [] }) {
   const { C } = useTheme();
-  const categories = data.length > 0 ? data : [
-    { label: "Frontend", score: 92 }, { label: "Backend", score: 85 },
-    { label: "Data", score: 78 }, { label: "DevOps", score: 72 }, { label: "Arch", score: 65 },
+  
+  // Utilise les vraies catégories de compétences de l'API ou un fallback propre structuré
+  const categories = data && data.length > 0 ? data : [
+    { label: "Frontend", score: 85 }, { label: "Backend", score: 70 },
+    { label: "Security", score: 60 }
   ];
 
   return (
@@ -83,15 +95,15 @@ function CategoryBreakdownChart({ data = [] }) {
         <h3 style={{ fontSize: 14, fontWeight: 700, color: C.textPrimary }}>Category Breakdown</h3>
         <p style={{ fontSize: 11, color: C.textSecond }}>Avg score by skill area</p>
       </div>
-      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", height: 180, padding: "0 10px" }}>
+      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-around", height: 180, padding: "0 10px" }}>
         {categories.map((item, i) => (
           <div key={item.label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, flex: 1 }}>
             <motion.div 
               initial={{ height: 0 }}
-              animate={{ height: `${item.score * 1.5}px` }} // Animation de montée
+              animate={{ height: `${(item.score || 0) * 1.3}px` }}
               transition={{ duration: 0.8, delay: i * 0.1 }}
               style={{ 
-                width: "44%", background: `linear-gradient(180deg, ${C.accent} 0%, rgba(124,58,237,0.2) 100%)`,
+                width: "40%", background: `linear-gradient(180deg, ${C.accent} 0%, rgba(124,58,237,0.2) 100%)`,
                 borderRadius: "6px 6px 4px 4px", position: "relative", border: `1px solid rgba(167,139,250,0.1)`
               }}
             >
@@ -111,16 +123,17 @@ export default function Results() {
   const [history, setHistory] = useState([]);
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
-
+  const { onMenuClick } = useOutletContext();
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [historyRes, statsRes] = await Promise.all([
-          api.get('/candidates/test-history/'),
-          api.get('/candidates/results-summary/')
+        const [submissionsData, candidateData] = await Promise.all([
+          candidateService.getSubmissions(),
+          candidateService.getCandidateData()
         ]);
-        setHistory(historyRes.data);
-        setStats(statsRes.data);
+        
+        setHistory(submissionsData || []);
+        setStats(candidateData || null);
       } catch (err) {
         console.error("Erreur de récupération des résultats:", err);
       } finally {
@@ -138,7 +151,7 @@ export default function Results() {
 
   return (
     <div style={{ flex: 1, display: "flex", flexDirection: "column", minHeight: "100vh", overflowY: "auto", background: C.bgDeep }}>
-      <Topbar title="Results"/>
+      <Topbar title="Results" onMenuClick={onMenuClick}/>
       
       <motion.div 
         variants={containerVariants} initial="hidden" animate="visible"
@@ -151,20 +164,20 @@ export default function Results() {
         </motion.div>
 
         {/* Summary Stats */}
-        <div style={{ display: "flex", gap: 24 }}>
-          <StatCard label="Tests Passed" value={stats?.passed_count || "0"} trend={`${stats?.pass_rate || 0}% pass rate`} />
-          <StatCard label="Avg Score" value={`${stats?.avg_score || 0}%`} trend={stats?.trend_label || "Stable"} />
-          <StatCard label="Total XP" value={stats?.total_xp || "0"} trend={stats?.rank_label || "Global"} />
+        <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
+          <StatCard label="Tests Passed" value={stats?.submitted_tests !== undefined ? stats.submitted_tests : history.length} trend={`${stats?.achievements || 0} achievements`} />
+          <StatCard label="Avg Score" value={`${stats?.average_score || 0}%`} trend="Stable" />
+          <StatCard label="Global Rank" value={stats?.global_rank !== undefined ? `#${stats.global_rank}` : "N/A"} trend="Ranking Status" />
         </div>
 
         {/* Charts Row */}
-        <div style={{ display: "flex", gap: 24 }}>
-          <ScoreHistoryChart data={stats?.history_points} />
+        <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
+          <ScoreHistoryChart data={stats?.history_points} history={history} />
           <CategoryBreakdownChart data={stats?.categories} />
         </div>
 
         {/* Test History Table */}
-        <motion.div variants={itemVariants} style={{ background: C.bgCard, border: `1px solid ${C.border}`, borderRadius: 12, padding: "24px 0" }}>
+        <motion.div variants={itemVariants} style={{ background: C.bgCard, border: `1px solid ${C.border}`, borderRadius: 12, padding: "24px 0", overflowX: "auto" }}>
           <div style={{ padding: "0 24px", display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 24 }}>
              <h3 style={{ fontSize: 15, fontWeight: 700, color: C.textPrimary }}>Test History</h3>
           </div>
@@ -172,7 +185,7 @@ export default function Results() {
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead>
               <tr style={{ background: "rgba(255,255,255,0.01)" }}>
-                {["Test Name", "Category", "Date", "Result"].map(h => (
+                {["Test Name", "Experience Level", "Date", "Score", "Status"].map(h => (
                   <th key={h} style={{ textAlign: "left", fontSize: 10, textTransform: "uppercase", letterSpacing: "1.2px", color: C.textSecond, padding: "14px 24px", borderBottom: `1px solid ${C.border}` }}>{h}</th>
                 ))}
               </tr>
@@ -184,29 +197,31 @@ export default function Results() {
                   whileHover={{ backgroundColor: "rgba(255,255,255,0.02)" }}
                   style={{ borderBottom: `1px solid ${C.border}` }}
                 >
-                  <td style={{ padding: "18px 24px", fontSize: 13, fontWeight: 600, color: C.textPrimary }}>{t.test_name}</td>
+                  <td style={{ padding: "18px 24px", fontSize: 13, fontWeight: 600, color: C.textPrimary }}>{t.job_name}</td>
                   <td style={{ padding: "18px 24px" }}>
                     <span style={{ 
-  fontSize: 10, 
-  fontWeight: 700, 
-  padding: "4px 10px", 
-  borderRadius: 6, 
-  // On garde le fond clair mais on fonce le texte
-  background: "rgba(167, 139, 250, 0.15)", 
-  color: "#7c3aed", // Un violet vibrant et foncé (C.accent ou C.accentBright)
-  border: `1px solid rgba(167,139,250,0.3)`,
-  display: "inline-block"
-}}>
-  {t.cat || t.category}
-</span>
+                      fontSize: 10, fontWeight: 700, padding: "4px 10px", borderRadius: 6, 
+                      background: "rgba(167, 139, 250, 0.15)", color: C.accentBright, 
+                      border: `1px solid rgba(167,139,250,0.3)`, display: "inline-block"
+                    }}>
+                      {t.experience_level || "Intermediate"}
+                    </span>
                   </td>
-                  <td style={{ padding: "18px 24px", fontSize: 12, color: C.textSecond }}>{t.date_completed}</td>
+                  <td style={{ padding: "18px 24px", fontSize: 12, color: C.textSecond }}>
+                    {t.submitted_at ? new Date(t.submitted_at).toLocaleDateString() : "Recent"}
+                  </td>
+                  <td style={{ padding: "18px 24px", fontSize: 13, fontWeight: 700, color: C.textPrimary }}>
+                    {t.score !== undefined ? `${t.score}%` : "--"}
+                  </td>
                   <td style={{ padding: "18px 24px" }}>
                     <span style={{ 
                       fontSize: 11, fontWeight: 700, padding: "4px 12px", borderRadius: 6,
-                      background: t.passed ? "rgba(52,211,153,0.1)" : "rgba(248,113,113,0.1)",
-                      color: t.passed ? C.green : C.red,
-                    }}>{t.passed ? "Passed" : "Failed"}</span>
+                      background: t.status === "accepted" ? "rgba(52,211,153,0.1)" : t.status === "pending" ? "rgba(251,191,36,0.1)" : "rgba(248,113,113,0.1)",
+                      color: t.status === "accepted" ? C.green : t.status === "pending" ? "#ffa726" : C.red,
+                      textTransform: "capitalize"
+                    }}>
+                      {t.status || "Pending"}
+                    </span>
                   </td>
                 </motion.tr>
               ))}
