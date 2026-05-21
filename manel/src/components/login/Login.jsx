@@ -67,7 +67,7 @@ export default function LoginPage() {
     /* global google */
     if (window.google) {
       google.accounts.id.initialize({
-        client_id: "TON_CLIENT_ID_GOOGLE_ICI.apps.googleusercontent.com", 
+        client_id: "478139800092-2h989he4favaa771pnf6ldff490saf9u.apps.googleusercontent.com", 
         callback: handleGoogleCredentialResponse,
       });
 

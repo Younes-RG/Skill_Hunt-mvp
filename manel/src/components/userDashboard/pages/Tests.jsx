@@ -4,9 +4,10 @@ import Topbar from '../../Topbar';
 import { SearchIcon, ClockIcon, EditIcon, DbIcon, ApiIcon, ShieldIcon, CodeIcon, LayersIcon } from '../theme';
 import { useTheme } from '../../ThemeContext';
 import { useOutletContext } from 'react-router-dom';
-import useResponsive from '../ResponsiveHook'; // ✅ Importation du hook pour le responsive
+import api from '../../../services/api'; // Instance Axios configurée
+import useResponsive from '../ResponsiveHook'; 
 
-// Vos données écrites en dur servent de fallback local
+// Données de simulation locales (Fallback)
 const DEFAULT_COMPANY_TESTS = [
   {
     id: 1,
@@ -253,27 +254,34 @@ function TestCard({ test, onStart }) {
 export default function Tests() {
   const { C } = useTheme();
   const navigate = useNavigate(); 
-  const { isMobile } = useResponsive(); // ✅ Détection du mode mobile
+  const { isMobile } = useResponsive(); 
   const [filter, setFilter] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
   const { onMenuClick } = useOutletContext();
   const [companyTests, setCompanyTests] = useState(DEFAULT_COMPANY_TESTS);
-  
-  // ✅ CORRIGÉ : Suppression de setPlatformTests non utilisé pour éliminer le warning ESLint
   const [platformTests] = useState(DEFAULT_PLATFORM_TESTS); 
 
   useEffect(() => {
     const fetchRemoteTests = async () => {
       try {
-        const response = await fetch('/api/candidates/saved-tests/');
-        if (response.ok) {
-          const resBody = await response.json();
-          if (resBody.status && resBody.data) {
-            setCompanyTests([...resBody.data, ...DEFAULT_COMPANY_TESTS]);
-          }
+        // Interrogation du backend via l'instance Axios globale et le bon point de terminaison
+        const response = await api.get('/candidates/saved-tests/');
+        
+        // Extraction sécurisée du tableau 'data' contenu dans la réponse du serveur
+        const remoteData = Array.isArray(response.data) 
+          ? response.data 
+          : (response.data?.data || []);
+
+        if (remoteData.length > 0) {
+          // Fusion des tests du serveur en premier, suivis des mocks locaux de secours
+          // On filtre les doublons éventuels basés sur l'ID pour éviter les conflits de clé unique
+          const filteredMocks = DEFAULT_COMPANY_TESTS.filter(
+            mock => !remoteData.some(remote => String(remote.id) === String(mock.id))
+          );
+          setCompanyTests([...remoteData, ...filteredMocks]);
         }
       } catch (error) {
-        console.log("Serveur SkillHunter déconnecté. Utilisation exclusive des mock tests locaux.");
+        console.log("Serveur déconnecté ou erreur API. Utilisation des fallbacks locaux.", error);
       }
     };
 
@@ -306,7 +314,6 @@ export default function Tests() {
     <div style={{ flex: 1, display: "flex", flexDirection: "column", height: "100vh", overflowY: "auto", background: C.bgDeep }}>
       <Topbar title="Tests & Challenges" onMenuClick={onMenuClick}/>
       
-      {/* ✅ Padding adaptatif selon l'appareil */}
       <div style={{ padding: isMobile ? "16px" : "34px 38px", display: "flex", flexDirection: "column", gap: 36, maxWidth: 1200, margin: "0 auto", width: "100%", boxSizing: "border-box" }}>
         
         {/* Header & Filter */}
@@ -314,7 +321,6 @@ export default function Tests() {
           <h1 style={{ fontSize: isMobile ? 22 : 28, fontWeight: 700, color: C.textPrimary, marginBottom: 8, letterSpacing: "-0.5px" }}>Tests & Challenges</h1>
           <p style={{ fontSize: 13, color: C.textSecond, marginBottom: 24, maxWidth: 600, lineHeight: 1.5 }}>Complete assessments to earn XP, level up, and get noticed by recruiters.</p>
           
-          {/* ✅ FlexWrap adaptatif pour Mobile S */}
           <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", alignItems: isMobile ? "stretch" : "center", gap: 16, marginBottom: 10 }}>
             <div style={{ 
               flex: 1, minWidth: 0, maxWidth: isMobile ? "100%" : 450, position: "relative",
@@ -337,7 +343,6 @@ export default function Tests() {
               />
             </div>
             
-            {/* ✅ Filtres horizontaux scrollables sur mobile si l'écran est très petit */}
             <div style={{ 
               display: "flex", gap: 4, background: "rgba(255,255,255,0.02)", padding: 4, 
               borderRadius: 10, border: `1px solid ${C.border}`, overflowX: "auto", whiteSpace: "nowrap" 

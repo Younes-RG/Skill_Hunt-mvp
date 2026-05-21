@@ -1,238 +1,288 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import candidateService from '../../../services/candidateApi'; // Importation de ton service propre
+import api from '../../../services/api'; 
+import { useTheme } from '../../ThemeContext'; 
 import Topbar from '../../Topbar';
-import { useTheme } from '../../ThemeContext';
-import useResponsive from '../ResponsiveHook';
-import { useOutletContext } from 'react-router-dom';
-
-// ── Animations ───────────────────
-const containerVariants = {
-  hidden: { opacity: 0, y: 15 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } }
-};
 
 export default function TestDetail() {
-  const { id } = useParams();
+  const { testId } = useParams();
   const navigate = useNavigate();
-  const { C } = useTheme();
-  const { isMobile } = useResponsive();
-  const { onMenuClick } = useOutletContext();
+  const { C } = useTheme(); 
 
-  // ── États pour les données du test ──
-  const [test, setTest] = useState(null);
-  const [loading, setLoading] = useState(true);
-  
-  // ── États pour la soumission du Flag (1ère API) ──
-  const [hasStarted, setHasStarted] = useState(false);
+  // Données par défaut (Maquette)
+  const [testDetails, setTestDetails] = useState({
+    id: testId || 1,
+    job_name: "Senior Frontend Developer",
+    company_name: "TechCorp Inc.",
+    test_duration_min: 120,
+    experience_level: "Senior",
+    description: "Build a task management application with a React frontend and Node.js backend. The app must support full CRUD operations, JWT-based authentication, and real-time updates via WebSockets.",
+    skills: [{ name: "React" }, { name: "TypeScript" }, { name: "CSS" }, { name: "Node.js" }, { name: "System Design" }, { name: "Next.js" }],
+    xp: "+500 XP"
+  });
+
+  const [skills, setSkills] = useState(["React", "TypeScript", "CSS", "Node.js", "System Design", "Next.js"]);
   const [flagInput, setFlagInput] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [feedback, setFeedback] = useState({ type: '', message: '' });
-
- useEffect(() => {
-  const fetchTestDetails = async () => {
-    try {
-      setLoading(true);
-      
-      // 1. On récupère la liste complète des tests disponibles
-      // (Ajuste le nom si ta méthode dans candidateService s'appelle getTests ou getAllTests)
-      const allTests = await candidateService.getTests?.() || [];
-      
-      // 2. On cherche le test par son ID unique
-      let currentTest = allTests.find(t => String(t.id) === String(id));
-
-      // 3. Si pas trouvé, on regarde par sécurité dans les sauvegardés (fallback)
-      if (!currentTest) {
-        const savedData = await candidateService.getSavedTests() || [];
-        currentTest = savedData.find(t => String(t.id) === String(id) || String(t.test_id) === String(id));
-      }
-      
-      if (currentTest) {
-        setTest(currentTest);
-      } else {
-        // Si vraiment l'ID n'existe nulle part, on génère un affichage propre
-        setTest({
-          job_name: "Cybersecurity Assessment",
-          company_name: "Production Environment",
-          test_duration_min: 60,
-          experience_level: "Advanced",
-          description: "Mission-critical infrastructure simulation. Analyze network logs, find the flag and secure the parameters."
-        });
-      }
-    } catch (err) {
-      console.error("Error fetching test details:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
   
-  fetchTestDetails();
-}, [id]);
+  // Compteur initialisé à 2 heures (120 minutes * 60 secondes)
+  const [timeLeft, setTimeLeft] = useState(120 * 60);
 
-  // ── Soumission du Flag via ton API dédiée ──
-  const handleSubmitFlag = async (e) => {
-    e.preventDefault();
-    if (!flagInput.trim()) return;
+  // useEffect pour récupérer les données du test
+  useEffect(() => {
+    const fetchTestData = async () => {
+      if (!testId) return;
+      try {
+        const response = await api.get('/candidates/saved-tests/', { timeout: 2500 });
+        let remoteTests = [];
+        if (response.data) {
+          if (Array.isArray(response.data)) remoteTests = response.data;
+          else if (Array.isArray(response.data.data)) remoteTests = response.data.data;
+        }
+        const currentTest = remoteTests.find(t => String(t.id) === String(testId));
+        if (currentTest) {
+          setTestDetails(currentTest);
+          
+          // Si le test distant a une durée spécifique, on met à jour le compteur
+          if (currentTest.test_duration_min) {
+            setTimeLeft(currentTest.test_duration_min * 60);
+          }
 
-    try {
-      setSubmitting(true);
-      setFeedback({ type: '', message: '' });
+          const mappedSkills = (currentTest.skills || []).map(s => {
+            if (!s) return '';
+            return typeof s === 'string' ? s : (s.name || '');
+          }).filter(Boolean);
+          setSkills(mappedSkills);
+        }
+      } catch (err) {
+        console.warn("Le serveur n'a pas répondu à temps, conservation des données locales.", err);
+      }
+    };
+    fetchTestData();
+  }, [testId]);
 
-      // APPEL DE TA PREMIÈRE API (avec les arguments id et string du flag)
-      await candidateService.submitTest(id, flagInput.trim());
+  // useEffect pour gérer le compte à rebours actif
+  useEffect(() => {
+    if (timeLeft <= 0) return;
 
-      setFeedback({
-        type: 'success',
-        message: '🚀 Flag submitted successfully! Your score has been calculated and updated.'
-      });
-      
-      // Redirection automatique vers l'historique après 2 secondes
-      setTimeout(() => navigate('/dashboard/results'), 2000);
+    const timer = setInterval(() => {
+      setTimeLeft((prevTime) => prevTime - 1);
+    }, 1000);
 
-    } catch (err) {
-      console.error("Submission error:", err);
-      setFeedback({
-        type: 'error',
-        message: err.response?.data?.message || '❌ Invalid flag format or incorrect value. Check again!'
-      });
-    } finally {
-      setSubmitting(false);
-    }
+    // Nettoyage de l'intervalle si le composant est démonté
+    return () => clearInterval(timer);
+  }, [timeLeft]);
+
+  // Fonction pour formater les secondes restantes en HH:MM:SS
+  const formatTime = (seconds) => {
+    if (seconds <= 0) return "00:00:00";
+    const hrs = Math.floor(seconds / 3600);
+    const mins = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+
+    return [
+      hrs.toString().padStart(2, '0'),
+      mins.toString().padStart(2, '0'),
+      secs.toString().padStart(2, '0')
+    ].join(':');
   };
 
-  if (loading) {
-    return (
-      <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: C.bgDeep, color: C.textSecond, height: "100vh" }}>
-        <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }}>⏳</motion.div>
-        <span style={{ marginLeft: 10 }}>Loading secure environment parameters...</span>
-      </div>
-    );
-  }
+  // On garde les variables master de ton thème qui s'adaptent bien
+  const backgroundColor = C?.bgDeep || '#060814'; 
+  const cardColor = C?.bgCard || '#0b0f19'; 
+  const borderColor = C?.border || '#1e293b';
+  const textColor = C?.textPrimary || '#ffffff'; 
+  const textSecondary = C?.textSecond || '#64748b'; 
+
+  // Style des inputs hérité et transparent (Zéro-bug de couleur)
+  const inputStyle = {
+    width: "100%",
+    background: "rgba(0, 0, 0, 0.03)", 
+    border: `1px solid ${borderColor}`,
+    padding: "10px",
+    borderRadius: "6px",
+    color: "inherit", 
+    fontSize: "13px",
+    outline: "none",
+    boxSizing: "border-box"
+  };
 
   return (
-    <div style={{ height: "100vh", flex: 1, display: "flex", flexDirection: "column", background: C.bgDeep, overflowY: "auto" }}>
-      <Topbar title="Challenge Mode" onMenuClick={onMenuClick}/>
-      
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        style={{ padding: isMobile ? "20px 16px" : "34px 38px", maxWidth: 800, margin: "0 auto", width: "100%", paddingBottom: 60 }}
-      >
-        {/* Breadcrumb / Retour */}
-        <button 
-          onClick={() => navigate(-1)} 
-          style={{ background: "none", border: "none", color: C.accentBright, fontSize: 13, cursor: "pointer", fontWeight: 600, marginBottom: 20, display: "flex", alignItems: "center", gap: 6 }}
-        >
-          ← Back to Dashboard
-        </button>
+    <div style={{ flex: 1, display: "flex", flexDirection: "column", height: "100vh", overflowY: "auto", background: backgroundColor, color: textColor, fontFamily: 'sans-serif' }}>
+      <Topbar title={testDetails?.job_name || "Test Details"} />
 
-        {/* Card des détails du test */}
-        <div style={{ background: C.bgCard, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24, marginBottom: 20 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
+      <div style={{ padding: "24px", maxWidth: "1100px", margin: "0 auto", width: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "24px" }}>
+        
+        {/* TITRE PRINCIPAL */}
+        <div>
+          <h1 style={{ fontSize: "24px", fontWeight: "700", marginBottom: "4px" }}>{testDetails?.job_name}</h1>
+          <p style={{ fontSize: "12px", color: textSecondary }}>Read the full brief below, open the challenge platform, then submit your flag when done.</p>
+        </div>
+
+        {/* EN-TÊTE DU CHALLENGE & COMPTE À REBOURS INTEGRÉ */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: cardColor, border: `1px solid ${borderColor}`, borderRadius: "12px", padding: "20px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <div style={{ width: "44px", height: "44px", borderRadius: "8px", background: "#2563eb", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "700", fontSize: "16px", color: "#fff" }}>TC</div>
             <div>
-              <h1 style={{ fontSize: 24, fontWeight: 700, color: C.textPrimary, marginBottom: 4 }}>{test?.job_name}</h1>
-              <p style={{ fontSize: 14, color: C.textSecond }}>{test?.company_name}</p>
+              <h2 style={{ fontSize: "16px", fontWeight: "600", marginBottom: "4px" }}>Full Stack Development Challenge</h2>
+              <div style={{ display: "flex", gap: "12px", fontSize: "12px", color: textSecondary }}>
+                <span>🏢 {testDetails?.company_name || "TechCorp Inc."}</span>
+                <span>⏱️ {testDetails?.test_duration_min || 120} min</span>
+                <span style={{ color: "#f59e0b" }}>⭐ {testDetails?.xp || "+500 XP"}</span>
+                <span style={{ background: "#ef4444", color: "#fff", padding: "1px 6px", borderRadius: "4px", fontSize: "10px", fontWeight: "700" }}>
+                  {typeof testDetails?.experience_level === 'string' ? testDetails.experience_level.toUpperCase() : "SENIOR"}
+                </span>
+              </div>
             </div>
-            <div style={{ display: "flex", gap: 8 }}>
-              <span style={{ fontSize: 11, fontWeight: 700, padding: "4px 10px", borderRadius: 6, background: C.accentDim, color: C.accentBright, border: `1px solid rgba(167,139,250,0.2)` }}>
-                ⏱ {test?.test_duration_min} MIN
-              </span>
-              <span style={{ fontSize: 11, fontWeight: 700, padding: "4px 10px", borderRadius: 6, background: "rgba(124, 58, 237, 0.1)", color: "#7c3aed", border: "1px solid rgba(124, 58, 237, 0.2)" }}>
-                {test?.experience_level?.toUpperCase()}
-              </span>
+          </div>
+          <div style={{ background: backgroundColor, border: `1px solid ${borderColor}`, padding: "10px 18px", borderRadius: "8px", textAlign: "right" }}>
+            {/* ICI LE COMPTEUR AUTOMATIQUE ET DYNAMIQUE */}
+            <div style={{ fontSize: "20px", fontWeight: "700", fontFamily: "monospace", color: timeLeft < 600 ? "#ef4444" : "#f87171" }}>
+              {formatTime(timeLeft)}
+            </div>
+            <div style={{ fontSize: "10px", color: textSecondary, textTransform: "uppercase" }}>Time Remaining</div>
+          </div>
+        </div>
+
+        {/* STEP 01: JOB INFORMATION */}
+        <div style={{ background: cardColor, border: `1px solid ${borderColor}`, borderRadius: "12px", padding: "20px", display: "flex", flexDirection: "column", gap: "16px" }}>
+          <div>
+            <span style={{ fontSize: "10px", color: "#2563eb", fontWeight: "700", textTransform: "uppercase" }}>Step 01</span>
+            <h3 style={{ fontSize: "14px", fontWeight: "600" }}>Job Information</h3>
+            <p style={{ fontSize: "11px", color: textSecondary }}>This assessment is for the role described below. Read carefully before starting the challenge.</p>
+          </div>
+          
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+            <div>
+              <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Job Title</label>
+              <input type="text" readOnly value={testDetails?.job_name || "Senior Frontend Engineer"} style={inputStyle} />
+            </div>
+            <div>
+              <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Department</label>
+              <input type="text" readOnly value="Engineering" style={inputStyle} />
+            </div>
+            <div>
+              <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Experience Level</label>
+              <input type="text" readOnly value={testDetails?.experience_level || "Senior"} style={inputStyle} />
+            </div>
+            <div>
+              <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Employment Type</label>
+              <input type="text" readOnly value="Full-time" style={inputStyle} />
             </div>
           </div>
 
-          <hr style={{ border: "none", borderTop: `1px solid ${C.border}`, margin: "16px 0" }} />
-
-          <h3 style={{ fontSize: 14, fontWeight: 700, color: C.textPrimary, marginBottom: 8 }}>Challenge Description</h3>
-          <p style={{ fontSize: 13.5, color: C.textSecond, lineHeight: "1.6", marginBottom: 20 }}>
-            {test?.description || "No description provided for this test. Use your engineering skills to solve the requirements mentioned in the module parameters."}
-          </p>
+          <div>
+            <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Job Description</label>
+            <div style={{ ...inputStyle, lineHeight: "1.5" }}>
+              We are looking for a seasoned Senior Frontend Engineer to join TechCorp's product team. You will build scalable, performant React applications that serve millions of users. The ideal candidate is deeply familiar with component architecture, state management, and the full modern JavaScript ecosystem.
+            </div>
+          </div>
         </div>
 
-        {/* Card d'action interactive (Lancement & Formulaire API) */}
-        <div style={{ background: C.bgCard, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24 }}>
-          <h2 style={{ fontSize: 16, fontWeight: 700, color: C.textPrimary, marginBottom: 8 }}>Mission Instructions</h2>
-          <p style={{ color: C.textSecond, fontSize: 13, lineHeight: "1.6", marginBottom: 24 }}>
-            Once you launch the sandbox environment, analyze the assets carefully. When you capture the verification secret, submit it using the formal flag layout: <code style={{ fontFamily: "'Space Mono', monospace", color: C.accentBright, background: "rgba(255,255,255,0.03)", padding: "2px 6px", borderRadius: 4, border: `1px solid ${C.border}` }}>SH{"{secret_flag_value}"}</code>.
-          </p>
+        {/* STEP 02: SKILLS BEING EVALUATED */}
+        <div style={{ background: cardColor, border: `1px solid ${borderColor}`, borderRadius: "12px", padding: "20px" }}>
+          <span style={{ fontSize: "10px", color: "#2563eb", fontWeight: "700", textTransform: "uppercase" }}>Step 02</span>
+          <h3 style={{ fontSize: "14px", fontWeight: "600", marginBottom: "2px" }}>Skills Being Evaluated</h3>
+          <p style={{ fontSize: "11px", color: textSecondary, marginBottom: "14px" }}>Your performance on the highlighted competencies will be scored and reported to TechCorp.</p>
+          
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+            {skills.map((skill, idx) => (
+              <span key={idx} style={{ background: "rgba(37, 99, 235, 0.1)", color: "#2563eb", border: "1px solid rgba(37, 99, 235, 0.25)", padding: "6px 14px", borderRadius: "6px", fontSize: "12px", fontWeight: "600" }}>
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
 
-          {!hasStarted ? (
-            /* Étape 1 : Bouton d'activation de session */
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => setHasStarted(true)}
-              style={{
-                background: C.gradMain, color: "#fff", border: "none", padding: "14px 28px",
-                borderRadius: 8, fontSize: 14, fontWeight: 700, cursor: "pointer", width: isMobile ? "100%" : "auto"
-              }}
-            >
-              🎯 Start Challenge & View Target
-            </motion.button>
-          ) : (
-            /* Étape 2 : Formulaire d'envoi vers ton API POST */
-            <form onSubmit={handleSubmitFlag} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: C.textSecond, textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                Enter Captured Flag
-              </label>
-              
-              <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", gap: 10 }}>
-                <input
-                  type="text"
-                  placeholder="SH{your_extracted_flag_here}"
-                  value={flagInput}
-                  onChange={(e) => setFlagInput(e.target.value)}
-                  disabled={submitting}
-                  autoFocus
-                  style={{
-                    flex: 1, background: C.bgDeep, border: `1px solid ${C.border}`,
-                    color: C.textPrimary, padding: "12px 16px", borderRadius: 8,
-                    fontFamily: "'Space Mono', monospace", fontSize: 14, outline: "none",
-                    transition: "border-color 0.2s"
-                  }}
-                  onFocus={e => e.target.style.borderColor = C.accent}
-                  onBlur={e => e.target.style.borderColor = C.border}
-                />
-                <motion.button
-                  type="submit"
-                  disabled={submitting || !flagInput.trim()}
-                  whileHover={{ scale: flagInput.trim() ? 1.02 : 1 }}
-                  whileTap={{ scale: flagInput.trim() ? 0.98 : 1 }}
-                  style={{
-                    background: submitting ? C.border : (!flagInput.trim() ? "rgba(255,255,255,0.05)" : C.accent), 
-                    color: !flagInput.trim() ? C.textMuted : "#fff", border: "none",
-                    padding: "0 24px", borderRadius: 8, fontSize: 13, fontWeight: 700, 
-                    cursor: flagInput.trim() && !submitting ? "pointer" : "not-allowed",
-                    height: isMobile ? 46 : "auto"
-                  }}
-                >
-                  {submitting ? "Verifying Flag..." : "Submit Flag"}
-                </motion.button>
+        {/* STEP 03: CHALLENGE DESIGN */}
+        <div style={{ background: cardColor, border: `1px solid ${borderColor}`, borderRadius: "12px", padding: "20px", display: "flex", flexDirection: "column", gap: "14px" }}>
+          <div>
+            <span style={{ fontSize: "10px", color: "#2563eb", fontWeight: "700", textTransform: "uppercase" }}>Step 03</span>
+            <h3 style={{ fontSize: "14px", fontWeight: "600" }}>Challenge Design</h3>
+            <p style={{ fontSize: "11px", color: textSecondary }}>Read the challenge description and scoring criteria carefully before opening the external platform.</p>
+          </div>
+
+          <div>
+            <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Challenge Description</label>
+            <div style={{ ...inputStyle, lineHeight: "1.6" }}>
+              {testDetails?.description}
+            </div>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+            <div>
+              <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Challenge Type</label>
+              <input type="text" readOnly value="Coding Challenge" style={inputStyle} />
+            </div>
+            <div>
+              <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Difficulty</label>
+              <div style={{ ...inputStyle, display: "flex", alignItems: "center" }}>
+                <span style={{ background: "rgba(239,68,68,0.15)", color: "#ef4444", padding: "2px 8px", borderRadius: "4px", fontSize: "11px", fontWeight: "700" }}>
+                  {testDetails?.experience_level || "Senior"}
+                </span>
               </div>
+            </div>
+          </div>
 
-              {/* Toast / Notification de feedback API */}
-              {feedback.message && (
-                <motion.div 
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  style={{
-                    padding: "12px 14px", borderRadius: 6, fontSize: 13, fontWeight: 500, marginTop: 6,
-                    background: feedback.type === 'success' ? 'rgba(16,185,129,0.08)' : 'rgba(239,68,68,0.08)',
-                    color: feedback.type === 'success' ? C.green : C.red,
-                    border: `1px solid ${feedback.type === 'success' ? 'rgba(16,185,129,0.2)' : 'rgba(239,68,68,0.2)'}`
-                  }}
-                >
-                  {feedback.message}
-                </motion.div>
-              )}
-            </form>
-          )}
+          <div>
+            <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Scoring Criteria</label>
+            <input type="text" readOnly value="Code quality & structure 30%  ·  Performance & optimization 30%  ·  UX & design fidelity 20%  ·  Documentation & tests 20%" style={{ ...inputStyle, color: textSecondary, fontSize: "12px" }} />
+          </div>
         </div>
-      </motion.div>
+
+        {/* STEP 04: TIME & ACCESS */}
+        <div style={{ background: cardColor, border: `1px solid ${borderColor}`, borderRadius: "12px", padding: "20px", display: "flex", flexDirection: "column", gap: "14px" }}>
+          <div>
+            <span style={{ fontSize: "10px", color: "#2563eb", fontWeight: "700", textTransform: "uppercase" }}>Step 04</span>
+            <h3 style={{ fontSize: "14px", fontWeight: "600" }}>Time & Access</h3>
+            <p style={{ fontSize: "11px", color: textSecondary }}>Challenge window and access details. Click "Open Challenge" to begin on the external platform.</p>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+            <div>
+              <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Time Limit</label>
+              <input type="text" readOnly value="2 hours" style={inputStyle} />
+            </div>
+            <div>
+              <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Max Candidates</label>
+              <input type="text" readOnly value="500" style={inputStyle} />
+            </div>
+            <div>
+              <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Opens</label>
+              <input type="text" readOnly value="2026-05-21" style={inputStyle} />
+            </div>
+            <div>
+              <label style={{ fontSize: "11px", color: textSecondary, display: "block", marginBottom: "6px" }}>Closes</label>
+              <input type="text" readOnly value="2026-06-30" style={inputStyle} />
+            </div>
+          </div>
+
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: backgroundColor, border: `1px solid ${borderColor}`, padding: "12px", borderRadius: "8px", marginTop: "8px" }}>
+            <span style={{ fontSize: "13px", color: "#2563eb", fontFamily: "monospace", wordBreak: 'break-all' }}>platform.io/challenge/techcorp-senior-frontend-2026</span>
+            <button style={{ background: "#2563eb", color: "#fff", border: "none", padding: "8px 16px", borderRadius: "6px", fontSize: "12px", fontWeight: "600", cursor: "pointer" }}>Open Challenge</button>
+          </div>
+        </div>
+
+        {/* SUBMIT YOUR FLAG */}
+        <div style={{ background: cardColor, border: `1px solid ${borderColor}`, borderRadius: "12px", padding: "20px" }}>
+          <h3 style={{ fontSize: "14px", fontWeight: "600", marginBottom: "4px", display: "flex", alignItems: "center", gap: "8px" }}>💬 Submit Your Flag</h3>
+          <p style={{ fontSize: "11px", color: textSecondary, marginBottom: "16px" }}>After completing the challenge on the external platform, enter the Flag it provides to record your result.</p>
+          
+          <div style={{ display: "flex", gap: "12px" }}>
+            <input 
+              type="text" 
+              placeholder="FLAG{your_challenge_flag_here}" 
+              value={flagInput}
+              onChange={(e) => setFlagInput(e.target.value)}
+              style={{ ...inputStyle, background: "transparent" }} 
+            />
+            <button style={{ background: "#059669", color: "#fff", border: "none", padding: "0 24px", borderRadius: "6px", fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>✓ Submit Flag</button>
+          </div>
+          <span style={{ fontSize: "11px", color: textSecondary, display: "block", marginTop: "8px" }}>
+            Flags are case-sensitive. Expected format: <strong style={{ color: "#2563eb" }}>FLAG{'{ ... }'}</strong>
+          </span>
+        </div>
+
+      </div>
     </div>
   );
 }
