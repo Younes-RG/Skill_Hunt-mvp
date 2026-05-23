@@ -14,7 +14,7 @@ import {
   SearchIcon,
   ClockIcon
 } from '../userDashboard/theme';
-import logoImg from '../../public/702844604_2344407339420357_5425605054250800936_n.jpg';
+const logoImg = process.env.PUBLIC_URL + '/702844604_2344407339420357_5425605054250800936_n.jpg';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },

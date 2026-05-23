@@ -1,9 +1,9 @@
 import React from 'react';
 import { SearchIcon, BellIcon, SunIcon, MoonIcon } from './userDashboard/theme';
-import logoImg from '../public/702844604_2344407339420357_5425605054250800936_n.jpg';
-
 import { useTheme } from './ThemeContext';
 import useResponsive from './userDashboard/ResponsiveHook'; // ✅ Import du hook responsive
+
+const logoImg = process.env.PUBLIC_URL + '/702844604_2344407339420357_5425605054250800936_n.jpg';
 
 export default function Topbar({ title = "Dashboard", onMenuClick }) { // ✅ Ajout de onMenuClick
     const { C, isDark, toggleTheme } = useTheme();
