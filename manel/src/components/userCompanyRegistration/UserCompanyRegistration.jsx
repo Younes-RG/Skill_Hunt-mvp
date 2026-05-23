@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { register } from '../../services/api';
+import { useTheme } from '../ThemeContext'; 
+import api from '../../services/api';
 import './UserCompanyRegistration.css';
 
 export default function RegisterPage() {
+  const { isDark } = useTheme(); 
   const [isCompany, setIsCompany] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -20,6 +23,56 @@ export default function RegisterPage() {
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
+  // ==========================================================
+  // ⚡ INTÉGRATION POP-UP GOOGLE POUR L'INSCRIPTION
+  // ==========================================================
+  const handleGoogleCredentialResponse = useCallback(async (googleResponse) => {
+    try {
+      setLoading(true);
+      setError('');
+
+      const response = await api.post('/auth/google/', { 
+        role: isCompany ? 'COMPANY' : 'CANDIDATE', 
+        token: googleResponse.credential 
+      });
+
+      if (response.data.status || response.data.user) {
+        window.location.href = '/dashboard'; 
+      }
+    } catch (err) {
+      console.error("Erreur Google Registration backend :", err);
+      const backendMessage = err.response?.data?.details || err.response?.data?.detail;
+      setError(backendMessage || "Le backend a refusé l'inscription via Google.");
+    } finally {
+      setLoading(false);
+    }
+  }, [isCompany]);
+
+  useEffect(() => {
+    /* global google */
+    if (window.google) {
+      google.accounts.id.initialize({
+        // ⚠️ Pense à coller ton vrai Client ID ici aussi !
+        client_id: "TON_CLIENT_ID_GOOGLE_ICI.apps.googleusercontent.com", 
+        callback: handleGoogleCredentialResponse,
+      });
+
+      google.accounts.id.renderButton(
+        document.getElementById("google-register-button-div"),
+        { 
+          theme: isDark ? "dark" : "outline", 
+          size: "large",
+          text: "signup_with",
+          shape: "rectangular",
+          width: "100%"
+        }
+      );
+    }
+  }, [isDark, handleGoogleCredentialResponse]);
+
+  // ==========================================================
+  // L'INSCRIPTION FORMULAIRE CLASSIQUE
+  // ==========================================================
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -34,6 +87,7 @@ export default function RegisterPage() {
       return;
     }
 
+    // ✅ CORRECTION : loading(true) transformé en setLoading(true)
     setLoading(true);
 
     const payload = {
@@ -67,14 +121,9 @@ export default function RegisterPage() {
     }
   };
 
-  const handleGoogleRegister = () => {
-    const role = isCompany ? 'COMPANY' : 'CANDIDATE';
-    window.location.href = `http://localhost:8000/api/auth/google/initiate/?role=${role}`;
-  };
-
   if (success) {
     return (
-      <div className="page-bg">
+      <div className={`page-bg ${!isDark ? 'light' : ''}`}>
         <div className="card-register success-card">
           <div className="success-icon">&#10003;</div>
           <h2 className="title-create">Registration Successful!</h2>
@@ -110,7 +159,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="page-bg">
+    <div className={`page-bg ${!isDark ? 'light' : ''}`}>
       <div className="card-register">
         <div className="logo-box-register">
           <div className="logo-icon" />
@@ -143,6 +192,7 @@ export default function RegisterPage() {
                 type="text"
                 name="firstName"
                 placeholder="First Name"
+                value={formData.firstName}
                 onChange={handleChange}
                 required
               />
@@ -150,6 +200,7 @@ export default function RegisterPage() {
                 type="text"
                 name="secondName"
                 placeholder="Second Name"
+                value={formData.secondName}
                 onChange={handleChange}
                 required
               />
@@ -159,6 +210,7 @@ export default function RegisterPage() {
               type="text"
               name="companyName"
               placeholder="Company Name"
+              value={formData.companyName}
               onChange={handleChange}
               required
             />
@@ -168,6 +220,7 @@ export default function RegisterPage() {
             type="email"
             name="email"
             placeholder="Email Address"
+            value={formData.email}
             onChange={handleChange}
             required
           />
@@ -175,6 +228,7 @@ export default function RegisterPage() {
             type="password"
             name="password"
             placeholder="Password (min. 8 characters)"
+            value={formData.password}
             onChange={handleChange}
             required
           />
@@ -182,12 +236,13 @@ export default function RegisterPage() {
             type="password"
             name="confirmPassword"
             placeholder="Confirm Password"
+            value={formData.confirmPassword}
             onChange={handleChange}
             required
           />
 
           {error && (
-            <p className="error-message" style={{ color: '#ff4d4d', fontSize: '14px', marginBottom: '10px' }}>
+            <p className="error-message" style={{ color: !isDark ? '#dc2626' : '#ff4d4d', fontSize: '14px', marginBottom: '10px' }}>
               {error}
             </p>
           )}
@@ -201,18 +256,11 @@ export default function RegisterPage() {
           <p>or</p>
         </div>
 
-        <button type="button" className="btn-register-secondary" onClick={handleGoogleRegister} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
-          <img
-            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-            alt="Google"
-            className="google-icon"
-            style={{ filter: 'none' }}
-          />
-          Continue with Google
-        </button>
+        {/* ✅ Remplacement par l'ancre du bouton Google Pop-up officiel */}
+        <div id="google-register-button-div" style={{ width: '100%', minHeight: '44px', marginBottom: '15px' }}></div>
 
         <p className="footer-text">
-          Already have an account? <Link to="/login" style={{ color: '#a855f7' }}>Login</Link>
+          Already have an account? <Link to="/login" style={{ color: !isDark ? '#2563EB' : '#a855f7' }}>Login</Link>
         </p>
       </div>
     </div>

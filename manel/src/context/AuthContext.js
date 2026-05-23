@@ -14,25 +14,39 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Check auth by asking backend on app start
+  // Fonction réutilisable pour enregistrer l'utilisateur
+  const handleAuthSuccess = (userData) => {
+    const formattedUser = {
+      id: userData.id,
+      email: userData.email,
+      role: userData.role,
+    };
+    setUser(formattedUser);
+    localStorage.setItem('user', JSON.stringify(formattedUser));
+  };
+
   useEffect(() => {
     const verifyAuth = async () => {
       try {
-        // Ask backend if we are authenticated
-        // HttpOnly cookies are sent automatically
+        // 1. 💡 AJOUT : Est-ce qu'on revient de Google avec un token/status dans l'URL ?
+        const params = new URLSearchParams(window.location.search);
+        const googleStatus = params.get('status'); 
+        // Note: Ajuste 'status' ou 'token' selon ce que ton backend injecte dans l'URL au retour
+        
+        if (googleStatus === 'success') {
+          // Si le backend a mis les cookies et nous redirige avec ?status=success
+          // On nettoie l'URL proprement pour enlever le ?status=success
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        // 2. Appel normal au backend pour récupérer le profil (Via cookies HttpOnly)
         const response = await api.get('/auth/me/');
         
         if (response.data.status && response.data.user) {
-          const userData = {
-            id: response.data.user.id,
-            email: response.data.user.email,
-            role: response.data.user.role,
-          };
-          setUser(userData);
-          localStorage.setItem('user', JSON.stringify(userData));
+          handleAuthSuccess(response.data.user);
         }
       } catch (err) {
-        // Not authenticated or token expired
+        // Pas authentifié ou token expiré
         setUser(null);
         localStorage.removeItem('user');
       } finally {
@@ -52,16 +66,8 @@ export const AuthProvider = ({ children }) => {
         throw new Error('Login failed');
       }
       
-      const userData = {
-        id: response.user.id,
-        email: response.user.email,
-        role: response.user.role,
-      };
-      
-      setUser(userData);
-      localStorage.setItem('user', JSON.stringify(userData));
-      
-      return { success: true, role: userData.role };
+      handleAuthSuccess(response.user);
+      return { success: true, role: response.user.role };
     } catch (err) {
       const errorMsg = err.response?.data?.details || 'Authentication failed';
       setError(errorMsg);
@@ -71,7 +77,6 @@ export const AuthProvider = ({ children }) => {
 
   const logout = async () => {
     try {
-      // Backend clears HttpOnly cookies automatically
       await apiLogout();
     } catch (err) {
       console.error('Logout error:', err);

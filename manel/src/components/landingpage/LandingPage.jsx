@@ -1,6 +1,6 @@
-import React from 'react'
-import { motion } from "framer-motion";
-import "./LandingPage.css"
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from "framer-motion";
+import "./LandingPage.css";
 import { Link, useNavigate } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
 import { useAuth } from '../../context/AuthContext';
@@ -36,13 +36,18 @@ const LandingPage = () => {
   const { C, isDark, toggleTheme } = useTheme();
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
+  
+  // État pour gérer l'ouverture/fermeture du menu mobile
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
+    setIsMobileMenuOpen(false);
     navigate('/');
   };
 
   const handleDashboard = () => {
+    setIsMobileMenuOpen(false);
     if (user?.role === 'company') {
       navigate('/company');
     } else {
@@ -51,7 +56,7 @@ const LandingPage = () => {
   };
 
   return (
-    <div className='landing-wrapper' style={{ background: C.bgDeep, color: C.textPrimary }}>
+    <div className='landing-wrapper' style={{ background: C.bgDeep, color: C.textPrimary, overflowX: 'hidden' }}>
 
       {/* Navigation */}
       <nav className='lp-navbar' style={{
@@ -64,6 +69,7 @@ const LandingPage = () => {
             <span className='lp-logo-text'>SkillHunt</span>
           </div>
 
+          {/* Liens de navigation Desktop */}
           <div className='lp-nav-links'>
             <a href="#how-it-works" className='lp-nav-link' style={{ color: C.textPrimary }}>How it Works</a>
             <a href="#features" className='lp-nav-link' style={{ color: C.textPrimary }}>Features</a>
@@ -71,7 +77,8 @@ const LandingPage = () => {
           </div>
 
           <div className='lp-nav-right'>
-             <button
+            {/* Bouton Thème Switcher */}
+            <button
               onClick={toggleTheme}
               style={{
                 background: 'transparent',
@@ -80,7 +87,7 @@ const LandingPage = () => {
                 color: isDark ? '#fbbf24' : '#6366f1',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
+                justifycontent: 'center',
                 padding: '8px',
                 borderRadius: '50%',
                 transition: '0.3s'
@@ -89,35 +96,103 @@ const LandingPage = () => {
               {isDark ? <SunIcon /> : <MoonIcon />}
             </button>
 
-            {isAuthenticated ? (
-              <>
-                <button
-                  onClick={handleDashboard}
-                  className='lp-login-btn'
-                  style={{ color: C.textPrimary }}
-                >
-                  Dashboard
-                </button>
-                <button
-                  onClick={handleLogout}
-                  className='lp-get-started-btn'
-                >
-                  Logout
-                </button>
-              </>
-            ) : (
-              <>
-                <Link to="/login">
-                  <button className='lp-login-btn' style={{ color: C.textPrimary }}>Login</button>
-                </Link>
-                <Link to="/register?type=user">
-                  <button className='lp-get-started-btn'>Get Started</button>
-                </Link>
-              </>
-            )}
+            {/* Boutons d'authentification Desktop */}
+            <div className="lp-nav-actions-desktop">
+              {isAuthenticated ? (
+                <>
+                  <button
+                    onClick={handleDashboard}
+                    className='lp-login-btn'
+                    style={{ color: C.textPrimary }}
+                  >
+                    Dashboard
+                  </button>
+                  <button onClick={handleLogout} className='lp-get-started-btn'>
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/login">
+                    <button className='lp-login-btn' style={{ color: C.textPrimary }}>Login</button>
+                  </Link>
+                  <Link to="/register?type=user">
+                    <button className='lp-get-started-btn'>Get Started</button>
+                  </Link>
+                </>
+              )}
+            </div>
+
+            {/* Bouton Burger Mobile */}
+            <button 
+              className="lp-burger-btn"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              style={{ color: C.textPrimary }}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
           </div>
         </div>
       </nav>
+
+      {/* Menu Tiroir Mobile Réactif (AnimatePresence) */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <>
+            {/* Arrière-plan flouté sombre */}
+            <motion.div 
+              className="lp-mobile-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
+            
+            {/* Panneau latéral coulissant */}
+            <motion.div 
+              className="lp-mobile-drawer"
+              style={{ background: C.bgCard, borderLeft: `1px solid ${C.border}` }}
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "tween", duration: 0.3 }}
+            >
+              <div className="lp-drawer-header">
+                <span className='lp-logo-text'>Menu</span>
+                <button className="lp-close-btn" onClick={() => setIsMobileMenuOpen(false)} style={{ color: C.textPrimary }}>✕</button>
+              </div>
+              
+              <div className="lp-drawer-links">
+                <a href="#how-it-works" onClick={() => setIsMobileMenuOpen(false)} style={{ color: C.textPrimary }}>How it Works</a>
+                <a href="#features" onClick={() => setIsMobileMenuOpen(false)} style={{ color: C.textPrimary }}>Features</a>
+                <a href="#pricing" onClick={() => setIsMobileMenuOpen(false)} style={{ color: C.textPrimary }}>Pricing</a>
+                
+                <hr style={{ borderColor: C.border, opacity: 0.5, margin: '1rem 0' }} />
+                
+                {isAuthenticated ? (
+                  <div className="lp-drawer-buttons">
+                    <button onClick={handleDashboard} className="lp-login-btn" style={{ color: C.textPrimary, width: '100%' }}>Dashboard</button>
+                    <button onClick={handleLogout} className="lp-get-started-btn" style={{ width: '100%' }}>Logout</button>
+                  </div>
+                ) : (
+                  <div className="lp-drawer-buttons">
+                    <Link to="/login" onClick={() => setIsMobileMenuOpen(false)} style={{ width: '100%' }}>
+                      <button className="lp-login-btn" style={{ color: C.textPrimary, width: '100%' }}>Login</button>
+                    </Link>
+                    <Link to="/register?type=user" onClick={() => setIsMobileMenuOpen(false)} style={{ width: '100%' }}>
+                      <button className="lp-get-started-btn" style={{ width: '100%' }}>Get Started</button>
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* Hero Section */}
       <header className='lp-hero'>
@@ -190,98 +265,72 @@ const LandingPage = () => {
         />
       </motion.div>
 
-      {/* How it Works */}
-      <section id="how-it-works" className='lp-section'>
+      {/* How it Works Section */}
+      <section id="how-it-works" className='lp-section-linear'>
         <span className='lp-section-tag'>How it Works</span>
-        <h2 className='lp-section-title' style={{ color: C.textPrimary }}>Simple Process, <span className='lp-gradient-text'>Powerful Results</span></h2>
+        <h2 className='lp-section-title' style={{ color: C.textPrimary }}>
+          Simple Process, <span className='lp-gradient-text'>Powerful Results</span>
+        </h2>
         <p className='lp-section-subtitle' style={{ color: C.textSecond }}>
           Whether you're a job seeker or a hiring company, our platform makes skill-based hiring effortless.
         </p>
 
-        <div className='lp-process-grid'>
-          {/* Candidates side */}
-          <motion.div 
-            className='lp-process-card' 
-            style={{ background: C.bgCard }}
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className='lp-process-header'>
-              <div className='lp-process-type-icon'><UserIcon /></div>
-              <h3 style={{ color: C.textPrimary }}>For Candidates</h3>
+        {/* Bento Box horizontale unique contenant les étapes */}
+        <motion.div 
+          className='lp-linear-process-card'
+          style={{ background: C.bgCard }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className='lp-linear-steps-container'>
+            
+            {/* Étape 1 */}
+            <div className='lp-linear-step'>
+              <div className='lp-step-icon-wrapper wrapper-blue'>
+                <span className='lp-step-icon-badge'>1</span>
+                <UserIcon />
+              </div>
+              <h3 className='lp-step-linear-title' style={{ color: C.textPrimary }}>1. Create Profile</h3>
+              <p className='lp-step-linear-desc' style={{ color: C.textSecond }}>Sign up and showcase your skills or company goals.</p>
             </div>
-            <div className='lp-process-steps'>
-              <ProcessStep 
-                num="1" 
-                title="Create Your Profile" 
-                desc="Sign up and tell us about your skills and career goals in minutes."
-                C={C}
-              />
-              <ProcessStep 
-                num="2" 
-                title="Take Skill Challenges" 
-                desc="Complete real-world tasks to prove your abilities across various skills."
-                C={C}
-              />
-              <ProcessStep 
-                num="3" 
-                title="Get Discovered" 
-                desc="Companies find you based on verified skills, not just resumes."
-                C={C}
-              />
-              <ProcessStep 
-                num="4" 
-                title="Land Your Dream Job" 
-                desc="Interview with confidence knowing your skills are already validated."
-                C={C}
-              />
-            </div>
-          </motion.div>
 
-          {/* Companies side */}
-          <motion.div 
-            className='lp-process-card' 
-            style={{ background: C.bgCard }}
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className='lp-process-header'>
-              <div className='lp-process-type-icon'><BriefcaseIcon /></div>
-              <h3 style={{ color: C.textPrimary }}>For Companies</h3>
+            {/* Étape 2 */}
+            <div className='lp-linear-step'>
+              <div className='lp-step-icon-wrapper wrapper-orange'>
+                <span className='lp-step-icon-badge'>2</span>
+                <BriefcaseIcon />
+              </div>
+              <h3 className='lp-step-linear-title' style={{ color: C.textPrimary }}>2. Custom Challenges</h3>
+              <p className='lp-step-linear-desc' style={{ color: C.textSecond }}>Take verified skill tests or build custom assessments.</p>
             </div>
-            <div className='lp-process-steps'>
-              <ProcessStep 
-                num="1" 
-                title="Define Your Requirements" 
-                desc="Set up your company profile and specify the skills you're looking for."
-                C={C}
-              />
-              <ProcessStep 
-                num="2" 
-                title="Create Custom Tests" 
-                desc="Build tailored assessments or use our pre-made templates for any role."
-                C={C}
-              />
-              <ProcessStep 
-                num="3" 
-                title="Review Candidates" 
-                desc="Access detailed analytics and skill scores for each candidate."
-                C={C}
-              />
-              <ProcessStep 
-                num="4" 
-                title="Hire With Confidence" 
-                desc="Make data-driven hiring decisions backed by proven skills."
-                C={C}
-              />
+
+            {/* Étape 3 */}
+            <div className='lp-linear-step'>
+              <div className='lp-step-icon-wrapper wrapper-yellow'>
+                <span className='lp-step-icon-badge'>3</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+              </div>
+              <h3 className='lp-step-linear-title' style={{ color: C.textPrimary }}>3. Review & Match</h3>
+              <p className='lp-step-linear-desc' style={{ color: C.textSecond }}>Access real-time skill insights and detailed metrics.</p>
             </div>
-          </motion.div>
-        </div>
+
+            {/* Étape 4 */}
+            <div className='lp-linear-step'>
+              <div className='lp-step-icon-wrapper wrapper-purple'>
+                <span className='lp-step-icon-badge'>4</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h3 className='lp-step-linear-title' style={{ color: C.textPrimary }}>4. Hire & Land Job</h3>
+              <p className='lp-step-linear-desc' style={{ color: C.textSecond }}>Connect directly based on data-driven matching.</p>
+            </div>
+
+          </div>
+        </motion.div>
       </section>
 
-      {/* Built for the future */}
+      {/* Features Section */}
       <section id="features" className='lp-section' style={{ background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)' }}>
         <span className='lp-section-tag'>Why SkillHunt</span>
         <h2 className='lp-section-title' style={{ color: C.textPrimary }}>Built for the Future <span className='lp-gradient-text'>of Hiring</span></h2>
@@ -339,27 +388,18 @@ const LandingPage = () => {
         &copy; 2026 SkillHunt — All rights reserved.
       </footer>
     </div>
-  )
-}
+  );
+};
 
+/* Sous-composants internes */
 const StatCard = ({ icon, value, label, C, iconColor, iconBg }) => (
   <motion.div className='lp-stat-card' style={{ background: C.bgCard }} variants={fadeUp}>
     <div className='lp-stat-icon' style={{ background: iconBg, color: iconColor }}>
       {icon}
     </div>
-    <div className='lp-stat-value' style={{ color: C.textPrimary }}>{value}</div>
+    <div className='lp-stat-value' style={{ color: C.accent }}>{value}</div>
     <div className='lp-stat-label' style={{ color: C.textSecond }}>{label}</div>
   </motion.div>
-);
-
-const ProcessStep = ({ num, title, desc, C }) => (
-  <div className='lp-step'>
-    <div className='lp-step-number'>{num}</div>
-    <div className='lp-step-content'>
-      <h4 style={{ color: C.textPrimary }}>{title}</h4>
-      <p style={{ color: C.textSecond }}>{desc}</p>
-    </div>
-  </div>
 );
 
 const FeatureCard = ({ icon, title, desc, items, C, iconBg }) => (

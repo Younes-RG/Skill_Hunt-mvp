@@ -1,4 +1,4 @@
-
+/* --- TON CSS D'ORIGINE COMPLET ET INTACT --- */
 .page-bg {
   min-height: 100vh;
   background: #060016;
@@ -146,7 +146,7 @@ input::placeholder {
   width: 100%;
   padding: 13px;
   border-radius: 6px;
-   background: linear-gradient(to right, #3B82F6, #9333EA);
+  background: linear-gradient(to right, #3B82F6, #9333EA);
   color: white;
   font-weight: 600;
   border: none;
@@ -285,4 +285,107 @@ input::placeholder {
 
 .btn-register-secondary:hover {
   background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================
+   AJOUT POUR LE LIGHT MODE (Surcharges isolées)
+   ========================================================== */
+
+.page-bg.light {
+  background: #f8fafc;
+}
+
+.page-bg.light h2 {
+  color: #1e293b;
+}
+
+.page-bg.light .card-register {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(59, 130, 246, 0.15);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+  color: #1e293b;
+}
+
+.page-bg.light .logo-text,
+.page-bg.light .title-create {
+  color: #1e293b;
+}
+
+.page-bg.light .subtitle-register,
+.page-bg.light .footer-text,
+.page-bg.light .divider-register p {
+  color: #64748b;
+}
+
+.page-bg.light .role-switch {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.page-bg.light .role {
+  color: #64748b;
+}
+
+.page-bg.light .role.active {
+  color: white;
+}
+
+.page-bg.light label {
+  color: #475569;
+}
+
+.page-bg.light input {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.page-bg.light input:focus {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.page-bg.light input::placeholder {
+  color: #94a3b8;
+}
+
+.page-bg.light .divider-register::before,
+.page-bg.light .divider-register::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.page-bg.light .btn-register-secondary {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.page-bg.light .btn-register-secondary:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.page-bg.light .success-message {
+  color: #475569;
+}
+
+.page-bg.light .success-message strong {
+  color: #2563EB;
+}
+
+.page-bg.light .success-icon {
+  background: rgba(22, 163, 74, 0.08);
+  border-color: rgba(22, 163, 74, 0.2);
+  color: #15803d;
+}
+
+.page-bg.light .tos {
+  color: #64748b;
+}
+
+.page-bg.light .tos a {
+  color: #2563EB;
 }

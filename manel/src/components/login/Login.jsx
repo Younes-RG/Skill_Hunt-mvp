@@ -1,12 +1,17 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react'; // 💡 Ajout de useCallback ici
 import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../ThemeContext'; 
+import api from '../../services/api';
 import './Login.css';
 
 export default function LoginPage() {
+  const { isDark } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const { login, isAuthenticated } = useAuth();
+  
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [credentials, setCredentials] = useState({ email: '', password: '' });
@@ -23,16 +28,65 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (fromState?.fromActivation) {
-      setActivationData({
-        email: fromState.email,
-        role: fromState.role,
-      });
+      setActivationData({ email: fromState.email });
       setCredentials((prev) => ({ ...prev, email: fromState.email || '' }));
     }
   }, [fromState]);
 
+  // ==========================================================
+  // ⚡ CORRECTION : Enveloppement dans useCallback pour figer la fonction
+  // ==========================================================
+  const handleGoogleCredentialResponse = useCallback(async (googleResponse) => {
+    try {
+      setLoading(true);
+      setError('');
+
+      const response = await api.post('/auth/google/', { 
+        role: 'CANDIDATE', 
+        token: googleResponse.credential 
+      });
+
+      if (response.data.status || response.data.user) {
+        window.location.reload(); 
+      } else {
+        navigate('/dashboard');
+      }
+    } catch (err) {
+      console.error("Erreur Google Auth backend :", err);
+      const backendMessage = err.response?.data?.details || err.response?.data?.detail;
+      setError(backendMessage || "Le backend a refusé l'authentification Google.");
+    } finally {
+      setLoading(false);
+    }
+  }, [navigate]); // 💡 navigate est la seule dépendance externe ici
+
+  // ==========================================================
+  // ⚡ INITIALISATION DU BOUTON GOOGLE POP-UP
+  // ==========================================================
+  useEffect(() => {
+    /* global google */
+    if (window.google) {
+      google.accounts.id.initialize({
+        client_id: "478139800092-2h989he4favaa771pnf6ldff490saf9u.apps.googleusercontent.com", 
+        callback: handleGoogleCredentialResponse,
+      });
+
+      google.accounts.id.renderButton(
+        document.getElementById("google-button-div"),
+        { 
+          theme: isDark ? "dark" : "outline", 
+          size: "large",
+          text: "continue_with",
+          shape: "rectangular",
+          width: "100%"
+        }
+      );
+    }
+  }, [isDark, handleGoogleCredentialResponse]); // 💡 Ajout de la dépendance désormais stable
+
   const handleChange = (e) => {
     setCredentials({ ...credentials, [e.target.name]: e.target.value });
+    if (error) setError('');
   };
 
   const handleSubmit = async (e) => {
@@ -40,24 +94,28 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
 
-    const result = await login(credentials.email, credentials.password);
-
-    if (result.success) {
-      navigate('/dashboard');
-    } else {
-      setError(result.error || 'Invalid email or password');
+    try {
+      const result = await login(credentials.email, credentials.password);
+      if (result.success) {
+        navigate('/dashboard');
+      } else {
+        setError(result.error || 'Invalid email or password');
+      }
+    } catch (err) {
+      setError('Connection to server failed.');
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
-  };
-
-  const handleGoogleAuth = () => {
-    window.location.href = 'http://localhost:8000/api/auth/google/initiate/';
   };
 
   return (
-    <div className="container">
-      <div className="card-login">
+    <div className={`container ${!isDark ? 'light' : ''}`}>
+      <motion.div 
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5 }}
+        className="card-login"
+      >
         <div className="logo-login">
           <div className="logo-box"></div>
           <h1>SkillHunt</h1>
@@ -65,11 +123,18 @@ export default function LoginPage() {
 
         <p className="subtitle">Login to your account</p>
 
-        {activationData && (
-          <div className="success-banner">
-            Account activated! Please login with your credentials.
-          </div>
-        )}
+        <AnimatePresence>
+          {activationData && (
+            <motion.div 
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="success-banner"
+            >
+              Account activated! Please login.
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="input-group">
@@ -91,13 +156,25 @@ export default function LoginPage() {
               type="password"
               name="password"
               placeholder="••••••••"
+              value={credentials.password}
               onChange={handleChange}
               required
               className="input"
             />
           </div>
 
-          {error && <p className="error-message">{error}</p>}
+          <AnimatePresence mode="wait">
+            {error && (
+              <motion.p 
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 10 }}
+                className="error-message"
+              >
+                {error}
+              </motion.p>
+            )}
+          </AnimatePresence>
 
           <button
             type="submit"
@@ -112,19 +189,12 @@ export default function LoginPage() {
           <span>or</span>
         </div>
 
-        <button type="button" className="btn-google" onClick={handleGoogleAuth}>
-          <img
-            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-            alt="Google"
-            className="google-icon"
-          />
-          Continue with Google
-        </button>
+        <div id="google-button-div" style={{ width: '100%', minHeight: '44px' }}></div>
 
         <p className="signup">
           Don't have an account? <Link to="/register" className="signup-link">Register</Link>
         </p>
-      </div>
+      </motion.div>
     </div>
   );
 }
