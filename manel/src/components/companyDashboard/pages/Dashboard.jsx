@@ -4,6 +4,8 @@ import {ReactComponent as ApplicantsIcon} from "../../../assets/user.svg";
 import {ReactComponent as JobIcon} from "../../../assets/calender.svg";
 import {ReactComponent as CheckIcon} from "../../../assets/check.svg";
 import {ReactComponent as StarIcon} from "../../../assets/star.svg";
+import {ReactComponent as BatimatIcon} from "../../../assets/batimat.svg";
+import {ReactComponent as LinechartIcon} from "../../../assets/linechart.svg";
 
 function Dashboard(){
     return(
@@ -54,6 +56,7 @@ function Dashboard(){
                     <div>
                         <h3>Test Completion Trend</h3>
                         <p>Daily completions — last 30 days</p>
+                        <LinechartIcon className="charts" width="100%" height={300}/>
                     </div>
                     <div className="key">
                         <span className="key-item">
@@ -70,6 +73,7 @@ function Dashboard(){
                     <div>
                         <h3>Score Distribytion</h3>
                         <p>All candidates</p>
+                        <BatimatIcon className="charts" width="100%" height={300}/>
                     </div>
                 </div>
             </div>

@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import "./Sidebar.css";
 
 import {ReactComponent as SettingsIcon} from "../../../assets/settings.svg";
@@ -15,7 +15,7 @@ const navItems = [
     { path: "/company", label: "Dashboard", icon: <DashboardIcon /> },
     { path: "/company/testposts", label: "Test Posts", icon: <TestsIcon />, badge: 12 },
     { path: "/company/createtest", label: "Create Test", icon: <AddIcon /> },
-    { path: "/company/candidates", label: "Candidates", icon: <CandidateIcon />, badge: 248 },
+    { path: "/company/candidates", label: "Candidates", icon: <CandidateIcon />, badge: 248, disabled: true },
     { path: "/company/rankings", label: "Rankings", icon: <StarIcon /> },
   ]},
   { section: "INSIGHTS", items: [
@@ -38,35 +38,41 @@ export default function Sidebar() {
 
             <p className="nav-section-label">{section}</p>
 
-            {items.map(item => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === "/company"}
-                className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
-              >
-                <span className="nav-icon">{item.icon}</span>
-                <span className="nav-label">{item.label}</span>
+            {items.map(item => {
+              if (item.disabled) {
+                return (
+                  <div key={item.path} className="nav-item disabled">
+                    <span className="nav-icon">{item.icon}</span>
+                    <span className="nav-label">{item.label}</span>
+                    {item.badge && <span className="nav-badge">{item.badge}</span>}
+                  </div>
+                );
+              }
 
-                {item.badge && (
-                  <span className="nav-badge">{item.badge}</span>
-                )}
-              </NavLink>
-            ))}
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.path === "/company"}
+                  className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+                >
+                  <span className="nav-icon">{item.icon}</span>
+                  <span className="nav-label">{item.label}</span>
+                  {item.badge && <span className="nav-badge">{item.badge}</span>}
+                </NavLink>
+              );
+            })}
 
           </div>
         ))}
       </nav>
 
       <div className="sidebar-footer">
-
         <NavLink
           to="/company/settings"
           className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
         >
-          <span className="nav-icon">
-            <SettingsIcon />
-          </span>
+          <span className="nav-icon"><SettingsIcon /></span>
           <span className="nav-label">Settings</span>
         </NavLink>
 
@@ -77,8 +83,8 @@ export default function Sidebar() {
             <p>Pro Plan</p>
           </div>
         </div>
-
       </div>
+
     </aside>
   );
 }

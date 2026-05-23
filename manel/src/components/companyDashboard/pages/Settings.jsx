@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './Settings.css';
+import api from '../../../services/api';
 
 function Toggle({ on, onChange }) {
   return (
@@ -12,6 +13,88 @@ function Toggle({ on, onChange }) {
 export default function Settings() {
   const [notifs, setNotifs] = useState({ testCompletion: true, topScore: true, weeklyDigest: true, messages: false, productUpdates: false });
   const [prefs, setPrefs] = useState({ autoRank: true, showScores: true, blindMode: false });
+  
+  const [profile, setProfile] = useState({
+    company_name: 'Acme Technology Inc.',
+    industry: 'Software & Technology',
+    company_size: '50-200',
+    website_url: 'https://acmetech.io'
+  });
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        setLoading(true);
+        const res = await api.get('company/profile/');
+        const data = res.data?.data || res.data;
+        if (data) {
+          setProfile({
+            company_name: data.company_name || data.companyName || 'Acme Technology Inc.',
+            industry: data.industry || 'Software & Technology',
+            company_size: data.company_size || data.companySize || '50-200',
+            website_url: data.website_url || data.websiteUrl || data.website || 'https://acmetech.io'
+          });
+        }
+        setLoading(false);
+      } catch (err) {
+        console.error("Error fetching company profile:", err);
+        setLoading(false);
+      }
+    };
+    fetchProfile();
+  }, []);
+
+  const handleChange = (field, value) => {
+    setProfile(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleSave = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await api.put('company/profile/update/', profile);
+      alert("Settings updated successfully!");
+      console.log("Updated record metrics:", response.data);
+    } catch (err) {
+      console.error("Failed to update profile:", err);
+      alert("Failed to update profile: " + (err.response?.data?.message || err.message));
+    }
+  };
+
+  const handleReset = (e) => {
+    e.preventDefault();
+    api.get('company/profile/')
+      .then(res => {
+        const data = res.data?.data || res.data;
+        if (data) {
+          setProfile({
+            company_name: data.company_name || data.companyName || 'Acme Technology Inc.',
+            industry: data.industry || 'Software & Technology',
+            company_size: data.company_size || data.companySize || '50-200',
+            website_url: data.website_url || data.websiteUrl || data.website || 'https://acmetech.io'
+          });
+          alert("Form reset to saved corporate settings.");
+        }
+      })
+      .catch(err => {
+        console.error("Reset error:", err);
+        setProfile({
+          company_name: 'Acme Technology Inc.',
+          industry: 'Software & Technology',
+          company_size: '50-200',
+          website_url: 'https://acmetech.io'
+        });
+        alert("Form reset to defaults.");
+      });
+  };
+
+  if (loading) {
+    return (
+      <div className="page settings" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+        <div>Loading corporate settings...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="page settings">
@@ -29,24 +112,39 @@ export default function Settings() {
             <div className="settings-section-title">Company Profile</div>
             <div className="form-group">
               <label>Company Name</label>
-              <input type="text" defaultValue="Acme Technology Inc." />
+              <input
+                type="text"
+                value={profile.company_name}
+                onChange={e => handleChange('company_name', e.target.value)}
+              />
             </div>
             <div className="form-group">
               <label>Industry</label>
-              <input type="text" defaultValue="Software & Technology" />
+              <input
+                type="text"
+                value={profile.industry}
+                onChange={e => handleChange('industry', e.target.value)}
+              />
             </div>
             <div className="form-group">
               <label>Company Size</label>
-              <select defaultValue="50-200">
-                <option>1–10 employees</option>
-                <option>10–50 employees</option>
+              <select
+                value={profile.company_size}
+                onChange={e => handleChange('company_size', e.target.value)}
+              >
+                <option value="1-10">1–10 employees</option>
+                <option value="10-50">10–50 employees</option>
                 <option value="50-200">50–200 employees</option>
-                <option>200+ employees</option>
+                <option value="200+">200+ employees</option>
               </select>
             </div>
             <div className="form-group">
               <label>Website</label>
-              <input type="text" defaultValue="https://acmetech.io" />
+              <input
+                type="text"
+                value={profile.website_url}
+                onChange={e => handleChange('website_url', e.target.value)}
+              />
             </div>
           </div>
 
@@ -106,8 +204,8 @@ export default function Settings() {
       </div>
 
       <div className="settings-actions">
-        <button className="btn-outline">Reset</button>
-        <button className="btn-primary">Save Changes</button>
+        <button className="btn-outline" onClick={handleReset}>Reset</button>
+        <button className="btn-primary" onClick={handleSave}>Save Changes</button>
       </div>
     </div>
   );
