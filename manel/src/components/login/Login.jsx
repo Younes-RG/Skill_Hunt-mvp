@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../ThemeContext'; 
 import api from '../../services/api';
 import './Login.css';
-const logoImg = process.env.PUBLIC_URL + '/702844604_2344407339420357_5425605054250800936_n.jpg';
+import logoImg from '../../public/702844604_2344407339420357_5425605054250800936_n.jpg';
 
 export default function LoginPage() {
   const { isDark } = useTheme();

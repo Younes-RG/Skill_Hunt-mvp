@@ -5,7 +5,7 @@ import { useTheme } from './ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import useResponsive from './userDashboard/ResponsiveHook'; // ✅ Import du hook responsive
 import candidateService from '../services/candidateApi';
-const logoImg = process.env.PUBLIC_URL + '/702844604_2344407339420357_5425605054250800936_n.jpg';
+import logoImg from '../public/702844604_2344407339420357_5425605054250800936_n.jpg';
 
 
 export default function Sidebar({ isOpen, onClose }) { // ✅ Ajout des props de contrôle
