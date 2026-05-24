@@ -10,6 +10,7 @@
   justify-content: space-between;
 
   padding: 0 20px;
+  box-sizing: border-box;
 
   background: var(--bg-deep);
   backdrop-filter: blur(24px);
@@ -22,9 +23,9 @@
 @media (max-width: 768px) {
   .topbar {
     left: 0;
+    padding: 0 16px;
   }
 }
-
 
 /* LEFT */
 .topbar-left h3 {
@@ -41,24 +42,33 @@
   gap: 12px;
 }
 
-/* SEARCH */
+/* SEARCH CONTAINER */
 .topbar-search {
   width: 270px;
   height: 40px;
 
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 10px;
 
   padding: 0 14px;
+  box-sizing: border-box; /* Crucial to prevent height distortion */
 
   border-radius: 8px;
   border: 1px solid var(--border);
 
   background: var(--bg-item);
-  transition: border 0.3s, background 0.3s;
+  transition: border-color 0.3s, background 0.3s;
 }
 
+/* Enhances search bar when clicked into */
+.topbar-search:focus-within {
+  border-color: var(--accent);
+  background: var(--bg-deep);
+}
+
+/* SEARCH INPUT */
 .topbar-search input {
   flex: 1;
   border: none;
@@ -67,16 +77,26 @@
 
   font-size: 12px;
   color: var(--text-primary);
+
+  /* Fixes the text getting pushed up and cut off */
+  height: 100%;
+  padding: 0;
+  margin: 0;
 }
 
 .topbar-search input::placeholder {
   color: var(--text-second);
 }
 
+/* SEARCH ICON */
 .search-icon {
   width: 14px;
   height: 14px;
   color: var(--text-second);
+  
+  /* Prevents the SVG from breaking layout or overlapping external text */
+  position: static !important; 
+  flex-shrink: 0;
 }
 
 /* ICON BUTTONS */
@@ -111,6 +131,12 @@
   width: 16px;
   height: 16px;
   color: rgba(139, 130, 170, 1);
+  transition: color 0.2s ease;
+}
+
+/* Makes SVGs change color smoothly when the button is hovered */
+.icon-btn:hover .icon-color {
+  color: var(--accent);
 }
 
 /* PROFILE */
@@ -131,4 +157,5 @@
   font-size: 12px;
 
   cursor: pointer;
+  user-select: none;
 }

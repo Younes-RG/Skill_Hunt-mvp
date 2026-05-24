@@ -98,4 +98,18 @@ export const googleAuth = async (googleToken, role) => {
   return response.data;
 };
 
+// ==========================================
+// TEST ENDPOINTS (COMPANY)
+// ==========================================
+
+export const createCompanyTest = async (payload) => {
+  const response = await api.post('/company/test/create/', payload);
+  return response.data;
+};
+
+export const getCompanyTests = async () => {
+  const response = await api.get('/company/test/');
+  return response.data;
+};
+
 export default api;

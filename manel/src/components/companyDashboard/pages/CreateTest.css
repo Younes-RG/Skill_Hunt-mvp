@@ -3,12 +3,13 @@
 
 /* ─── Page Layout ───────────────────────────────────────────── */
 .page.createtest {
-  background: #07001a;
-  color: #e2e8f0;
+  background: var(--bg-deep);
+  color: var(--text-primary);
   font-family: 'DM Sans', 'Segoe UI', sans-serif;
   min-height: 100vh;
   padding: 50px 20px;
   padding-top: 70px;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ─── Page Header ───────────────────────────────────────────── */
@@ -19,14 +20,14 @@
 .page-title {
   font-size: 21px;
   font-weight: 600;
-  color: #E8E3F8;
+  color: var(--text-primary);
   letter-spacing: -0.3px;
   line-height: 1.2;
 }
 
 .page-sub {
   font-size: 13.5px;
-  color: #4D4669;
+  color: var(--text-secondary);
   margin-top: 4px;
 }
 
@@ -39,8 +40,8 @@
 
 /* ─── Each Step Block ───────────────────────────────────────── */
 .form-step {
-  background: #FFFFFF08;
-  border: 1px solid #FFFFFF12;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 28px 28px 24px;
   display: flex;
@@ -56,9 +57,9 @@
 .step-num {
   display: inline-block;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 1.2px;
-  color: #4D4669;
+  color: var(--accent);
   text-transform: uppercase;
   margin-bottom: 6px;
 }
@@ -66,14 +67,14 @@
 .step-title {
   font-size: 15px;
   font-weight: 500;
-  color: #E8E3F8;
+  color: var(--text-primary);
   letter-spacing: -0.2px;
   margin-bottom: 3px;
 }
 
 .step-sub {
   font-size: 12px;
-  color: #4D4669;
+  color: var(--text-secondary);
 }
 
 /* ─── Form Grid ─────────────────────────────────────────────── */
@@ -92,8 +93,8 @@
 
 .form-group label {
   font-size: 12.5px;
-  font-weight: 400;
-  color: #8B82AA;
+  font-weight: 500;
+  color: var(--text-secondary);
   letter-spacing: 0.1px;
 }
 
@@ -101,10 +102,10 @@
 .form-group input,
 .form-group select,
 .form-group textarea {
-  background: #FFFFFF08;
-  border: 1px solid #FFFFFF12;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  color: #4D4669;
+  color: var(--text-primary);
   font-size: 14px;
   font-family: inherit;
   padding: 10px 13px;
@@ -118,14 +119,14 @@
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #4D4669;
+  color: var(--text-secondary);
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  border-color: #3749ad;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
 /* Select arrow */
@@ -151,9 +152,9 @@
 }
 
 .skill-toggle {
-  background: #FFFFFF08;
-  border: 1px solid #FFFFFF12;
-  color: #8B82AA;
+  background: var(--bg-item);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
   border-radius: 12px;
   padding: 6px 14px;
   font-size: 13px;
@@ -165,14 +166,14 @@
 }
 
 .skill-toggle:hover {
-  border-color: #334155;
-  color: #e2e8f0;
+  border-color: var(--accent);
+  color: var(--text-primary);
 }
 
 .skill-toggle.selected {
-  background: #7B6EF61A;
-  border-color: #7B6EF647;
-  color: #C0B9FF;
+  background: var(--accent-dim);
+  border-color: var(--border-active);
+  color: var(--accent);
 }
 
 /* ─── Form Actions ──────────────────────────────────────────── */
@@ -186,20 +187,21 @@
 
 /* ─── Buttons ───────────────────────────────────────────────── */
 .btn-primary {
-  background: #7B6EF626;
-  color: #B8B0F8;
-  border: none;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--border-active);
   border-radius: 8px;
   padding: 9px 20px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
-  transition: background 0.18s, transform 0.1s;
+  transition: background 0.18s, transform 0.1s, color 0.18s;
 }
 
 .btn-primary:hover {
-  background: #46416bf8;
+  background: var(--accent);
+  color: white;
   transform: translateY(-1px);
 }
 
@@ -209,8 +211,8 @@
 
 .btn-outline {
   background: transparent;
-  color: #8B82AA;
-  border: 1px solid #FFFFFF12;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 9px 20px;
   font-size: 13px;
@@ -221,8 +223,9 @@
 }
 
 .btn-outline:hover {
-  border-color: #334155;
-  background: #46416bf8;
+  border-color: var(--accent);
+  background: var(--bg-hover);
+  color: var(--text-primary);
 }
 
 /* ─── Responsive ────────────────────────────────────────────── */
