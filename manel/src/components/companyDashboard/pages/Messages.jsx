@@ -1,13 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-
-const BG       = '#07001a';
-const CARD     = 'rgba(255,255,255,0.03)';
-const BORDER   = 'rgba(123,110,246,0.14)';
-const ACCENT   = '#7B6EF6';
-const ACCENT_D = 'rgba(123,110,246,0.15)';
-const TEXT     = '#E8E3F8';
-const MUTED    = '#4D4669';
-const GREEN    = '#3ECF7A';
+import { useTheme } from '../../ThemeContext';
 
 const CONVERSATIONS = [
   { id: 1, initials: 'LS', name: 'Lamia Sayed',   role: 'Senior Frontend Dev', preview: 'Hi! I just completed the Senior...', time: '2m',  unread: 3, color: '#6c63ff' },
@@ -31,6 +23,17 @@ const INITIAL_MESSAGES = {
 };
 
 export default function Messages() {
+  const { C } = useTheme();
+
+  const BG       = C.bgDeep;
+  const CARD     = C.bgCard;
+  const BORDER   = C.border;
+  const ACCENT   = C.accent;
+  const ACCENT_D = C.accentDim;
+  const TEXT     = C.textPrimary;
+  const MUTED    = C.textSecond;
+  const GREEN    = C.green;
+
   const [activeId, setActiveId]     = useState(2);
   const [input, setInput]           = useState('');
   const [threads, setThreads]       = useState(INITIAL_MESSAGES);
@@ -70,7 +73,7 @@ export default function Messages() {
         padding: '28px 32px 20px',
         borderBottom: `1px solid ${BORDER}`,
         flexShrink: 0,
-        background: 'rgba(7,0,26,0.95)',
+        background: BG,
         backdropFilter: 'blur(12px)'
       }}>
         <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700, color: TEXT, letterSpacing: '-0.4px' }}>
@@ -89,13 +92,13 @@ export default function Messages() {
           width: 300, flexShrink: 0,
           display: 'flex', flexDirection: 'column',
           borderRight: `1px solid ${BORDER}`,
-          background: 'rgba(255,255,255,0.015)'
+          background: CARD
         }}>
           {/* Search */}
           <div style={{ padding: '14px 16px', borderBottom: `1px solid ${BORDER}` }}>
             <div style={{
               display: 'flex', alignItems: 'center', gap: 8,
-              background: 'rgba(255,255,255,0.04)',
+              background: C.isDark ? 'rgba(255,255,255,0.04)' : '#FFFFFF',
               border: `1px solid ${BORDER}`,
               borderRadius: 10, padding: '8px 12px'
             }}>
@@ -126,9 +129,9 @@ export default function Messages() {
                     background: isActive ? ACCENT_D : 'transparent',
                     borderLeft: isActive ? `3px solid ${ACCENT}` : '3px solid transparent',
                     transition: 'all 0.15s',
-                    borderBottom: `1px solid rgba(255,255,255,0.03)`
+                    borderBottom: `1px solid ${BORDER}`
                   }}
-                  onMouseEnter={e => { if (!isActive) e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; }}
+                  onMouseEnter={e => { if (!isActive) e.currentTarget.style.background = C.bgHover; }}
                   onMouseLeave={e => { if (!isActive) e.currentTarget.style.background = 'transparent'; }}
                 >
                   {/* Avatar */}
@@ -178,7 +181,7 @@ export default function Messages() {
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             padding: '14px 24px', borderBottom: `1px solid ${BORDER}`,
-            background: 'rgba(255,255,255,0.015)', flexShrink: 0
+            background: CARD, flexShrink: 0
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <div style={{
@@ -186,7 +189,7 @@ export default function Messages() {
                 background: activeCon?.color,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 14, fontWeight: 700, color: '#fff',
-                boxShadow: `0 0 0 3px rgba(123,110,246,0.25)`
+                boxShadow: `0 0 0 3px ${ACCENT_D}`
               }}>
                 {activeCon?.initials}
               </div>
@@ -197,7 +200,7 @@ export default function Messages() {
               <div style={{
                 display: 'flex', alignItems: 'center', gap: 5,
                 marginLeft: 8, padding: '3px 10px', borderRadius: 20,
-                background: 'rgba(62,207,122,0.1)', border: '1px solid rgba(62,207,122,0.2)'
+                background: C.isDark ? 'rgba(62,207,122,0.1)' : '#ECFDF5', border: `1px solid ${BORDER}`
               }}>
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: GREEN, display: 'inline-block' }}></span>
                 <span style={{ fontSize: 10, color: GREEN, fontWeight: 600 }}>Online</span>
@@ -206,15 +209,15 @@ export default function Messages() {
 
             <div style={{ display: 'flex', gap: 8 }}>
               <button style={{
-                background: 'rgba(255,255,255,0.04)', border: `1px solid ${BORDER}`,
+                background: C.isDark ? 'rgba(255,255,255,0.04)' : '#FFFFFF', border: `1px solid ${BORDER}`,
                 color: MUTED, padding: '7px 14px', borderRadius: 8,
                 fontSize: 11, fontWeight: 600, cursor: 'pointer'
               }}>
                 View Profile
               </button>
               <button style={{
-                background: ACCENT_D, border: `1px solid rgba(123,110,246,0.35)`,
-                color: '#B8B0F8', padding: '7px 14px', borderRadius: 8,
+                background: ACCENT_D, border: `1px solid ${BORDER}`,
+                color: ACCENT, padding: '7px 14px', borderRadius: 8,
                 fontSize: 11, fontWeight: 600, cursor: 'pointer'
               }}>
                 📅 Schedule Interview
@@ -262,7 +265,7 @@ export default function Messages() {
                       lineHeight: 1.55,
                       background: isCompany
                         ? 'linear-gradient(135deg, rgba(123,110,246,0.25) 0%, rgba(123,110,246,0.15) 100%)'
-                        : 'rgba(255,255,255,0.05)',
+                        : (C.isDark ? 'rgba(255,255,255,0.05)' : '#FFFFFF'),
                       border: `1px solid ${isCompany ? 'rgba(123,110,246,0.3)' : BORDER}`,
                       color: TEXT,
                       boxShadow: isCompany ? '0 4px 12px rgba(123,110,246,0.15)' : 'none'
@@ -289,11 +292,11 @@ export default function Messages() {
           {/* Compose Bar */}
           <div style={{
             padding: '14px 24px', borderTop: `1px solid ${BORDER}`,
-            background: 'rgba(255,255,255,0.015)', flexShrink: 0
+            background: CARD, flexShrink: 0
           }}>
             <div style={{
               display: 'flex', alignItems: 'center', gap: 10,
-              background: 'rgba(255,255,255,0.04)',
+              background: C.isDark ? 'rgba(255,255,255,0.04)' : '#FFFFFF',
               border: `1px solid ${BORDER}`,
               borderRadius: 12, padding: '10px 14px'
             }}>
@@ -340,7 +343,7 @@ export default function Messages() {
               </button>
             </div>
             <p style={{ fontSize: 10, color: MUTED, marginTop: 6, textAlign: 'right' }}>
-              Press <kbd style={{ background: ACCENT_D, border: `1px solid ${BORDER}`, borderRadius: 3, padding: '1px 5px', color: '#B8B0F8', fontSize: 10 }}>Enter</kbd> to send
+              Press <kbd style={{ background: ACCENT_D, border: `1px solid ${BORDER}`, borderRadius: 3, padding: '1px 5px', color: ACCENT, fontSize: 10 }}>Enter</kbd> to send
             </p>
           </div>
         </div>

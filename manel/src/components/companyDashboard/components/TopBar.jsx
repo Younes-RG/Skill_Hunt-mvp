@@ -2,10 +2,9 @@ import React from "react";
 import "./TopBar.css";
 
 import { ReactComponent as SearchIcon } from "../../../assets/search.svg";
-import { ReactComponent as LightIcon } from "../../../assets/light.svg";
 import { ReactComponent as NotificationIcon } from "../../../assets/notification.svg";
-
 import { useTheme } from "../../ThemeContext";
+
 
 const titles = {
   dashboard: "Dashboard",
@@ -20,12 +19,15 @@ const titles = {
 export default function TopBar({ page }) {
   const { isDark, toggleTheme } = useTheme();
 
+  // Safeguard: Handles edge cases where page prop might be uppercase
+  const activeTitle = titles[page?.toLowerCase()] || "Dashboard";
+
   return (
     <header className="topbar">
 
       {/* LEFT */}
       <div className="topbar-left">
-        <h3>{titles[page] || "Dashboard"}</h3>
+        <h3>{activeTitle}</h3>
       </div>
 
       {/* RIGHT */}
@@ -34,16 +36,22 @@ export default function TopBar({ page }) {
         {/* SEARCH */}
         <div className="topbar-search">
           <SearchIcon className="search-icon" />
-          <input placeholder="Search candidates, jobs, tests..." />
+          <input placeholder="Search candidates, jobs, tests..." aria-label="Search" />
         </div>
 
         {/* ICONS */}
         <div className="topbar-icons">
-          <button className="icon-btn" onClick={toggleTheme} title="Toggle Theme" style={{ fontSize: "14px" }}>
+          <button 
+            className="icon-btn" 
+            onClick={toggleTheme} 
+            title="Toggle Theme" 
+            style={{ fontSize: "14px" }}
+            aria-label="Toggle Theme"
+          >
             {isDark ? "☀️" : "🌙"}
           </button>
 
-          <button className="icon-btn">
+          <button className="icon-btn" aria-label="Notifications">
             <NotificationIcon className="icon-color" />
           </button>
         </div>

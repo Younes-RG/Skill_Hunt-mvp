@@ -44,7 +44,6 @@ const lightTheme = {
   textPrimary:  "#1E293B",      // Ardoise foncé pour les titres
   textSecond:   "#64748B",      // Gris-bleu pour les sous-titres
   purple:       "#8B5CF6",
-  purpleDim:    "#F5F3FF",
   textMuted:    "#94A3B8",
   // Couleurs spécifiques des résultats
   green:        "#059669",

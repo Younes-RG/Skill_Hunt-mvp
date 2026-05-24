@@ -21,6 +21,7 @@ import CompanyCandidatesPage from './components/companyDashboard/pages/Candidate
 import CompanyRankingsPage from './components/companyDashboard/pages/Rankings.jsx';
 import CompanyMessagesPage from './components/companyDashboard/pages/Messages.jsx';
 import CompanySettingsPage from './components/companyDashboard/pages/Settings.jsx';
+import CompanyTestDetail from './components/companyDashboard/pages/CompanyTestDetail.jsx';
 import { ThemeProvider } from './components/ThemeContext.js';
 import { AuthProvider } from './context/AuthContext.js';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -102,6 +103,7 @@ const App = () => {
               <Route path="rankings" element={<CompanyRankingsPage />} />
               <Route path="messages" element={<CompanyMessagesPage />} />
               <Route path="settings" element={<CompanySettingsPage />} />
+              <Route path="test/:pk" element={<CompanyTestDetail />} />
             </Route>
           </Routes>
         </BrowserRouter>

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './TestPosts.css';
 import {ReactComponent as CalenderIcon} from "../../../assets/calender.svg";
 import {ReactComponent as UserIcon} from "../../../assets/user.svg";
@@ -114,6 +115,7 @@ function FilterDropdown({ label, options, value, onChange }) {
 }
 
 export default function TestPosts() {
+  const navigate = useNavigate();
   const [statusFilter, setStatusFilter]     = useState('All Status');
   const [domainFilter, setDomainFilter]     = useState('All Domains');
   const [diffFilter,   setDiffFilter]       = useState('All Difficulty');
@@ -255,8 +257,8 @@ export default function TestPosts() {
                 <div className="progress-fill" style={{ width: `${t.completion}%`, background: t.color }} />
               </div>
               <div className="test-actions">
-                <button className="btn-outline">Preview</button>
-                <button className="btn-primary">→ Manage</button>
+                <button className="btn-outline" onClick={() => navigate('/company/test/1')}>Preview</button>
+                <button className="btn-primary" onClick={() => navigate('/company/test/1')}>→ Manage</button>
               </div>
             </div>
           ))}
