@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-deep: #07001a;
+  --bg-base: #00000c;
+  --bg-sidebar: #111120;
+  --bg-card: linear-gradient(135deg,rgba(59,130,246,0.08),rgba(139,92,246,0.06),rgba(6,182,212,0.04));
+  --bg-card-solid: #161628;
+  --bg-card2: #1a1a2e;
+  --bg-input: #1e1e32;
+  --bg-hover: #160d30;
+  --border: rgba(139,92,246,0.18);
+  --border-light: rgba(139,92,246,0.1);
+  --accent: #8B5CF6;
+  --accent2: #c4b5fd;
+  --accent-glow: rgba(139,92,246,0.25);
+  --green: #10B981;
+  --green-bg: rgba(16, 185, 129, 0.1);
+  --yellow: #fbbf24;
+  --yellow-bg: rgba(251,191,36,0.12);
+  --red: #F43F5E;
+  --red-bg: rgba(244, 63, 94, 0.1);
+  --blue: #3B82F6;
+  --blue-bg: rgba(59, 130, 246, 0.12);
+  --purple-bg: rgba(192, 132, 252, 0.1);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #5a5a7a;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --sidebar-w: 200px;
+  --topbar-h: 56px;
+}
+
+:root.light {
+  --bg-deep: #F0F2F9;
+  --bg-base: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-solid: #FFFFFF;
+  --bg-card2: #f6f8fc;
+  --bg-input: #FFFFFF;
+  --bg-hover: #E5E8F0;
+  --border: #E5E8F0;
+  --border-light: #F0F2F9;
+  --accent: #6366F1;
+  --accent2: #4F46E5;
+  --accent-glow: rgba(99,102,241,0.15);
+  --green: #059669;
+  --green-bg: #ECFDF5;
+  --yellow: #d97706;
+  --yellow-bg: #FEF3C7;
+  --red: #DC2626;
+  --red-bg: #FEF2F2;
+  --blue: #2563eb;
+  --blue-bg: #EEF2FF;
+  --purple-bg: #F5F3FF;
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+}
+
+html, body, #root {
+  height: 100vh;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+button { cursor: pointer; font-family: var(--font-body); }
+input, textarea, select { font-family: var(--font-body); }

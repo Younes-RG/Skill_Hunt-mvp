@@ -1,0 +1,215 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  /* Réduction du padding vertical de 32px à 20px pour gagner de la place */
+  padding: 20px 16px;
+  background: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  box-sizing: border-box;
+  z-index: 1001;
+  transition: background 0.3s ease, border-right 0.3s ease;
+}
+
+/* LOGO */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Réduction de la marge de 40px à 24px pour compacter le haut */
+  margin-bottom: 24px;
+  padding-left: 8px;
+  flex-shrink: 0; /* Empêche le logo de se déformer si l'écran est petit */
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(140deg, #4A90D9, #7B6EF6);
+}
+
+.sidebar-logo h2 {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.sidebar-logo span {
+  color: var(--text-second);
+}
+
+/* NAV - CORRECTION : RENDRE TOUTE LA LISTE DÉFILABLE SI L'ÉCRAN EST TROP PETIT */
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto; /* Active le scroll vertical uniquement ici si nécessaire */
+  padding-right: 4px; /* Petit espace pour ne pas coller à la barre de défilement */
+}
+
+/* Personnalisation fine de la scrollbar de la navigation pour qu'elle soit discrète */
+.sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+.sidebar-nav:hover::-webkit-scrollbar-thumb {
+  background: var(--border); /* Apparaît subtilement au survol de la sidebar */
+}
+
+.nav-section {
+  /* Réduction de la marge de 30px à 20px */
+  margin-bottom: 20px;
+}
+
+.nav-section-label {
+  font-weight: 600;
+  font-size: 11px;
+  color: rgba(77, 70, 105, 1);
+  letter-spacing: 1.2px;
+  margin-bottom: 12px;
+  padding-left: 8px;
+}
+
+/* ITEM */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* Hover de ton second design */
+.nav-item:hover {
+  transform: translateY(-2px); /* Changé de -5px à -2px pour éviter les micro-sauts agressifs */
+  background: rgba(123, 110, 246, 0.15);
+}
+
+/* ACTIVE */
+.nav-item.active {
+  background-color: rgba(123, 110, 246, 0.15);
+}
+
+/* ICON */
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px; /* Taille pour l'émoji porte */
+}
+
+.nav-icon svg {
+  width: 18px;
+  height: 18px;
+  color: rgba(139, 130, 170, 0.7);
+  transition: color 0.2s ease;
+}
+
+/* ACTIVE ICON */
+.nav-item.active .nav-icon svg {
+  color: var(--text-primary);
+}
+
+/* TEXT */
+.nav-label {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-second);
+  transition: color 0.2s ease;
+}
+
+/* ACTIVE TEXT */
+.nav-item.active .nav-label {
+  color: var(--text-primary);
+}
+
+/* BADGE */
+.nav-badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: var(--accent-dim);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* FOOTER */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0; /* Reste toujours ancré en bas sans s'écraser */
+}
+
+/* PROFILE */
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  margin-top: 4px;
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(140deg, #4A90D9, #7B6EF6); /* Remplacement par ton dégradé si var(--grad-main) manque */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* TEXT PROFILE */
+.profile-info h3 {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.profile-info p {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-second);
+  margin: 0;
+}
+
+/* STYLING DU BOUTON LOG OUT */
+.btn-logout {
+  margin-top: 4px;
+  color: var(--text-second);
+}
+
+/* Effet hover d'alerte rouge doux pour la déconnexion */
+.btn-logout:hover {
+  background: rgba(239, 83, 80, 0.12); /* Fond rouge très transparent */
+  transform: translateY(-2px);
+}
+
+.btn-logout:hover .nav-label {
+  color: #ef5350; /* Texte rouge */
+}
+
+.btn-logout:hover .nav-icon svg {
+  color: #ef5350; /* Icône rouge (si SVG utilisé) */
+}
